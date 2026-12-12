@@ -15,8 +15,7 @@ public static class LanguageService
     {
         Settings.Default.CurrentLanguage = language;
         Apply(language);
-        // Recreate the tabs together so cached pages, headers, dates and searches use the same culture.
-        Shell.Current.Window.Page = new AppShell(showAbout: true);
+        ((AppShell)Shell.Current).ReloadTabs();
     }
 
     internal static void Apply(Language language)

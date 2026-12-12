@@ -2,11 +2,7 @@
     x:Class="DotNetRu.Clients.UI.AppShell"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:about="clr-namespace:DotNetRu.Clients.UI.Pages.About"
-    xmlns:home="clr-namespace:DotNetRu.Clients.UI.Pages.Home"
-    xmlns:localization="clr-namespace:DotNetRu.Clients.UI.Localization"
-    xmlns:meetups="clr-namespace:DotNetRu.Clients.UI.Pages.Meetups"
-    xmlns:speakers="clr-namespace:DotNetRu.Clients.UI.Pages.Speakers"
+    xmlns:local="clr-namespace:DotNetRu.Clients.UI"
     FlyoutBehavior="Disabled"
     Shell.BackgroundColor="{OnPlatform iOS=White, Android=#68217A}"
     Shell.ForegroundColor="{OnPlatform iOS=#68217A, Android=White}"
@@ -24,34 +20,9 @@
                 <Setter Property="Shell.TabBarUnselectedColor" Value="Gray" />
                 <Setter Property="Shell.TabBarTitleColor" Value="{StaticResource Primary}" />
             </Style>
-            <Style BasedOn="{StaticResource BottomTabStyle}" TargetType="TabBar" />
+            <Style BasedOn="{StaticResource BottomTabStyle}" TargetType="local:AppTabs" />
         </ResourceDictionary>
     </Shell.Resources>
 
-    <TabBar x:Name="TabBar" Route="root">
-        <Tab
-            Title="{x:Static localization:AppResources.News}"
-            Icon="tab_feed.png"
-            Route="news">
-            <ShellContent ContentTemplate="{DataTemplate home:NewsPage}" />
-        </Tab>
-        <Tab
-            Title="{x:Static localization:AppResources.Speakers}"
-            Icon="tab_speakers.png"
-            Route="speakers">
-            <ShellContent ContentTemplate="{DataTemplate speakers:SpeakersPage}" />
-        </Tab>
-        <Tab
-            Title="{x:Static localization:AppResources.Meetups}"
-            Icon="tab_events.png"
-            Route="meetups">
-            <ShellContent ContentTemplate="{DataTemplate meetups:MeetupsPage}" />
-        </Tab>
-        <Tab
-            Title="{x:Static localization:AppResources.About}"
-            Icon="tab_about.png"
-            x:Name="AboutTab" Route="about">
-            <ShellContent ContentTemplate="{DataTemplate about:AboutPage}" />
-        </Tab>
-    </TabBar>
+    <local:AppTabs />
 </Shell>
