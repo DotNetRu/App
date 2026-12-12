@@ -1,0 +1,7 @@
+DotNetRu is the official app for Russian-speaking .NET user groups. Read meetup announcements and news from DotNetRu and SpbDotNet on VK.
+
+Missed a meetup? Open its schedule in the archive and choose a talk. Read the description and follow links to recordings, slides and code samples when available.
+
+Search for a speaker by name to find their other talks. You can browse meetup schedules and speaker profiles offline. You’ll need an internet connection to read the news and open linked materials.
+
+Most content is in Russian.

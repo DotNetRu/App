@@ -1,0 +1,7 @@
+No sign-in is required. Most content is in Russian. You can switch the interface language in About (О проекте).
+
+News (Новости) now shows public VK posts and photos from DotNetRu and SpbDotNet. Pull down to refresh the feed. An internet connection is required for news and external links.
+
+Meetups (Встречи) and Speakers (Докладчики) work offline. The updated archive ships with the app and includes 204 meetups. Open SpbDotNet №119 and select a talk to see its description. Select a speaker to see their other talks. Where available, recordings, slides and code samples open on external sites.
+
+This update removes App Center analytics, crash reporting and push registration on iOS. The privacy policy is available in About under Privacy Policy (Конфиденциальность).

@@ -1,0 +1,3 @@
+The News feed now shows posts and photos from DotNetRu and SpbDotNet on VK.
+
+The offline archive covers 204 meetups, including SpbDotNet #119 on May 27, 2026. Archive updates come with new versions of the app.
