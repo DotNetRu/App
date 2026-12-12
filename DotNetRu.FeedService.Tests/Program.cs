@@ -6,6 +6,9 @@ using Microsoft.Extensions.Logging.Abstractions;
 await StorageChecks.RunAsync();
 Console.WriteLine("OK  Object Storage HTTP, IAM, JSON, access failures and conditional writes");
 
+await VkFeedChecks.RunAsync();
+Console.WriteLine("OK  VK wall requests, mobile post mapping and fallback on incomplete refresh");
+
 var clock = new TestClock();
 var data = new InMemoryFeedStorage();
 var source = new TestFeed();

@@ -4,7 +4,10 @@ The .NET 10 project in `DotNetRuBackend.sln` serves the mobile client's
 `GET /vkontaktePosts` as a JSON array with PascalCase fields. `GET /health`
 checks process startup only. The image contains just `DotNetRu.FeedService`.
 The original AppService, its configuration, archive generation, push and
-diagnostics endpoints are excluded. There are no calls to VK and no VK credentials.
+diagnostics endpoints are excluded. On refresh the service reads up to ten
+owner posts each from the public DotNetRu and SpbDotNet walls. The two
+`wall.get` calls use the app service key in a Bearer header. Mobile clients
+receive the resulting posts and filter them by community.
 
 ## Local checks
 
@@ -15,18 +18,27 @@ dotnet run --project DotNetRu.FeedService.Tests -c Release
 ASPNETCORE_ENVIRONMENT=Development dotnet run --project DotNetRu.FeedService --no-launch-profile --urls http://127.0.0.1:5088
 ```
 
-In another terminal run `python3 Tools/check-feed.py http://127.0.0.1:5088`.
-Local Development uses memory when `FEED_BUCKET` is absent. Production
+In another terminal run `python3 Tools/check-feed.py http://127.0.0.1:5088 --mock`.
+Local Development without `FEED_BUCKET` uses memory and defaults to the
+mock when `VK_SERVICE_KEY` is absent. To test real posts, supply the key in
+the server process environment and omit `--mock` from the check. Production
 requires the private bucket and obtains a service account token from the
 Yandex Cloud metadata service. The server listens on the platform's `PORT`.
 
-## Deploy the mock to Yandex Cloud
+## Deploy to Yandex Cloud
+
+Store the DotNetRu News service access key in the `VK_SERVICE_KEY` entry
+of a Yandex Lockbox secret named `dotnetru-vk-feed` in the container's folder.
+Grant the container service account `lockbox.payloadViewer` on this secret.
+The deployment script reads the secret metadata and pins the current version
+in the revision. Deploy again after rotating the key. Keep the key out of
+source files, shell arguments, image layers and the mobile app.
 
 `bash Tools/deploy-feed.sh` updates the **public** DotNetRu container.
 It runs the checks, prints the current revision, publishes a timestamped
 linux/amd64 image, deploys it and checks the public response. It reuses the
-repository, service account and private cache bucket of the active mock
-revision. It stops if the active image no longer matches the mock feed.
+repository, service account and private cache bucket of the active
+`dotnetru-feed` revision. It accepts both the initial mock and VK images.
 
 The script needs Python 3,
 a current, signed-in `yc` CLI on PATH (tested with 1.52.0, profile
@@ -46,7 +58,7 @@ If verification fails, inspect the container logs and revision. Before switching
 traffic back, review the target revision's endpoints and configuration.
 The historical AppService can expose sensitive settings.
 
-## Cache and future VK integration
+## Cache and VK failures
 
 Each request reads the private `news.json` snapshot. The first request after
 one hour refreshes it. A per-instance semaphore serializes refreshes. Conditional
@@ -56,8 +68,7 @@ last good snapshot, with a 30-second retry delay. If none exists the API returns
 503. Check `X-Feed-Source`, `X-Feed-Updated` and `X-Feed-Cache`
 (`MISS`, `HIT`, `REFRESH`, `STALE` or `ERROR`).
 
-To connect VK, implement `IFeedSource` with a different version from `mock-v1`,
-replace its registration in `Program.cs`, and update the smoke test for the
-real communities. Keep `CommunityGroupId` aligned with community names in Realm.
-Use bounded HTTP timeouts and surface upstream failures as HTTP or JSON errors.
-Supply the future VK key through Lockbox. No key belongs in the image.
+The real source uses `vk-v1`. Its first refresh replaces any `mock-v1`
+snapshot. A VK error in an HTTP 200 response or a wall without usable posts
+prevents the entire refresh so that both communities keep their last good
+posts. Only a snapshot from the current source can be served as stale.

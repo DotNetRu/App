@@ -7,13 +7,14 @@ if (builder.Configuration.GetValue<int?>("PORT") is { } port)
 }
 
 builder.Services.ConfigureHttpJsonOptions(options => options.SerializerOptions.PropertyNamingPolicy = null);
+builder.Services.AddSingleton(_ => new HttpClient(new HttpClientHandler { AllowAutoRedirect = false })
+{
+    Timeout = TimeSpan.FromSeconds(4)
+});
+
 var bucket = builder.Configuration["FEED_BUCKET"];
 if (!string.IsNullOrWhiteSpace(bucket))
 {
-    builder.Services.AddSingleton(new HttpClient(new HttpClientHandler { AllowAutoRedirect = false })
-    {
-        Timeout = TimeSpan.FromSeconds(4)
-    });
     builder.Services.AddSingleton<IFeedStorage>(services =>
         new YandexFeedStorage(services.GetRequiredService<HttpClient>(), bucket));
 }
@@ -26,8 +27,22 @@ else
     throw new InvalidOperationException("Set FEED_BUCKET to the private Object Storage bucket.");
 }
 
+var serviceKey = builder.Configuration["VK_SERVICE_KEY"];
+if (!string.IsNullOrWhiteSpace(serviceKey))
+{
+    builder.Services.AddSingleton<IFeedSource>(services =>
+        new VkFeedSource(services.GetRequiredService<HttpClient>(), serviceKey));
+}
+else if (builder.Environment.IsDevelopment() && string.IsNullOrWhiteSpace(bucket))
+{
+    builder.Services.AddSingleton<IFeedSource, MockVkFeed>();
+}
+else
+{
+    throw new InvalidOperationException("Set VK_SERVICE_KEY using the VK service key in Lockbox.");
+}
+
 builder.Services.AddSingleton(TimeProvider.System);
-builder.Services.AddSingleton<IFeedSource, MockVkFeed>();
 builder.Services.AddSingleton<FeedCache>();
 var app = builder.Build();
 
