@@ -5,7 +5,7 @@ The [App Store Connect record](https://appstoreconnect.apple.com/apps/1293895734
 ## Set up the draft
 
 1. In Distribution, open the iOS draft. If it still reads 2.3.1, change **Version** to **2.4.0** and save.
-2. Under Build, select **1797081501**. Skip 1797074853, which can crash on launch.
+2. Under Build, select **1797082106**. Skip 1797074853, which can crash on launch, and 1797081501, which clips rows on detail pages.
 3. Under App Store Version Release, select [Manually release this version](https://developer.apple.com/help/app-store-connect/manage-your-apps-availability/select-an-app-store-version-release-option/) and save.
 4. Apply the localized copy below. Review the privacy policy before replacing the old Azure URL in App Privacy.
 
@@ -34,8 +34,10 @@ The [English](screenshots/en-US) and [Russian](screenshots/ru) sets show DotNetR
 | --- | --- |
 | [Meetups](screenshots/en-US/01-meetups.png) | [Встречи](screenshots/ru/01-meetups.png) |
 | [Meetup schedule](screenshots/en-US/02-schedule.png) | [Программа встречи](screenshots/ru/02-schedule.png) |
-| [Speakers](screenshots/en-US/03-speakers.png) | [Докладчики](screenshots/ru/03-speakers.png) |
-| [News](screenshots/en-US/04-news.png) | [Новости](screenshots/ru/04-news.png) |
+| [Talk and materials](screenshots/en-US/03-talk.png) | [Доклад и материалы](screenshots/ru/03-talk.png) |
+| [Speaker profile](screenshots/en-US/04-profile.png) | [Профиль докладчика](screenshots/ru/04-profile.png) |
+| [Speakers](screenshots/en-US/05-speakers.png) | [Докладчики](screenshots/ru/05-speakers.png) |
+| [News](screenshots/en-US/06-news.png) | [Новости](screenshots/ru/06-news.png) |
 
 ## Before submission
 
