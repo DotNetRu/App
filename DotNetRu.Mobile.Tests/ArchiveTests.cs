@@ -11,23 +11,34 @@ internal static partial class Program
         using var realm = File.OpenRead(Path.Combine(AppContext.BaseDirectory, "DotNetRuOffline.realm"));
         Check(Convert.ToHexStringLower(SHA256.HashData(realm)) == archive.SourceSha256,
             "The embedded archive is stale. Regenerate with Tools/ArchiveExport/export.sh.");
-        Check(archive.AuditRevision == "65e8ba444d2526f476bb6e10ed21b4ae1ef42067", "Unexpected Audit revision.");
-        Check(archive.Meetups.Count == 204 && archive.Sessions.Count == 474 && archive.Talks.Count == 474 &&
-              archive.Speakers.Count == 303 && archive.Venues.Count == 81 && archive.Friends.Count == 53 &&
+        Check(archive.AuditRevision == "cf61fa21c53cfd54166dfc4ddccfb0991f8154fc", "Unexpected Audit revision.");
+        Check(archive.Meetups.Count == 206 && archive.Sessions.Count == 477 && archive.Talks.Count == 477 &&
+              archive.Speakers.Count == 306 && archive.Venues.Count == 81 && archive.Friends.Count == 53 &&
               archive.Communities.Count == 14, "Missing archive records.");
 
         var sessions = archive.Meetups.SelectMany(m => m.Sessions).ToArray();
-        Check(sessions.Length == 474 && sessions.Distinct().Count() == 474 &&
+        Check(sessions.Length == 477 && sessions.Distinct().Count() == 477 &&
               sessions.All(s => s.Meetup.Sessions.Contains(s) && s.Talk.Sessions.Contains(s)),
             "Each session needs exactly one parent and a reverse link from its talk.");
-        Check(archive.Meetups.Sum(m => m.Friends.Count()) == 241 &&
+        Check(archive.Meetups.Sum(m => m.Friends.Count()) == 244 &&
               archive.Meetups.All(m => m.Friends.All(f => f.Meetups.Contains(m))), "Broken meetup–friend links.");
-        Check(archive.Talks.Sum(t => t.Speakers.Count()) == 547 &&
+        Check(archive.Talks.Sum(t => t.Speakers.Count()) == 553 &&
               archive.Talks.All(t => t.Speakers.All(s => s.Talks.Contains(t))), "Broken talk–speaker links.");
         Check(archive.Talks.Sum(t => t.SeeAlsoTalks.Count()) == 11, "Missing related talks.");
         var series = archive.Talks.Single(t => t.Id == "Lack-of-CPlusPlus-in-CSharp-1");
         Check(series.SeeAlsoTalks.Select(t => t.Id).SequenceEqual(["Lack-of-CPlusPlus-in-CSharp-2", "Lack-of-CPlusPlus-in-CSharp-3"])
               && series.SeeAlsoTalks.First().SeeAlsoTalks.First() == series, "Related talk order or cyclic reference changed.");
+
+        var august = archive.Meetups.Single(m => m.Id == "SpbDotNet-120");
+        Check(august.Sessions.First().StartTime == new DateTimeOffset(2026, 8, 20, 16, 0, 0, TimeSpan.Zero) &&
+              august.Sessions.Select(s => s.Talk.Id).SequenceEqual(["How-to-Close-SDLC-Using-Agent", "From-Programmer-to-Manager"]),
+            "SpbDotNet №120 schedule changed.");
+        var roundTable = archive.Meetups.Single(m => m.Id == "SpbDotNet-121").Sessions.Single();
+        Check(roundTable.StartTime == new DateTimeOffset(2026, 10, 22, 16, 0, 0, TimeSpan.Zero) &&
+              roundTable.Talk.Id == "Round-Table-Ide-vNext" &&
+              roundTable.Talk.Speakers.Select(s => s.Id).SequenceEqual(
+                  ["Anatoly-Kulakov", "Ivan-Sorokin", "Fyodor-Sazonov", "Oleg-Chirukhin"]),
+            "SpbDotNet №121 round table or speaker order changed.");
 
         var meetup = archive.Meetups.Single(m => m.Id == "SpbDotNet-119");
         var first = meetup.Sessions.First();

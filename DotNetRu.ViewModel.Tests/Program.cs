@@ -160,7 +160,7 @@ internal static class Program
 
         var groups = new MeetupsViewModel().MeetupsByMonth;
         var meetups = groups.SelectMany(group => group).ToArray();
-        Check(meetups.Length == 204 && meetups[0].Id == "SpbDotNet-119" &&
+        Check(meetups.Take(2).Select(m => m.Id).SequenceEqual(["SpbDotNet-121", "SpbDotNet-120"]) &&
               meetups.SequenceEqual(archive.Meetups.OrderByDescending(item => item.StartTime)), "Meetup grouping and order");
         Check(groups.Select(group => group.Key).Distinct().Count() == groups.Count, "Unique month headers");
 
@@ -168,12 +168,12 @@ internal static class Program
         Check(!missingVenue.HasVenue && !string.IsNullOrEmpty(missingVenue.MeetupTime), "Meetup without a venue");
 
         var speakers = new SpeakersViewModel();
-        Check(speakers.Speakers.Sum(group => group.Count) == 303, "Speaker groups");
+        Check(speakers.Speakers.Sum(group => group.Count) == archive.Speakers.Count, "Speaker groups");
         speakers.Query = "иЛЛарионов";
         var speaker = speakers.Speakers.SelectMany(group => group).Single();
         Check(speaker.FullName == "Александр Илларионов", "Cyrillic speaker search");
         speakers.Query = string.Empty;
-        Check(speakers.Speakers.Sum(group => group.Count) == 303, "Clear speaker search");
+        Check(speakers.Speakers.Sum(group => group.Count) == archive.Speakers.Count, "Clear speaker search");
         var talks = new SpeakerDetailsViewModel(speaker).Talks;
         Check(talks.First().Id == "Heartbeat-from-Ping-to-Management", "First talk from speaker details");
         var profile = new SpeakerDetailsViewModel(archive.Speakers.Single(s => s.Id == "Vitaliy-Ezepchuk"));
