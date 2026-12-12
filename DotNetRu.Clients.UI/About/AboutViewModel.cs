@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Windows.Input;
 using DotNetRu.Clients.Portable.Services;
@@ -54,9 +55,23 @@ public sealed class AboutViewModel : ViewModelBase
     public ICommand CreditsCommand { get; }
     public ICommand CopyAppVersionCommand { get; }
 
-    public string AppVersion => $"{AppInfo.Current.VersionString} ({AppInfo.Current.BuildString})";
+    public string AppVersion => FormatVersion(AppInfo.Current.VersionString, AppInfo.Current.BuildString);
     public bool ShowPrivacy => DeviceInfo.Current.Platform == DevicePlatform.iOS;
     public string[] Languages { get; } = ["Русский", "English"];
+
+    public static string FormatVersion(string version, string build)
+    {
+        var groups = build.Chunk(4).Select(chars => new string(chars));
+        var display = $"{version} ({string.Join(".", groups)})";
+        if (long.TryParse(build, NumberStyles.Integer, CultureInfo.InvariantCulture, out var seconds) &&
+            seconds >= DateTimeOffset.MinValue.ToUnixTimeSeconds() && seconds <= DateTimeOffset.MaxValue.ToUnixTimeSeconds())
+        {
+            var timestamp = DateTimeOffset.FromUnixTimeSeconds(seconds).ToLocalTime();
+            display += $", {timestamp.ToString("g", AppResources.Culture)}";
+        }
+
+        return display;
+    }
 
     public int SelectedLanguage
     {

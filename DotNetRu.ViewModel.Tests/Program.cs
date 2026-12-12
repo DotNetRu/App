@@ -22,10 +22,21 @@ internal static class Program
         {
             AppResources.Culture = CultureInfo.CurrentCulture = CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo(culture);
             Check(AppResources.News == (culture == "ru-RU" ? "Новости" : "News"), "Language resources");
+            CheckVersion();
             await CheckNewsAsync();
             CheckArchive();
             Console.WriteLine($"OK  {culture} news, subscriptions, friends, meetups, speakers and talks");
         }
+    }
+
+    private static void CheckVersion()
+    {
+        var timestamp = DateTimeOffset.FromUnixTimeSeconds(1797074854).ToLocalTime();
+        Check(AboutViewModel.FormatVersion("2.4.0", "1797074854") == $"2.4.0 (1797.0748.54), {timestamp:g}",
+            "Version display and clipboard include grouped build and localized build time");
+        Check(AboutViewModel.FormatVersion("2.4.0", "beta1") == "2.4.0 (beta.1)", "Non-numeric build");
+        Check(AboutViewModel.FormatVersion("2.4.0", "253402300800") == "2.4.0 (2534.0230.0800)",
+            "Out-of-range build time");
     }
 
     private static void CheckResources()
