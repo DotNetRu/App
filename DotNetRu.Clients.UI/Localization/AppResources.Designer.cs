@@ -814,5 +814,77 @@ namespace DotNetRu.Clients.UI.Localization {
                 return ResourceManager.GetString("Yesterday", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to This meetup has no valid start and end times.
+        /// </summary>
+        public static string CalendarInvalidInterval {
+            get {
+                return ResourceManager.GetString("CalendarInvalidInterval", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Allow calendar access in your device settings to manage meetup reminders.
+        /// </summary>
+        public static string CalendarPermissionDenied {
+            get {
+                return ResourceManager.GetString("CalendarPermissionDenied", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Could not update the calendar. Try again.
+        /// </summary>
+        public static string CalendarUpdateFailed {
+            get {
+                return ResourceManager.GetString("CalendarUpdateFailed", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to No writable calendar is available. Set one up on your device and try again.
+        /// </summary>
+        public static string NoWritableCalendar {
+            get {
+                return ResourceManager.GetString("NoWritableCalendar", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Could not load the news. Check your connection and try again.
+        /// </summary>
+        public static string FeedError {
+            get {
+                return ResourceManager.GetString("FeedError", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to No posts to show. Check your subscriptions in About.
+        /// </summary>
+        public static string NoPosts {
+            get {
+                return ResourceManager.GetString("NoPosts", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Try again
+        /// </summary>
+        public static string Retry {
+            get {
+                return ResourceManager.GetString("Retry", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to No matching posts.
+        /// </summary>
+        public static string NoSearchResults {
+            get {
+                return ResourceManager.GetString("NoSearchResults", resourceCulture);
+            }
+        }
     }
 }
