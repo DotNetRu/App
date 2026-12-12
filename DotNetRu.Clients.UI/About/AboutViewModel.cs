@@ -65,7 +65,9 @@ public sealed class AboutViewModel : ViewModelBase
         {
             if (value >= 0 && value < Languages.Length && SetProperty(ref selectedLanguage, value))
             {
-                LanguageService.SetCurrentLanguage((Language)value);
+                // The native picker still uses its view after updating SelectedIndex.
+                // Replacing Shell in that callback disconnects the picker too early.
+                Shell.Current.Dispatcher.Dispatch(() => LanguageService.SetCurrentLanguage((Language)value));
             }
         }
     }
