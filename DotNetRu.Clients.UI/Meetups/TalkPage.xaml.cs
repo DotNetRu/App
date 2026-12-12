@@ -21,6 +21,10 @@ namespace DotNetRu.Clients.UI.Pages.Sessions
         {
             this.InitializeComponent();
 
+            this.ListViewSpeakers.UseInlineRowsOnIOS();
+            this.ListViewSessionMaterial.UseInlineRowsOnIOS();
+            this.ListViewSeeAlsoTalks.UseInlineRowsOnIOS();
+
             this.ItemId = talkModel?.Title;
 
             this.ListViewSpeakers.ItemSelected += OnSpeakerSelected;

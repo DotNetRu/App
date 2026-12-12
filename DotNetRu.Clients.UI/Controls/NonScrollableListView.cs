@@ -18,6 +18,52 @@
             }
         }
 
+        public void UseInlineRowsOnIOS()
+        {
+            // A nested UITableView can hide its first row on iOS 26. Let the page scroll
+            // these short lists, keeping the existing templates and selection handlers.
+            if (Device.RuntimePlatform != Device.iOS || !(this.Parent is StackLayout parent))
+            {
+                return;
+            }
+
+            this.IsVisible = false;
+            var rows = new StackLayout { Spacing = 1, BackgroundColor = this.SeparatorColor };
+            var template = this.ItemTemplate;
+            var rowHeight = this.HasUnevenRows ? 44 : this.RowHeight;
+            BindableLayout.SetItemTemplate(rows, new DataTemplate(() =>
+            {
+                var cell = (ViewCell)template.CreateContent();
+                var content = cell.View;
+                cell.View = null;
+                var row = new Grid
+                {
+                    BackgroundColor = Color.White,
+                    MinimumHeightRequest = rowHeight,
+                    ColumnDefinitions =
+                    {
+                        new ColumnDefinition { Width = GridLength.Star },
+                        new ColumnDefinition { Width = GridLength.Auto },
+                    },
+                };
+                row.Children.Add(content);
+                row.Children.Add(new Label
+                {
+                    Text = "›",
+                    FontSize = 24,
+                    TextColor = Color.Gray,
+                    Margin = new Thickness(0, 0, 16, 0),
+                    VerticalOptions = LayoutOptions.Center,
+                }, 1, 0);
+                var tap = new TapGestureRecognizer();
+                tap.Tapped += (sender, args) => this.SelectedItem = row.BindingContext;
+                row.GestureRecognizers.Add(tap);
+                return row;
+            }));
+            rows.SetBinding(BindableLayout.ItemsSourceProperty, new Binding(nameof(this.ItemsSource), source: this));
+            parent.Children.Insert(parent.Children.IndexOf(this) + 1, rows);
+        }
+
         public void AdjustHeight(ViewCell viewCell)
         {
             if (!this.cells.Contains(viewCell))

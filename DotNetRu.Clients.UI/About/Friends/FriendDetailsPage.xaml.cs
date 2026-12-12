@@ -18,6 +18,9 @@
         {
             this.InitializeComponent();
 
+            this.ListViewFollow.UseInlineRowsOnIOS();
+            this.ListViewMeetups.UseInlineRowsOnIOS();
+
             this.ListViewMeetups.ItemTapped += (sender, e) => this.ListViewMeetups.SelectedItem = null;
             this.ListViewMeetups.ItemSelected += async (sender, e) =>
             {

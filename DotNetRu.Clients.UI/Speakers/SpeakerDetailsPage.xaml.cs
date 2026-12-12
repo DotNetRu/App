@@ -17,6 +17,9 @@ namespace DotNetRu.Clients.UI.Speakers
         {
             this.InitializeComponent();
 
+            this.ListViewFollow.UseInlineRowsOnIOS();
+            this.ListViewSessions.UseInlineRowsOnIOS();
+
             this.ListViewSessions.ItemSelected += async (sender, e) =>
                 {
                     if (!(this.ListViewSessions.SelectedItem is TalkModel session))
