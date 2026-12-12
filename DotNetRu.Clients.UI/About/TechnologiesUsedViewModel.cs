@@ -1,95 +1,26 @@
-﻿namespace DotNetRu.Clients.Portable.ViewModel
+using System;
+using System.Collections.Generic;
+using System.Windows.Input;
+
+namespace DotNetRu.Clients.Portable.ViewModel;
+
+public sealed class TechnologiesUsedViewModel : ViewModelBase
 {
-    using DotNetRu.Clients.Portable.Model;
-
-    using MvvmHelpers;
-
-    public class TechnologiesUsedViewModel : ViewModelBase
+    public TechnologiesUsedViewModel()
     {
-        public ObservableRangeCollection<MenuItem> TechnologyItems { get; } = new ObservableRangeCollection<MenuItem>();
-
-        public TechnologiesUsedViewModel()
-        {
-            this.TechnologyItems.AddRange(
-                new[]
-                {
-                    new MenuItem
-                        {
-                            Name = "Visual Studio App Center",
-                            Command = this.LaunchBrowserCommand,
-                            Parameter = "https://appcenter.ms"
-                        },
-                    new MenuItem
-                        {
-                            Name = "Bottom Navigation Bar",
-                            Command = this.LaunchBrowserCommand,
-                            Parameter = "https://github.com/NAXAM/bottomtabbedpage-xamarin-forms"
-                        },
-                    new MenuItem
-                    {
-                        Name = "Connectivity Plugin",
-                        Command = this.LaunchBrowserCommand,
-                        Parameter =
-                            "https://github.com/jamesmontemagno/Xamarin.Plugins/tree/master/Connectivity"
-                    },
-                    new MenuItem
-                    {
-                        Name = "Humanizer",
-                        Command = this.LaunchBrowserCommand,
-                        Parameter = "https://github.com/Humanizr/Humanizer"
-                    },
-                    new MenuItem
-                    {
-                        Name = "Image Circles",
-                        Command = this.LaunchBrowserCommand,
-                        Parameter =
-                            "https://github.com/jamesmontemagno/Xamarin.Plugins/tree/master/ImageCircle"
-                    },
-                    new MenuItem
-                    {
-                        Name = "LinqToTwitter",
-                        Command = this.LaunchBrowserCommand,
-                        Parameter = "https://github.com/JoeMayo/LinqToTwitter"
-                    },
-                    new MenuItem
-                    {
-                        Name = "Mvvm Helpers",
-                        Command = this.LaunchBrowserCommand,
-                        Parameter = "https://github.com/jamesmontemagno/mvvm-helpers"
-                    },
-                    new MenuItem
-                    {
-                        Name = "Noda Time",
-                        Command = this.LaunchBrowserCommand,
-                        Parameter = "https://github.com/nodatime/nodatime"
-                    },
-                    new MenuItem
-                    {
-                        Name = "Permissions Plugin",
-                        Command = this.LaunchBrowserCommand,
-                        Parameter =
-                            "https://github.com/jamesmontemagno/Xamarin.Plugins/tree/master/Permissions"
-                    },
-                    new MenuItem
-                    {
-                        Name = "Settings Plugin",
-                        Command = this.LaunchBrowserCommand,
-                        Parameter =
-                            "https://github.com/jamesmontemagno/Xamarin.Plugins/tree/master/Settings"
-                    },
-                    new MenuItem
-                    {
-                        Name = "Toolkit for Xamarin.Forms",
-                        Command = this.LaunchBrowserCommand,
-                        Parameter = "https://github.com/jamesmontemagno/xamarin.forms-toolkit"
-                    },
-                    new MenuItem
-                    {
-                        Name = "Xamarin.Forms",
-                        Command = this.LaunchBrowserCommand,
-                        Parameter = "http://xamarin.com/forms"
-                    },
-                });
-        }
+        TechnologyItems =
+        [
+            Technology(".NET MAUI", "https://github.com/dotnet/maui"),
+            Technology("Mvvm Helpers", "https://github.com/jamesmontemagno/mvvm-helpers"),
+            Technology("System.Text.Json", "https://github.com/dotnet/runtime/tree/main/src/libraries/System.Text.Json"),
+            Technology("DotNetRu Audit", "https://github.com/DotNetRu/Audit")
+        ];
     }
+
+    public IReadOnlyList<TechnologyItem> TechnologyItems { get; }
+
+    private TechnologyItem Technology(string name, string url) =>
+        new(name, new Command(async () => await ExecuteLaunchBrowserAsync(new Uri(url))));
 }
+
+public sealed record TechnologyItem(string Name, ICommand OpenCommand);

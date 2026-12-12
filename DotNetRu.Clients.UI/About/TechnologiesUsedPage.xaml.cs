@@ -8,7 +8,6 @@
         {
             InitializeComponent();
             this.BindingContext = new TechnologiesUsedViewModel();
-            this.ListViewTechnology.ItemTapped += (sender, e) => this.ListViewTechnology.SelectedItem = null;
         }
     }
 }
