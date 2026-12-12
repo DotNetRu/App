@@ -3,23 +3,17 @@ namespace DotNetRu.DataStore.Audit.Models
     using System;
     using System.Collections.Generic;
     using System.Linq;
-    using System.Reflection;
     using System.Text;
     using DotNetRu.DataStore.Audit.Services;
-    using Xamarin.Forms;
 
     public class TalkModel : IIdentified
     {
         private const string Delimiter = "|";
 
-        private readonly IList<string> seeAlsoTalksIds;
-
         private string haystack;
 
-        public TalkModel(IList<string> seeAlsoTalksIds)
+        public TalkModel()
         {
-            this.seeAlsoTalksIds = seeAlsoTalksIds == null ? new List<string>() : new List<string>(seeAlsoTalksIds);
-
             this.Speakers = new List<SpeakerModel>();
             this.Categories = new List<Category>();
         }
@@ -34,7 +28,7 @@ namespace DotNetRu.DataStore.Audit.Models
 
         public IEnumerable<SpeakerModel> Speakers { get; set; }
 
-        public IEnumerable<TalkModel> SeeAlsoTalks => CachedModelsProvider<TalkModel>.Get(seeAlsoTalksIds);
+        public IEnumerable<TalkModel> SeeAlsoTalks { get; set; } = Array.Empty<TalkModel>();
 
         public ICollection<Category> Categories { get; set; }
 
@@ -78,13 +72,11 @@ namespace DotNetRu.DataStore.Audit.Models
             }
         }
 
-        // TODO use several speakers common photo
-        public Uri SpeakerAvatar => this.Speakers.First().AvatarSmallURL;
+        public Uri SpeakerAvatar => this.Speakers.FirstOrDefault()?.AvatarSmallURL;
 
         public string SpeakerNames => string.Join(", ", this.Speakers.Select(x => x.FullName));
 
-        public ImageSource CommunityLogo => ImageSource.FromResource(
-            this.Sessions.First().Meetup.CommunityID + ".png", typeof(RealmService).GetTypeInfo().Assembly);
+        public string CommunityID => this.Sessions.FirstOrDefault()?.Meetup?.CommunityID;
 
         public IEnumerable<SessionModel> Sessions { get; set; }
     }

@@ -22,12 +22,12 @@ internal static partial class Program
             "Each session needs exactly one parent and a reverse link from its talk.");
         Check(archive.Meetups.Sum(m => m.Friends.Count()) == 241 &&
               archive.Meetups.All(m => m.Friends.All(f => f.Meetups.Contains(m))), "Broken meetup–friend links.");
-        Check(archive.Talks.Sum(t => t.Speakers.Count) == 547 &&
+        Check(archive.Talks.Sum(t => t.Speakers.Count()) == 547 &&
               archive.Talks.All(t => t.Speakers.All(s => s.Talks.Contains(t))), "Broken talk–speaker links.");
-        Check(archive.Talks.Sum(t => t.SeeAlsoTalks.Count) == 11, "Missing related talks.");
+        Check(archive.Talks.Sum(t => t.SeeAlsoTalks.Count()) == 11, "Missing related talks.");
         var series = archive.Talks.Single(t => t.Id == "Lack-of-CPlusPlus-in-CSharp-1");
         Check(series.SeeAlsoTalks.Select(t => t.Id).SequenceEqual(["Lack-of-CPlusPlus-in-CSharp-2", "Lack-of-CPlusPlus-in-CSharp-3"])
-              && series.SeeAlsoTalks[0].SeeAlsoTalks[0] == series, "Related talk order or cyclic reference changed.");
+              && series.SeeAlsoTalks.First().SeeAlsoTalks.First() == series, "Related talk order or cyclic reference changed.");
 
         var meetup = archive.Meetups.Single(m => m.Id == "SpbDotNet-119");
         var first = meetup.Sessions.First();
@@ -36,7 +36,7 @@ internal static partial class Program
               meetup.EndTime == meetup.Sessions.Last().EndTime.LocalDateTime, "Unexpected meetup date or time.");
         Check(meetup.Friends.Select(f => f.Id).SequenceEqual(["Altenar", "DotNext"]) &&
               first.Talk.Id == "Heartbeat-from-Ping-to-Management" &&
-              first.Talk.Speakers[0].FullName == "Александр Илларионов", "First offline navigation path changed.");
+              first.Talk.Speakers.First().FullName == "Александр Илларионов", "First offline navigation path changed.");
         Check(archive.Meetups.Count(m => m.Venue == null) == 34 &&
               archive.Meetups.Single(m => m.Id == "SpbDotNet-86").Venue == null, "Missing venue should remain null.");
 

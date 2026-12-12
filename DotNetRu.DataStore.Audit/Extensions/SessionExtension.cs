@@ -11,6 +11,7 @@
         {
             return new SessionModel
             {
+                Id = session.Id,
                 StartTime = session.StartTime,
                 EndTime = session.EndTime,
                 Talk = session.Talk.ToModel(),

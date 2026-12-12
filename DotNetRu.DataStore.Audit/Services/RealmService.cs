@@ -6,90 +6,88 @@ using AutoMapper;
 using DotNetRu.DataStore.Audit.Extensions;
 using DotNetRu.DataStore.Audit.Models;
 using DotNetRu.DataStore.Audit.RealmModels;
-using DotNetRu.AppUtils;
-using Microsoft.AppCenter.Crashes;
 using Realms;
-using Xamarin.Essentials;
-using Xamarin.Forms;
 
 namespace DotNetRu.DataStore.Audit.Services
 {
-    public class RealmService
+    // Legacy desktop tooling only. The mobile app uses OfflineArchive.
+    public sealed class RealmService : IDisposable
     {
-        private static readonly Lazy<RealmService> lazy =
-            new Lazy<RealmService>(() => new RealmService());
+        private const string RealmOfflineResourceName = "DotNetRuOffline.realm";
+        private readonly string workingDirectory;
+        private readonly Realm realm;
 
-        public static RealmService Instance { get { return lazy.Value; } }
+        public static RealmService Instance { get; private set; }
+
+        public static Realm OfflineRealm => Instance?.realm
+            ?? throw new InvalidOperationException("Open the offline database before querying it.");
 
         private RealmService()
         {
+            workingDirectory = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString("N"));
+            Directory.CreateDirectory(workingDirectory);
+            try
+            {
+                var path = Path.Combine(workingDirectory, RealmOfflineResourceName);
+                using (var resource = typeof(RealmService).Assembly.GetManifestResourceStream(RealmOfflineResourceName)
+                    ?? throw new InvalidDataException("Missing embedded archive."))
+                using (var copy = new FileStream(path, FileMode.CreateNew, FileAccess.Write))
+                {
+                    resource.CopyTo(copy);
+                }
+
+                realm = Realm.GetInstance(new RealmConfiguration(path) { IsReadOnly = true });
+            }
+            catch
+            {
+                Directory.Delete(workingDirectory, recursive: true);
+                throw;
+            }
         }
 
-        private const string RealmOfflineResourceName = "DotNetRuOffline.realm";
-
-        public static Realm OfflineRealm { get; set; }
-
-        public static void InitializeOfflineDatabase()
+        public static RealmService InitializeOfflineDatabase()
         {
-            var shouldCopyEmbeddedRealm = VersionTracking.IsFirstLaunchForCurrentBuild;
-#if DEBUG
-            shouldCopyEmbeddedRealm = true;
-#endif
-            if (shouldCopyEmbeddedRealm)
+            if (Instance != null)
             {
-                CopyEmbeddedRealm();
+                throw new InvalidOperationException("The offline database is already open.");
             }
 
-            OfflineRealm = Realm.GetInstance(GetOfflineRealmPath());
-            OfflineRealm.Error += (s, e) =>
+            return Instance = new RealmService();
+        }
+
+        public void Dispose()
+        {
+            if (Instance != this)
             {
-                Crashes.TrackError(e.Exception, new Dictionary<string, string>
-                    {
-                        {"Realm fatal error", "unknown" },
-                        {"Error description", $"Some error reported by offline realm. See {e.Exception?.Message}" }
-                    });
-            };
+                return;
+            }
 
-            OfflineRealm.RealmChanged += (s, e) => MessagingCenter.Send(Instance, MessageKeys.RealmUpdated);
+            Instance = null;
+            CachedModelsProvider<TalkModel>.Clear();
+            realm.Dispose();
+            Directory.Delete(workingDirectory, recursive: true);
         }
 
-        private static void CopyEmbeddedRealm()
-        {
-            File.WriteAllBytes(GetOfflineRealmPath(), ResourceHelper.ExtractResource(RealmOfflineResourceName));
-        }
-
-        private static string GetOfflineRealmPath()
-        {
-            var documentsPath = Environment.GetFolderPath(Environment.SpecialFolder.Personal);
-            return Path.Combine(documentsPath, "ConferenceOffline.realm");
-        }
-
-        private static MapperConfiguration MapperConfiguration = new MapperConfiguration(cfg =>
+        private static readonly MapperConfiguration MapperConfiguration = new MapperConfiguration(cfg =>
         {
             cfg.CreateMap<Speaker, SpeakerModel>().ConvertUsing(x => x.ToModel());
             cfg.CreateMap<Venue, VenueModel>().ConvertUsing(x => x.ToModel());
             cfg.CreateMap<Friend, FriendModel>().ConvertUsing(x => x.ToModel());
             cfg.CreateMap<Talk, TalkModel>().ConvertUsing(x => x.ToModel());
-            cfg.CreateMap<RealmModels.Session, SessionModel>().ConvertUsing(x => x.ToModel());
+            cfg.CreateMap<Session, SessionModel>().ConvertUsing(x => x.ToModel());
             cfg.CreateMap<Meetup, MeetupModel>().ConvertUsing(x => x.ToModel());
             cfg.CreateMap<Community, CommunityModel>().ConvertUsing(x => x.ToModel());
         });
 
         public static IEnumerable<TAppModel> Get<TAppModel>()
         {
-            var realmType = MapperConfiguration.GetAllTypeMaps().Single(x => x.DestinationType == typeof(TAppModel)).SourceType;
-
-            var mapper = MapperConfiguration.CreateMapper();
-
-            return OfflineRealm.All(realmType.Name).ToList().Select(mapper.Map<TAppModel>);
+            return Get<TAppModel>(OfflineRealm);
         }
 
         public static IEnumerable<TAppModel> Get<TAppModel>(Realm realm)
         {
             var realmType = MapperConfiguration.GetAllTypeMaps().Single(x => x.DestinationType == typeof(TAppModel)).SourceType;
-
             var mapper = MapperConfiguration.CreateMapper();
-
             return realm?.All(realmType.Name).ToList().Select(mapper.Map<TAppModel>);
         }
     }

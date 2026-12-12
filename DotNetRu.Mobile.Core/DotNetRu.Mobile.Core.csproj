@@ -6,9 +6,9 @@
 
     <!-- Reuse the plain model sources without importing the backend's Realm/Fody packages. -->
     <ItemGroup>
-        <Compile Include="../DotNetRu.DataStore.Audit/Models/*Model.cs"
-                 Exclude="../DotNetRu.DataStore.Audit/Models/TalkModel.cs"
-                 LinkBase="Models" />
+        <Compile Include="../DotNetRu.DataStore.Audit/Models/*Model.cs" LinkBase="Models" />
+        <Compile Include="../DotNetRu.DataStore.Audit/Models/Category.cs" LinkBase="Models" />
+        <Compile Include="../DotNetRu.DataStore.Audit/Services/IIdentified.cs" LinkBase="Models" />
         <Compile Include="../DotNetRu.Models/Social/*.cs"
                  Exclude="../DotNetRu.Models/Social/Tweet.cs"
                  LinkBase="Social" />

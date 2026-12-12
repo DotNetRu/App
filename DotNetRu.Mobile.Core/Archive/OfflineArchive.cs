@@ -95,6 +95,7 @@ public sealed class OfflineArchive
         {
             Id = t.Id,
             Title = t.Title,
+            ShortTitle = t.Title,
             Abstract = t.Description,
             PresentationUrl = t.SlidesUrl,
             VideoUrl = t.VideoUrl,

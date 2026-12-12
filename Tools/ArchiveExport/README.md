@@ -23,3 +23,15 @@ The script restores and builds the exporter and the original `DotNetRu.Models` p
 Format 1 stores the source SHA-256, Audit revision, Realm schema version and seven tables in ordinal ID order. It retains forward relationships in their original order, including multi-speaker talks and related talks. Only IDs cross table boundaries. The [mobile loader](../../DotNetRu.Mobile.Core/Archive/OfflineArchive.cs) creates one instance per row and reconstructs reverse links. Session timestamps stay as stored, including the zero and negative intervals in Audit `65e8ba4`. Display dates use device local time. Calendar handling checks for invalid intervals before writing events.
 
 For an offline UI check open **Meetups → Встреча SpbDotNet №119 → Heartbeat → Александр Илларионов**. Also check `SpbDotNet-86` without a venue and the bundled DotNetRu icon used when a community has no logo, currently `SevDotNet`.
+
+## Check the desktop Realm reader
+
+The original [Audit project](../../DotNetRu.DataStore.Audit) still embeds `DotNetRuOffline.realm` under that logical name. This separate console check loads a read-only temporary copy from the owning assembly, compares converted records with the Realm tables and verifies that the copy disappears on disposal. Use the same x64 SDK as for export.
+
+```sh
+(
+    export DOTNET_ROOT="${DOTNET_ROOT_X64:-/usr/local/share/dotnet/x64}"
+    "$DOTNET_ROOT/dotnet" build DotNetRu.RealmTests --configuration Release -m:1 -p:UseSharedCompilation=false &&
+    "$DOTNET_ROOT/dotnet" DotNetRu.RealmTests/bin/Release/netcoreapp3.1/DotNetRu.RealmTests.dll
+)
+```
