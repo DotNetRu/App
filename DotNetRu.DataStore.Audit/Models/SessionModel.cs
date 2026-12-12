@@ -4,6 +4,8 @@
 
     public class SessionModel
     {
+        public string Id { get; set; }
+
         public TalkModel Talk { get; set; }
 
         public DateTimeOffset StartTime { get; set; }
