@@ -12,11 +12,14 @@
 <a href="https://play.google.com/store/apps/details?id=com.dotnetru.droid" target="_blank"><img alt="Get it on Google Play" src="https://imgur.com/YQzmZi9.png" width="153" height="46"></a> <a href="https://itunes.apple.com/us/app/dotnetru/id1293895734?ls=1&mt=8" target="_blank"><img src="https://imgur.com/GdGqPMY.png" width="135" height="40"></a>
 
 ## Скриншоты
-![ios_news](https://is3-ssl.mzstatic.com/image/thumb/Purple118/v4/12/10/1f/12101f51-09cd-a6ac-9e9c-b8f237604634/source/230x0w.png) ![android_news](https://lh3.googleusercontent.com/r99Q2BiavXCV01A5SBiExR-JB8rNiL6q4-yIRDhoslvGoB2ISg8O3X1mT2PmpWmP=h409)
 
-![ios_speakers](https://is5-ssl.mzstatic.com/image/thumb/Purple118/v4/a7/64/5f/a7645fb3-77a5-6105-31b0-5e8c3275ac8a/source/230x0w.png) ![android_spealers](https://lh3.googleusercontent.com/KBKf_B589k1Hffbb9lxY4yOYWopneQ0K-ykzVPs3VtNOPHZP-IqMzfWx6Rb87ZP37w=h409)
+Встреча SpbDotNet №119 в приложении на .NET MAUI 11. Расписание, описания докладов и карточки спикеров доступны без подключения к сети.
 
-![ios_meetups](https://is3-ssl.mzstatic.com/image/thumb/Purple128/v4/56/d6/0a/56d60aa2-8175-3f14-4e8b-12469b968090/source/230x0w.png) ![android_meetups](https://lh3.googleusercontent.com/YbW7QEbM-cSIjS6XYs9IsffkvtSJr665PVL8N_GdoRDUQpG1CllRuEsqY3LhsebWxlA=h409)
+| Android | iOS |
+| --- | --- |
+| <img src="docs/maui-screenshots/android-meetup.png" alt="Встреча на Pixel 5 в авиарежиме" width="260"> | <img src="docs/maui-screenshots/ios-meetup-live.png" alt="Встреча на iPhone 17" width="260"> |
+
+[Другие экраны и результаты проверки](docs/MAUI-VERIFICATION.md#captured-archive-navigation)
 
 ## Поддерживаемые устройства
 
