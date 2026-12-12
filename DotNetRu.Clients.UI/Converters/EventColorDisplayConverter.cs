@@ -1,10 +1,9 @@
-﻿namespace DotNetRu.Clients.UI.Converters
+namespace DotNetRu.Clients.UI.Converters
 {
     using System;
     using System.Diagnostics;
     using System.Globalization;
 
-    using Xamarin.Forms;
 
     public class EventColorDisplayConverter : IValueConverter
     {
@@ -19,7 +18,7 @@
 
                 return DateTime.UtcNow > ((DateTime)value).ToUniversalTime()
                            ? (Color)Application.Current.Resources["Primary"]
-                           : Color.FromHex("cf18fd");
+                           : Color.FromArgb("cf18fd");
             }
             catch (Exception ex)
             {

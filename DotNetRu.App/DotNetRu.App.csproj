@@ -23,6 +23,9 @@
     <ApplicationId>com.pfedotovsky.dotnetru</ApplicationId>
     <SupportedOSPlatformVersion>15.0</SupportedOSPlatformVersion>
   </PropertyGroup>
+  <ItemGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">
+    <BundleResource Include="Platforms/iOS/PrivacyInfo.xcprivacy" LogicalName="PrivacyInfo.xcprivacy" />
+  </ItemGroup>
   <ItemGroup>
     <MauiIcon Include="Resources/AppIcon/appicon.png" />
     <MauiSplashScreen Include="Resources/Splash/splash.png" Color="#1D2C4A" BaseSize="160,160" />

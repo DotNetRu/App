@@ -1,34 +1,10 @@
-using System.Diagnostics;
+using DotNetRu.Clients.Portable.Interfaces;
+using DotNetRu.Clients.Portable.Model;
 
-namespace DotNetRu.Clients.UI.Pages
+namespace DotNetRu.Clients.UI.Pages;
+
+public abstract class BasePage : ContentPage, IProvidePageInfo
 {
-    using System;
-
-    using DotNetRu.Clients.Portable.Interfaces;
-    using DotNetRu.Clients.Portable.Model;
-
-    using Xamarin.Forms;
-
-    public abstract class BasePage : ContentPage, IProvidePageInfo
-    {
-        private Stopwatch appeared;
-
-        public abstract AppPage PageType { get; }
-
-        protected string ItemId { get; set; }
-
-        protected override void OnAppearing()
-        {
-            this.appeared = Stopwatch.StartNew();
-            App.Logger.TrackPage(this.PageType.ToString(), this.ItemId);
-
-            base.OnAppearing();
-        }
-
-        protected override void OnDisappearing()
-        {
-            App.Logger.TrackTimeSpent(this.PageType.ToString(), this.ItemId, TimeSpan.FromTicks(DateTime.UtcNow.Ticks).Subtract(this.appeared.Elapsed));
-            base.OnDisappearing();
-        }
-    }
+    public abstract AppPage PageType { get; }
+    protected string ItemId { get; set; }
 }

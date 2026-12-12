@@ -1,5 +1,4 @@
-﻿using System;
-using Xamarin.Forms;
+using System;
 
 namespace DotNetRu.Clients.UI.Controls
 {
@@ -7,8 +6,7 @@ namespace DotNetRu.Clients.UI.Controls
     {
         public PinchToZoomContainer ()
         {
-            if (Device.RuntimePlatform == Device.UWP)
-                return;
+
 
             var pinchGesture = new PinchGestureRecognizer ();
             pinchGesture.PinchUpdated += this.OnPinchUpdated;
@@ -17,7 +15,7 @@ namespace DotNetRu.Clients.UI.Controls
 
         double startScale;
 
-        double currentScale;
+        double currentScale = 1;
 
         double xOffset;
 
@@ -85,4 +83,3 @@ namespace DotNetRu.Clients.UI.Controls
         }
     }
 }
-

@@ -1,4 +1,4 @@
-﻿namespace DotNetRu.Clients.UI.Converters
+namespace DotNetRu.Clients.UI.Converters
 {
     using System;
     using System.Diagnostics;
@@ -6,7 +6,6 @@
 
     using DotNetRu.Clients.Portable.Extensions;
 
-    using Xamarin.Forms;
 
     public class EventDayNumberDisplayConverter : IValueConverter
     {

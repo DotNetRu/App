@@ -1,20 +1,6 @@
-﻿using Xamarin.Forms;
+namespace DotNetRu.Clients.UI.Cells;
 
-namespace DotNetRu.Clients.UI.Cells
+public partial class EvolveGroupHeaderView : ContentView
 {
-    public class EvolveGroupHeader : ViewCell
-    {
-        public EvolveGroupHeader()
-        {
-            this.View = new EvolveGroupHeaderView();
-        }
-    }
-    public partial class EvolveGroupHeaderView
-    {
-        public EvolveGroupHeaderView()
-        {
-            this.InitializeComponent();
-        }
-    }
+    public EvolveGroupHeaderView() => InitializeComponent();
 }
-

@@ -1,10 +1,9 @@
-﻿namespace DotNetRu.Clients.Portable.Model
+namespace DotNetRu.Clients.Portable.Model
 {
     using System.Windows.Input;
 
     using MvvmHelpers;
 
-    using Xamarin.Forms;
 
     public class MenuItem : ObservableObject
     {
@@ -27,4 +26,3 @@
         public ICommand Command {get; set; }
     }
 }
-
