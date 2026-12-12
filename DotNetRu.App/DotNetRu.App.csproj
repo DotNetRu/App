@@ -21,6 +21,7 @@
   </PropertyGroup>
   <PropertyGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">
     <ApplicationId>com.pfedotovsky.dotnetru</ApplicationId>
+    <RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == '' And '$(NETCoreSdkRuntimeIdentifier)' == 'osx-arm64'">iossimulator-arm64</RuntimeIdentifier>
     <SupportedOSPlatformVersion>15.0</SupportedOSPlatformVersion>
   </PropertyGroup>
   <ItemGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">
@@ -30,6 +31,8 @@
     <MauiIcon Include="Resources/AppIcon/appicon.png" />
     <MauiSplashScreen Include="Resources/Splash/splash.png" Color="#1D2C4A" BaseSize="160,160" />
     <MauiImage Include="Resources/Images/*.png" />
+    <MauiImage Remove="Resources/Images/tab_*.png;Resources/Images/toolbar_share.png"
+               Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'" />
     <MauiImage Update="Resources/Images/tab_*.png" Resize="true" BaseSize="28,26" />
     <MauiImage Update="Resources/Images/toolbar_share.png" Resize="true" BaseSize="20,26" />
     <PackageReference Include="Microsoft.Maui.Controls" Version="11.0.20" />

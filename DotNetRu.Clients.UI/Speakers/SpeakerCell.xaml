@@ -6,7 +6,7 @@
     xmlns:models="clr-namespace:DotNetRu.DataStore.Audit.Models;assembly=DotNetRu.Mobile.Core"
     x:DataType="models:SpeakerModel">
     <Grid Padding="16,5" ColumnDefinitions="44,*" ColumnSpacing="16">
-        <controls:Avatar Source="{Binding AvatarSmallURL}" />
+        <controls:Avatar DisplayName="{Binding FullName}" Source="{Binding AvatarSmallURL}" />
         <VerticalStackLayout Grid.Column="1" Spacing="4" VerticalOptions="Center">
             <Label Text="{Binding FullName}" />
             <Label Text="{Binding Title}" Style="{StaticResource EvolveListItemDetailTextStyle}" />

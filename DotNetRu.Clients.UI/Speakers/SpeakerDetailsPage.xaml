@@ -19,7 +19,8 @@
                     <Border.GestureRecognizers>
                         <TapGestureRecognizer Tapped="OnPhotoTapped" />
                     </Border.GestureRecognizers>
-                    <Image Source="{Binding SpeakerModel.AvatarURL}" Aspect="AspectFill" />
+                    <controls:Avatar Source="{Binding SpeakerModel.AvatarURL}" DisplayName="{Binding SpeakerModel.FullName}"
+                                     HeightRequest="104" WidthRequest="104" />
                 </Border>
                 <Label Text="{Binding SpeakerModel.FullName}" TextColor="White" FontSize="22" HorizontalTextAlignment="Center" />
                 <Label Text="{Binding SpeakerModel.Title}" TextColor="White" HorizontalTextAlignment="Center" />

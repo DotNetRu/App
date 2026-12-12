@@ -25,7 +25,7 @@
                             <Grid.GestureRecognizers>
                                 <TapGestureRecognizer Tapped="OnSessionTapped" CommandParameter="{Binding .}" />
                             </Grid.GestureRecognizers>
-                            <controls:Avatar Source="{Binding Talk, Converter={StaticResource TalkLogo}}" />
+                            <controls:Avatar DisplayName="{Binding Talk.SpeakerNames}" Source="{Binding Talk, Converter={StaticResource TalkLogo}}" />
                             <VerticalStackLayout Grid.Column="1" Spacing="6">
                                 <Label Text="{Binding Talk.Title}" />
                                 <Label Text="{Binding ., Converter={StaticResource SessionTime}}" Style="{StaticResource EvolveListItemDetailTextStyle}" />
