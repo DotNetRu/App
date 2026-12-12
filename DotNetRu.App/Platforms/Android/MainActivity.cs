@@ -1,5 +1,7 @@
 using Android.App;
 using Android.Content.PM;
+using Android.OS;
+using AndroidX.Core.View;
 
 namespace DotNetRu.App;
 
@@ -10,4 +12,12 @@ namespace DotNetRu.App;
         ConfigChanges.Density)]
 public class MainActivity : MauiAppCompatActivity
 {
+    protected override void OnCreate(Bundle? savedInstanceState)
+    {
+        base.OnCreate(savedInstanceState);
+        if (Window != null)
+        {
+            WindowCompat.GetInsetsController(Window, Window.DecorView)?.AppearanceLightStatusBars = false;
+        }
+    }
 }

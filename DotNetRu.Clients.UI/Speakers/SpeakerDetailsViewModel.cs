@@ -1,11 +1,7 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
-using DotNetRu.AppUtils;
 using DotNetRu.DataStore.Audit.Models;
 using DotNetRu.Utils.Helpers;
-
-using FormsToolkit;
 
 using MvvmHelpers;
 
@@ -15,10 +11,6 @@ namespace DotNetRu.Clients.Portable.ViewModel
 {
     public class SpeakerDetailsViewModel : ViewModelBase
     {
-        private MenuItem selectedFollowItem;
-
-        private TalkModel selectedTalkModel;
-
         public SpeakerDetailsViewModel(SpeakerModel speakerModel)
         {
             SpeakerModel = speakerModel;
@@ -101,42 +93,8 @@ namespace DotNetRu.Clients.Portable.ViewModel
 
         public ObservableRangeCollection<MenuItem> FollowItems { get; } = new ObservableRangeCollection<MenuItem>();
 
-        public MenuItem SelectedFollowItem
-        {
-            get => this.selectedFollowItem;
+        public bool HasBiography => !string.IsNullOrWhiteSpace(SpeakerModel.Biography);
 
-            set
-            {
-                this.selectedFollowItem = value;
-                this.OnPropertyChanged();
-                if (this.selectedFollowItem == null)
-                {
-                    return;
-                }
-
-                this.LaunchBrowserCommand.Execute(new Uri(this.selectedFollowItem.Parameter));
-
-                this.SelectedFollowItem = null;
-            }
-        }
-
-        public TalkModel SelectedTalkModel
-        {
-            get => this.selectedTalkModel;
-
-            set
-            {
-                this.selectedTalkModel = value;
-                this.OnPropertyChanged();
-                if (this.selectedTalkModel == null)
-                {
-                    return;
-                }
-
-                MessagingService.Current.SendMessage(MessageKeys.NavigateToSession, this.selectedTalkModel);
-
-                this.SelectedTalkModel = null;
-            }
-        }
+        public bool HasLinks => FollowItems.Count > 0;
     }
 }

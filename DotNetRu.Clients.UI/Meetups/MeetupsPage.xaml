@@ -1,117 +1,50 @@
-<?xml version="1.0" encoding="UTF-8" ?>
 <pages:BasePage
     x:Class="DotNetRu.Clients.UI.Pages.Meetups.MeetupsPage"
-    xmlns="http://xamarin.com/schemas/2014/forms"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:cells="clr-namespace:DotNetRu.Clients.UI.Cells;assembly=DotNetRu.Clients.UI"
-    xmlns:converters="clr-namespace:DotNetRu.Clients.UI.Converters;assembly=DotNetRu.Clients.UI"
-    xmlns:imagecircle="clr-namespace:ImageCircle.Forms.Plugin.Abstractions;assembly=ImageCircle.Forms.Plugin"
-    xmlns:pages="clr-namespace:DotNetRu.Clients.UI.Pages;assembly=DotNetRu.Clients.UI"
-    Title="{Binding Resources[Meetups]}"
-    BackgroundColor="{DynamicResource WindowBackground}"
-    Icon="tab_events.png">
+    xmlns:cells="clr-namespace:DotNetRu.Clients.UI.Cells"
+    xmlns:converters="clr-namespace:DotNetRu.Clients.UI.Converters"
+    xmlns:loc="clr-namespace:DotNetRu.Clients.UI.Localization"
+    xmlns:models="clr-namespace:DotNetRu.DataStore.Audit.Models;assembly=DotNetRu.Mobile.Core"
+    xmlns:pages="clr-namespace:DotNetRu.Clients.UI.Pages"
+    xmlns:vm="clr-namespace:DotNetRu.Clients.Portable.ViewModel"
+    x:DataType="vm:MeetupsViewModel"
+    Title="{x:Static loc:AppResources.Meetups}">
     <ContentPage.Resources>
-        <ResourceDictionary>
-            <converters:EventDateDisplayConverter x:Key="EventDateDisplayConverter" />
-            <converters:EventDayNumberDisplayConverter x:Key="EventDayNumberDisplayConverter" />
-            <converters:EventDayDisplayConverter x:Key="EventDayDisplayConverter" />
-            <converters:EventColorDisplayConverter x:Key="EventColorDisplayConverter" />
-        </ResourceDictionary>
+        <converters:EventDateDisplayConverter x:Key="EventDateDisplayConverter" />
+        <converters:EventDayNumberDisplayConverter x:Key="EventDayNumberDisplayConverter" />
+        <converters:EventDayDisplayConverter x:Key="EventDayDisplayConverter" />
+        <converters:EventColorDisplayConverter x:Key="EventColorDisplayConverter" />
     </ContentPage.Resources>
-    <AbsoluteLayout HorizontalOptions="FillAndExpand" VerticalOptions="FillAndExpand">
-        <ListView
-            x:Name="ListViewEvents"
-            AbsoluteLayout.LayoutBounds="0,0,1,1"
-            AbsoluteLayout.LayoutFlags="All"
-            BackgroundColor="White"
-            CachingStrategy="RecycleElement"
-            GroupDisplayBinding="{Binding Key}"
-            HasUnevenRows="true"
-            IsGroupingEnabled="true"
-            IsPullToRefreshEnabled="False"
-            IsRefreshing="{Binding IsBusy, Mode=OneWay}"
-            IsVisible="{Binding IsNotBusy}"
-            ItemsSource="{Binding MeetupsByMonth}"
-            RefreshCommand="{Binding ForceRefreshCommand}"
-            StyleId="MeetupModelsPageIdentifier">
-            <ListView.SeparatorColor>
-                <OnPlatform x:TypeArguments="Color" iOS="{StaticResource ListSeparator}" />
-            </ListView.SeparatorColor>
-            <ListView.GroupHeaderTemplate>
-                <DataTemplate>
-                    <ViewCell>
-                        <ViewCell.Height>
-                            <OnPlatform x:TypeArguments="x:Double" iOS="28" />
-                        </ViewCell.Height>
-                        <cells:EvolveGroupHeaderView />
-                    </ViewCell>
-                </DataTemplate>
-            </ListView.GroupHeaderTemplate>
-            <ListView.ItemTemplate>
-                <DataTemplate>
-                    <ViewCell StyleId="disclosure">
-                        <Grid
-                            Padding="{StaticResource StandardPadding}"
-                            ColumnDefinitions="50, *"
-                            ColumnSpacing="{StaticResource StandardSpacing}">
-                            <StackLayout Spacing="{StaticResource SmallSpacing}" VerticalOptions="Center">
-                                <Frame
-                                    Padding="0"
-                                    BackgroundColor="{Binding StartTime, Converter={StaticResource EventColorDisplayConverter}}"
-                                    CornerRadius="20"
-                                    HasShadow="false"
-                                    HeightRequest="40"
-                                    HorizontalOptions="Center"
-                                    VerticalOptions="Center"
-                                    WidthRequest="40">
-                                    <Label
-                                        HorizontalOptions="Center"
-                                        HorizontalTextAlignment="Center"
-                                        Text="{Binding StartTime, Converter={StaticResource EventDayNumberDisplayConverter}}"
-                                        TextColor="White"
-                                        VerticalOptions="Center"
-                                        VerticalTextAlignment="Center" />
-                                </Frame>
-                                <Label
-                                    HorizontalOptions="Center"
-                                    HorizontalTextAlignment="Center"
-                                    Text="{Binding StartTime, Converter={StaticResource EventDayDisplayConverter}, ConverterParameter={Binding Resources[CultureInfo]}}"
-                                    VerticalTextAlignment="Center" />
-                            </StackLayout>
-                            <StackLayout
-                                Grid.Column="1"
-                                HorizontalOptions="FillAndExpand"
-                                VerticalOptions="Center">
-                                <Label
-                                    Style="{DynamicResource EvolveListItemTextStyle}"
-                                    StyleId="MeetupModelItemTitle"
-                                    Text="{Binding Title}" />
-                                <Label
-                                    Style="{DynamicResource EvolveListItemDetailTextStyle}"
-                                    StyleId="MeetupModelItemTime"
-                                    Text="{Binding ., Converter={StaticResource EventDateDisplayConverter}}" />
-                            </StackLayout>
-                        </Grid>
-                    </ViewCell>
-                </DataTemplate>
-            </ListView.ItemTemplate>
-        </ListView>
-        <StackLayout
-            AbsoluteLayout.LayoutBounds="0.5,0.5,-1,-1"
-            AbsoluteLayout.LayoutFlags="PositionProportional"
-            IsVisible="{Binding IsBusy}">
-            <StackLayout.Orientation>
-                <OnPlatform x:TypeArguments="StackOrientation" iOS="Horizontal" />
-            </StackLayout.Orientation>
-            <ActivityIndicator IsRunning="{Binding IsBusy}">
-                <ActivityIndicator.Color>
-                    <OnPlatform x:TypeArguments="Color" Android="{StaticResource Accent}" />
-                </ActivityIndicator.Color>
-            </ActivityIndicator>
-            <Label
-                HorizontalOptions="Center"
-                Style="{DynamicResource EvolveListItemTextStyle}"
-                Text="{Binding Resources[LoadingMeetups]}" />
-        </StackLayout>
-    </AbsoluteLayout>
+    <CollectionView AutomationId="Meetups" BackgroundColor="White" IsGrouped="True"
+                    SelectionMode="Single" SelectionChanged="OnSelected" ItemsSource="{Binding MeetupsByMonth}">
+        <CollectionView.GroupHeaderTemplate>
+            <DataTemplate>
+                <cells:EvolveGroupHeaderView />
+            </DataTemplate>
+        </CollectionView.GroupHeaderTemplate>
+        <CollectionView.ItemTemplate>
+            <DataTemplate x:DataType="models:MeetupModel">
+                <VerticalStackLayout>
+                    <Grid Padding="16" ColumnDefinitions="50,*" ColumnSpacing="16">
+                        <VerticalStackLayout Spacing="4" VerticalOptions="Center">
+                            <Border BackgroundColor="{Binding StartTime, Converter={StaticResource EventColorDisplayConverter}}"
+                                    StrokeThickness="0" StrokeShape="RoundRectangle 20"
+                                    HeightRequest="40" WidthRequest="40" HorizontalOptions="Center">
+                                <Label HorizontalOptions="Center" VerticalOptions="Center" TextColor="White"
+                                       Text="{Binding StartTime, Converter={StaticResource EventDayNumberDisplayConverter}}" />
+                            </Border>
+                            <Label HorizontalOptions="Center" Text="{Binding StartTime, Converter={StaticResource EventDayDisplayConverter}}" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="1" Spacing="6" VerticalOptions="Center">
+                            <Label Text="{Binding Title}" />
+                            <Label Style="{StaticResource EvolveListItemDetailTextStyle}"
+                                   Text="{Binding ., Converter={StaticResource EventDateDisplayConverter}}" />
+                        </VerticalStackLayout>
+                    </Grid>
+                    <BoxView HeightRequest="1" Color="{StaticResource Divider}" />
+                </VerticalStackLayout>
+            </DataTemplate>
+        </CollectionView.ItemTemplate>
+    </CollectionView>
 </pages:BasePage>
