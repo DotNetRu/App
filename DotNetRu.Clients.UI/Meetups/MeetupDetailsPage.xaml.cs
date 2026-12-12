@@ -1,5 +1,4 @@
 using System;
-using DotNetRu.Clients.Portable.Model;
 using DotNetRu.Clients.UI.Helpers;
 using DotNetRu.Clients.UI.Localization;
 using DotNetRu.Clients.UI.Meetups;
@@ -9,7 +8,7 @@ using DotNetRu.DataStore.Audit.Models;
 
 namespace DotNetRu.Clients.UI.Pages.Sessions;
 
-public partial class MeetupDetailsPage : BasePage
+public partial class MeetupDetailsPage : ContentPage
 {
     private readonly MeetupDetailsViewModel viewModel;
 
@@ -18,8 +17,6 @@ public partial class MeetupDetailsPage : BasePage
         InitializeComponent();
         BindingContext = viewModel = new MeetupDetailsViewModel(meetup, calendar);
     }
-
-    public override AppPage PageType => AppPage.Meetup;
 
     protected override async void OnAppearing()
     {

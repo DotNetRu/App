@@ -4,7 +4,6 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Remove="Settings.cs" />
     <EmbeddedResource Include="Config/config.json" Condition="'$(Configuration)' != 'Release'" LogicalName="config.json" />
     <EmbeddedResource Include="Config/config.PROD.json" Condition="'$(Configuration)' == 'Release'" LogicalName="config.json" />
   </ItemGroup>

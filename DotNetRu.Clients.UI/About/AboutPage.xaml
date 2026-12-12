@@ -1,13 +1,12 @@
-<pages:BasePage
+<ContentPage
     x:Class="DotNetRu.Clients.UI.Pages.About.AboutPage"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:loc="clr-namespace:DotNetRu.Clients.UI.Localization"
-    xmlns:pages="clr-namespace:DotNetRu.Clients.UI.Pages"
     xmlns:vm="clr-namespace:DotNetRu.Clients.Portable.ViewModel"
     x:DataType="vm:AboutViewModel"
     Title="{x:Static loc:AppResources.About}">
-    <pages:BasePage.Resources>
+    <ContentPage.Resources>
         <Style x:Key="SectionHeader" TargetType="Label">
             <Setter Property="Padding" Value="16,8" />
             <Setter Property="FontSize" Value="16" />
@@ -20,7 +19,7 @@
             <Setter Property="FontSize" Value="16" />
             <Setter Property="BackgroundColor" Value="White" />
         </Style>
-    </pages:BasePage.Resources>
+    </ContentPage.Resources>
     <ScrollView AutomationId="AboutScroll">
         <VerticalStackLayout BackgroundColor="#f5f5f5" Spacing="1">
             <Label Style="{StaticResource MenuEntry}">
@@ -95,4 +94,4 @@
             </Label>
         </VerticalStackLayout>
     </ScrollView>
-</pages:BasePage>
+</ContentPage>

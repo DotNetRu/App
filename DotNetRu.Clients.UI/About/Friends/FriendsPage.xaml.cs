@@ -1,5 +1,4 @@
 using System.Linq;
-using DotNetRu.Clients.Portable.Model;
 using DotNetRu.Clients.Portable.ViewModel;
 using DotNetRu.Clients.UI.Helpers;
 using DotNetRu.DataStore.Audit.Models;
@@ -13,8 +12,6 @@ public partial class FriendsPage
         InitializeComponent();
         BindingContext = new FriendsViewModel();
     }
-
-    public override AppPage PageType => AppPage.Friends;
 
     private async void OnFriendSelected(object sender, SelectionChangedEventArgs args)
     {

@@ -22,9 +22,4 @@
     <EmbeddedResource Update="Localization/AppResources.ru.resx" LogicalName="DotNetRu.Clients.UI.Localization.AppResources.ru.resources" />
     <MauiXaml Update="**/*.xaml" LogicalName="%(Filename).xaml" />
   </ItemGroup>
-  <ItemGroup>
-    <!-- Exclude superseded Forms-only controls while comparing the two clients. -->
-    <Compile Remove="Feedback/**;Effects/**;Helpers/MessagingUtils.cs;Handlers/**;News/SocialPostImagePage*;News/NotificationsViewModel.cs;News/VkontakteService.cs;About/AboutItemType.cs;About/AboutPageItem.cs;About/AboutTemplateSelector.cs;Meetups/Filter*;Meetups/MeetupDetailsItemType.cs;Meetups/MeetupDetailsPageItem.cs;Meetups/MeetupDetailsTemplateSelector.cs;Meetups/TalkModelExtensions.cs;Speakers/SpeakerExtensions.cs;AppShellViewModel.cs;Localization/LocalizableTab.cs;Controls/AlwaysScrollView.cs;Controls/CardView.cs;Controls/NonScrollableListView.cs;Controls/*Divider*;Converters/MeetupDetailsPageItemsToVisibleConverter.cs;Converters/TranslateConverter.cs" />
-    <MauiXaml Remove="Feedback/**;News/SocialPostImagePage.xaml;Meetups/FilterSessionsPage.xaml;Controls/*Divider.xaml" />
-  </ItemGroup>
 </Project>

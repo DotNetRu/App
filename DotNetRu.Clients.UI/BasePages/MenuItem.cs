@@ -21,8 +21,6 @@ namespace DotNetRu.Clients.Portable.Model
 
         public string Parameter {get; set; }
 
-        public AppPage Page { get; set; }
-
         public ICommand Command {get; set; }
     }
 }

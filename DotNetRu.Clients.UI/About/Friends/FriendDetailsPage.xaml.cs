@@ -1,5 +1,4 @@
 using System.Threading.Tasks;
-using DotNetRu.Clients.Portable.Model;
 using DotNetRu.Clients.Portable.ViewModel;
 using DotNetRu.Clients.UI.Helpers;
 using DotNetRu.Clients.UI.News;
@@ -16,8 +15,6 @@ public partial class FriendDetailsPage
         InitializeComponent();
         BindingContext = new FriendDetailsViewModel(friend, OpenMeetupAsync);
     }
-
-    public override AppPage PageType => AppPage.Friend;
 
     private Task OpenMeetupAsync(MeetupModel meetup)
     {

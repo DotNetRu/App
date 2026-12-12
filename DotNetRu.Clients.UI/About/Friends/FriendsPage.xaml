@@ -1,11 +1,10 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<pages:BasePage
+<ContentPage
     x:Class="DotNetRu.Clients.UI.Pages.Friends.FriendsPage"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:cells="clr-namespace:DotNetRu.Clients.UI.Cells"
     xmlns:loc="clr-namespace:DotNetRu.Clients.UI.Localization"
-    xmlns:pages="clr-namespace:DotNetRu.Clients.UI.Pages"
     xmlns:vm="clr-namespace:DotNetRu.Clients.Portable.ViewModel"
     x:DataType="vm:FriendsViewModel"
     Title="{x:Static loc:AppResources.Friends}"
@@ -18,4 +17,4 @@
             </DataTemplate>
         </CollectionView.ItemTemplate>
     </CollectionView>
-</pages:BasePage>
+</ContentPage>

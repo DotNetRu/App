@@ -1,4 +1,4 @@
-<pages:BasePage
+<ContentPage
     x:Class="DotNetRu.Clients.UI.Pages.Sessions.TalkPage"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
@@ -6,7 +6,6 @@
     xmlns:controls="clr-namespace:DotNetRu.Clients.UI.Controls"
     xmlns:loc="clr-namespace:DotNetRu.Clients.UI.Localization"
     xmlns:models="clr-namespace:DotNetRu.DataStore.Audit.Models;assembly=DotNetRu.Mobile.Core"
-    xmlns:pages="clr-namespace:DotNetRu.Clients.UI.Pages"
     xmlns:vm="clr-namespace:DotNetRu.Clients.Portable.ViewModel"
     x:DataType="vm:TalkViewModel"
     Title="{x:Static loc:AppResources.Talk}" BackgroundColor="{StaticResource WindowBackgroundTable}">
@@ -56,4 +55,4 @@
             </Border>
         </VerticalStackLayout>
     </ScrollView>
-</pages:BasePage>
+</ContentPage>

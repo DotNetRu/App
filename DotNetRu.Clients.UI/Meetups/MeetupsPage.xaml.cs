@@ -1,5 +1,4 @@
 using System.Linq;
-using DotNetRu.Clients.Portable.Model;
 using DotNetRu.Clients.Portable.ViewModel;
 using DotNetRu.Clients.UI.Helpers;
 using DotNetRu.Clients.UI.News;
@@ -8,7 +7,7 @@ using DotNetRu.DataStore.Audit.Models;
 
 namespace DotNetRu.Clients.UI.Pages.Meetups;
 
-public partial class MeetupsPage : BasePage
+public partial class MeetupsPage : ContentPage
 {
     private readonly CalendarService calendar;
 
@@ -18,8 +17,6 @@ public partial class MeetupsPage : BasePage
         InitializeComponent();
         BindingContext = new MeetupsViewModel();
     }
-
-    public override AppPage PageType => AppPage.Meetups;
 
     private async void OnSelected(object sender, SelectionChangedEventArgs args)
     {

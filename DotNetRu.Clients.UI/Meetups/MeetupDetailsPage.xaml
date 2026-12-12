@@ -1,4 +1,4 @@
-<pages:BasePage
+<ContentPage
     x:Class="DotNetRu.Clients.UI.Pages.Sessions.MeetupDetailsPage"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
@@ -7,7 +7,6 @@
     xmlns:loc="clr-namespace:DotNetRu.Clients.UI.Localization"
     xmlns:meetups="clr-namespace:DotNetRu.Clients.UI.Meetups"
     xmlns:models="clr-namespace:DotNetRu.DataStore.Audit.Models;assembly=DotNetRu.Mobile.Core"
-    xmlns:pages="clr-namespace:DotNetRu.Clients.UI.Pages"
     x:DataType="meetups:MeetupDetailsViewModel"
     Title="{Binding MeetupModel.Title}">
     <ContentPage.Resources>
@@ -68,4 +67,4 @@
                     Clicked="OnCalendarClicked" IsEnabled="{Binding IsNotBusy}" />
         </VerticalStackLayout>
     </ScrollView>
-</pages:BasePage>
+</ContentPage>

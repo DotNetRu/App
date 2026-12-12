@@ -1,6 +1,5 @@
 using System;
 using System.Linq;
-using DotNetRu.Clients.Portable.Model;
 using DotNetRu.Clients.Portable.Services;
 using DotNetRu.Clients.Portable.ViewModel;
 using DotNetRu.Models.Social;
@@ -16,8 +15,6 @@ public partial class NewsPage
         InitializeComponent();
         BindingContext = viewModel = new NewsViewModel(service);
     }
-
-    public override AppPage PageType => AppPage.News;
 
     protected override async void OnAppearing()
     {
