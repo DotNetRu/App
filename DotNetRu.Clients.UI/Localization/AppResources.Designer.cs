@@ -88,7 +88,7 @@ namespace DotNetRu.Clients.UI.Localization {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Russian .NET community is a group of independent communities of .NET developers from Russia. We unite people around .Net platform to contribute to the experience and knowledge exchange. We hold meetings regularly to share news and best practices in software development! Find our more at .
+        ///   Looks up a localized string similar to DotNetRu brings together independent .NET user groups in Russia. We meet regularly to share news, experience and ideas about software development. Find out more at .
         /// </summary>
         public static string AboutText {
             get {
@@ -196,7 +196,7 @@ namespace DotNetRu.Clients.UI.Localization {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The DotNetRu mobile app was handcrafted by DotNetRu, based on the great work done by Xamarin.
+        ///   Looks up a localized string similar to The DotNetRu team built this mobile app with .NET MAUI.
         ///
         ///DotNetRu Team
         ///
@@ -681,7 +681,7 @@ namespace DotNetRu.Clients.UI.Localization {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Community newsletter subscription options have been reseted..
+        ///   Looks up a localized string similar to Subscriptions reset to defaults..
         /// </summary>
         public static string SubscriptionsResetedMessage {
             get {
@@ -690,7 +690,7 @@ namespace DotNetRu.Clients.UI.Localization {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Community newsletter subscription options have been saved..
+        ///   Looks up a localized string similar to Subscriptions saved..
         /// </summary>
         public static string SubscriptionsSavedMessage {
             get {

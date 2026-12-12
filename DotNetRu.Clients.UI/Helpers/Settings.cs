@@ -7,26 +7,28 @@ using DotNetRu.Mobile.Core.Feed;
 
 namespace DotNetRu.Clients.Portable.Helpers;
 
-public static class Settings
+public sealed class Settings(IPreferences preferences)
 {
+    public static Settings Default { get; } = new(Preferences.Default);
+
     // Essentials and MAUI use the same unscoped preference store on each platform.
-    public static Language? CurrentLanguage
+    public Language? CurrentLanguage
     {
-        get => FeedPreferences.ReadLanguage(Preferences.Default.Get<string>(nameof(CurrentLanguage), null)) switch
+        get => FeedPreferences.ReadLanguage(preferences.Get<string>(nameof(CurrentLanguage), null)) switch
         {
             null => null,
             "ru" => Language.Russian,
             _ => Language.English
         };
-        set => Preferences.Default.Set(nameof(CurrentLanguage),
+        set => preferences.Set(nameof(CurrentLanguage),
             (value ?? throw new ArgumentNullException(nameof(value))).GetLanguageCode());
     }
 
-    public static IList<SubscriptionModel> CommunitySubscriptions
+    public IList<SubscriptionModel> CommunitySubscriptions
     {
         get
         {
-            var stored = Preferences.Default.Get<string>(nameof(CommunitySubscriptions), null);
+            var stored = preferences.Get<string>(nameof(CommunitySubscriptions), null);
             var subscriptions = FeedPreferences.Read(stored, OfflineArchive.Default.Communities, out var migrated);
             if (migrated)
             {
@@ -35,6 +37,6 @@ public static class Settings
 
             return subscriptions;
         }
-        set => Preferences.Default.Set(nameof(CommunitySubscriptions), FeedPreferences.Write(value));
+        set => preferences.Set(nameof(CommunitySubscriptions), FeedPreferences.Write(value));
     }
 }

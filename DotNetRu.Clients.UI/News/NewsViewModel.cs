@@ -13,14 +13,16 @@ namespace DotNetRu.Clients.Portable.ViewModel;
 public sealed class NewsViewModel : ViewModelBase
 {
     private readonly VkontakteService service;
+    private readonly Helpers.Settings settings;
     private IReadOnlyList<VkontaktePost> posts = [];
     private CancellationTokenSource pending;
     private string query;
     private bool socialError;
 
-    public NewsViewModel(VkontakteService service)
+    public NewsViewModel(VkontakteService service, Helpers.Settings settings = null)
     {
         this.service = service;
+        this.settings = settings ?? Helpers.Settings.Default;
         RefreshCommand = new Command(async () => await LoadAsync(forceRefresh: true));
     }
 
@@ -63,7 +65,7 @@ public sealed class NewsViewModel : ViewModelBase
         OnPropertyChanged(nameof(EmptyText));
         try
         {
-            var result = await service.GetVkPostsAsync(Helpers.Settings.CommunitySubscriptions, forceRefresh, request.Token);
+            var result = await service.GetVkPostsAsync(settings.CommunitySubscriptions, forceRefresh, request.Token);
             if (!request.IsCancellationRequested)
             {
                 posts = result;

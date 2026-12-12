@@ -12,9 +12,13 @@ namespace DotNetRu.Clients.Portable.ViewModel;
 
 public sealed class SubscriptionsViewModel : ViewModelBase
 {
-    public SubscriptionsViewModel()
+    private readonly Helpers.Settings settings;
+
+    public SubscriptionsViewModel(Helpers.Settings settings = null, Func<string, Task> displayMessage = null)
     {
-        var subscriptions = Helpers.Settings.CommunitySubscriptions;
+        this.settings = settings ?? Helpers.Settings.Default;
+        displayMessage ??= message => Shell.Current.DisplayAlertAsync(AppResources.Subscriptions, message, "OK");
+        var subscriptions = this.settings.CommunitySubscriptions;
         if (subscriptions.Count == 0)
         {
             // Let users opt back in without rewriting their stored empty choice.
@@ -26,8 +30,20 @@ public sealed class SubscriptionsViewModel : ViewModelBase
         }
 
         SubscriptionItems = CreateItems(subscriptions);
-        SaveSubscriptionsCommand = new Command(async () => await SaveSubscriptionsAsync());
-        ResetSubscriptionsCommand = new Command(async () => await ResetSubscriptionsAsync());
+        SaveSubscriptionsCommand = new Command(async () =>
+        {
+            this.settings.CommunitySubscriptions = SubscriptionItems.Select(item => item.Model).ToList();
+            await displayMessage(AppResources.SubscriptionsSavedMessage);
+        });
+
+        ResetSubscriptionsCommand = new Command(async () =>
+        {
+            var defaults = FeedPreferences.Defaults(OfflineArchive.Default.Communities);
+            this.settings.CommunitySubscriptions = defaults;
+            SubscriptionItems = CreateItems(defaults);
+            OnPropertyChanged(nameof(SubscriptionItems));
+            await displayMessage(AppResources.SubscriptionsResetedMessage);
+        });
     }
 
     public IReadOnlyList<SubscriptionItemViewModel> SubscriptionItems { get; private set; }
@@ -39,19 +55,4 @@ public sealed class SubscriptionsViewModel : ViewModelBase
             Resources[item.Community.Name] ?? item.Community.City ?? item.Community.Name,
             new Command(async () => await ExecuteLaunchBrowserAsync(item.Community.VkUrl ??
                 new Uri($"https://vk.com/{Uri.EscapeDataString(item.Community.Name)}"))))).ToArray();
-
-    private async Task SaveSubscriptionsAsync()
-    {
-        Helpers.Settings.CommunitySubscriptions = SubscriptionItems.Select(item => item.Model).ToList();
-        await Shell.Current.DisplayAlertAsync(AppResources.Subscriptions, AppResources.SubscriptionsSavedMessage, "OK");
-    }
-
-    private async Task ResetSubscriptionsAsync()
-    {
-        var defaults = FeedPreferences.Defaults(OfflineArchive.Default.Communities);
-        Helpers.Settings.CommunitySubscriptions = defaults;
-        SubscriptionItems = CreateItems(defaults);
-        OnPropertyChanged(nameof(SubscriptionItems));
-        await Shell.Current.DisplayAlertAsync(AppResources.Subscriptions, AppResources.SubscriptionsResetedMessage, "OK");
-    }
 }
