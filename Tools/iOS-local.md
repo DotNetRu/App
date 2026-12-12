@@ -1,49 +1,43 @@
-# Build DotNetRu for iOS Simulator
+# DotNetRu on iOS Simulator
 
-This build uses the Xamarin.iOS 16.2 installation on this Apple Silicon Mac, the ARM64 .NET SDK 7.0.203, Visual Studio for Mac’s bundled Mono MSBuild, and Xcode 27.0. The Xamarin simulator libraries in this installation target x86_64, so running the bundle requires Rosetta and a Universal iOS Simulator runtime.
-
-Run from the repository root:
+Use [the isolated mobile tools](MAUI.md) from the repository root. The app supports iPhone and iPad from iOS 15.0. Both test configurations run natively on Apple Silicon.
 
 ```sh
-export DOTNET_ROOT=/usr/local/share/dotnet
-ios_project=DotNetRu.iOS/DotNetRu.iOS.csproj
-xamarin_targets=/Library/Frameworks/Xamarin.iOS.framework/Versions/Current/lib/msbuild/iOS/Xamarin.iOS.CSharp.targets
-mono_msbuild='/Applications/Visual Studio.app/Contents/MonoBundle/MSBuild/Current/bin/MSBuild.dll'
-
-"$DOTNET_ROOT/dotnet" restore "$ios_project" \
-  -p:XamarinIosTargets="$xamarin_targets" -p:Platform=iPhoneSimulator \
-  -p:RuntimeIdentifiers=iossimulator-x64
-
-"$DOTNET_ROOT/dotnet" build DotNetRu.Clients.UI/DotNetRu.Clients.UI.csproj \
-  --no-restore -p:Platform=iPhoneSimulator
-
-MSBuildSDKsPath="$DOTNET_ROOT/sdk/7.0.203/Sdks" MSBuildEnableWorkloadResolver=false \
-  mono "$mono_msbuild" "$ios_project" \
-  -p:XamarinIosTargets="$xamarin_targets" -p:Platform=iPhoneSimulator \
-  -p:BuildProjectReferences=false -p:NuGetRuntimeIdentifier=iossimulator-x64 \
-  -p:EnableCodeSigning=false -p:MtouchLink=SdkOnly
-```
-
-Specifying the runtime identifier on both restore and packaging lets the legacy NuGet targets resolve the iOS implementations of packages. `MtouchLink=SdkOnly` trims unused SDK bindings, including the reference to `NewsstandKit` that fails to link with Xcode 27. The bundle is written to `DotNetRu.iOS/bin/iPhoneSimulator/Debug/DotNetRu.iOS.app`.
-
-Check `xcrun simctl runtime list` first. If the iOS 26.5 Universal runtime is missing, install it with the command below. The iOS 27.0 runtime offered by this Xcode is ARM64 only. The Universal download is about 10.6 GB.
-
-```sh
-xcodebuild -downloadPlatform iOS -buildVersion 26.5 -architectureVariant universal
+xcodebuild -version
 xcrun simctl list runtimes
+xcrun simctl list devices available
+for configuration in Debug Release; do
+    Tools/maui.sh build -f net11.0-ios -r iossimulator-arm64 -c "$configuration" -m:2
+done
 ```
 
-Use `xcrun simctl list devices available` to find an existing DotNetRu iPhone 17 on iOS 26.5. If it exists, set `simulator` to its UDID and skip `simctl create`. Boot the simulator normally and request Intel translation when launching DotNetRu. Skip `simctl boot` if the selected device is already booted.
+Select the dedicated DotNetRu iPhone 17 by its UDID. Use `bootstatus -b` to boot only that simulator if needed. Install over the existing fixture for upgrade testing. Never erase a simulator to resolve a boot error.
 
 ```sh
-simulator=$(xcrun simctl create 'DotNetRu iPhone 17' \
-  com.apple.CoreSimulator.SimDeviceType.iPhone-17 \
-  com.apple.CoreSimulator.SimRuntime.iOS-26-5)
-xcrun simctl boot "$simulator"
+simulator=54112692-4BF1-4100-AA8F-B255B2070625
+configuration=Debug
+app=DotNetRu.App/bin/$configuration/net11.0-ios/iossimulator-arm64/DotNetRu.App.app
+file "$app/DotNetRu.App"
+plutil -extract CFBundleIdentifier raw "$app/Info.plist"
+plutil -lint "$app/PrivacyInfo.xcprivacy"
 xcrun simctl bootstatus "$simulator" -b
-open /Applications/Xcode.app/Contents/Applications/DeviceHub.app
-xcrun simctl install "$simulator" DotNetRu.iOS/bin/iPhoneSimulator/Debug/DotNetRu.iOS.app
-xcrun simctl launch --arch=x86_64 "$simulator" com.pfedotovsky.dotnetru
+xcrun simctl install "$simulator" "$app"
+xcrun simctl launch --terminate-running-process "$simulator" com.pfedotovsky.dotnetru
+xcrun simctl io "$simulator" screenshot /tmp/dotnetru-ios.png
 ```
 
-On this Mac, the first boot in Intel mode stalled before it could render a screen. A normal boot followed by `launch --arch=x86_64` opened DotNetRu. Confirm that News and the tab bar render in Device Hub. On a fresh install, iOS may show the notification prompt over the app.
+The Xamarin comparison needs the Universal 26.5 runtime and x86_64 translation. Use the historical runbook at commit `2a010ae` for that installation. The .NET app uses the normal ARM64 launch. Check all four tabs, offline navigation, the privacy link in About, both languages, the selected VK groups and calendar authorization on demand. Simulator builds do not validate device provisioning, App Store signing or real account synchronization.
+
+## Repeat the unavailable-network check
+
+The simulator shares the Mac's network. For a reproducible cold start with failing HTTP requests use the SDK's managed HTTP handler **for this check only**. Pass a closed local proxy only to the launched process. Other simulators and the Mac keep their usual network. The default native iOS handler does not use these environment variables.
+
+```sh
+Tools/maui.sh build -f net11.0-ios -r iossimulator-arm64 -c Debug -m:1 -p:UseNativeHttpHandler=false
+xcrun simctl install "$simulator" DotNetRu.App/bin/Debug/net11.0-ios/iossimulator-arm64/DotNetRu.App.app
+SIMCTL_CHILD_http_proxy=http://127.0.0.1:1 SIMCTL_CHILD_https_proxy=http://127.0.0.1:1 \
+SIMCTL_CHILD_HTTP_PROXY=http://127.0.0.1:1 SIMCTL_CHILD_HTTPS_PROXY=http://127.0.0.1:1 \
+SIMCTL_CHILD_NO_PROXY='' xcrun simctl launch --terminate-running-process "$simulator" com.pfedotovsky.dotnetru
+```
+
+Wait for the News retry state. Follow the [archive check](ArchiveExport/README.md) through the first speaker, then relaunch without the proxy. Cached images may still appear. Rebuild with the normal settings for the final native-handler tests.

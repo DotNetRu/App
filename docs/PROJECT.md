@@ -1,36 +1,29 @@
 # DotNetRu project guide
 
-DotNetRu is a Xamarin.Forms app for Russian-speaking .NET user groups. The shared shell exposes News, Speakers, Meetups, and About. The app ships with an offline archive of meetups and speakers. The News tab loads VK posts from DotNetRu and SpbDotNet through the Yandex Cloud feed.
+DotNetRu is the Russian and English app for the DotNetRu .NET user groups. It provides News, Speakers, Meetups and About. The archive is bundled and remains navigable when the live VK feed is unreachable.
 
-## Code map
+## Mobile
 
-| Area | Where to start |
+Open [DotNetRuApp.sln](../DotNetRuApp.sln). See [setup and tests](../Tools/MAUI.md), [Android](../Tools/Android-local.md), [iOS](../Tools/iOS-local.md) and [the verification record](MAUI-VERIFICATION.md).
+
+| Area | Entry points |
 | --- | --- |
-| Mobile solution | [`DotNetRuApp.sln`](../DotNetRuApp.sln) |
-| Shared UI and navigation | [`App.xaml.cs`](../DotNetRu.Clients.UI/App.xaml.cs) initializes app state. [`AppShell.xaml`](../DotNetRu.Clients.UI/AppShell.xaml) defines the tabs. Pages and view models are grouped by feature in `DotNetRu.Clients.UI`. |
-| Android host | [`MainActivity.cs`](../DotNetRu.Android/MainActivity.cs) initializes Xamarin.Forms and loads the shared app. |
-| iOS host | [`Main.cs`](../DotNetRu.iOS/Main.cs) enters UIKit. [`AppDelegate.cs`](../DotNetRu.iOS/AppDelegate.cs) initializes Xamarin.Forms and loads the shared app. |
-| Runtime configuration | [`AppConfig.cs`](../DotNetRu.AppUtils/Config/AppConfig.cs) reads `config.json` embedded in `DotNetRu.AppUtils`. The project also contains `config.DEV.json` and `config.PROD.json` for App Center builds. |
-| Models and offline data | [`DotNetRu.Models`](../DotNetRu.Models) contains Realm entities. [`RealmService.cs`](../DotNetRu.DataStore.Audit/Services/RealmService.cs) initializes the mobile store from the embedded `DotNetRuOffline.realm`. [`RealmUpdateLibrary`](../RealmUpdateLibrary) contains the audit import and update logic. |
-| Backend | [`DotNetRuBackend.sln`](../DotNetRuBackend.sln) contains the .NET 7 ASP.NET Core [`DotNetRu.AppService`](../DotNetRu.AppService), including feed, Realm, and push notification controllers. [`RealmController.cs`](../DotNetRu.AppService/Controllers/RealmController.cs) includes the offline Realm generation endpoint. |
-| Yandex Cloud feed | [`DotNetRu.FeedService`](../DotNetRu.FeedService) in the backend solution is a separate .NET 10 service with a VK wall feed, a local development mock and an on-demand Object Storage cache. See the [build, deploy and verification guide](../Tools/FeedService.md). |
+| Native host | [MauiProgram](../DotNetRu.App/MauiProgram.cs) registers the feed and platform calendar services. [Platforms](../DotNetRu.App/Platforms) holds Android startup, the iOS scene delegate, permissions, native reminders and privacy manifest. [Project settings](../DotNetRu.App/DotNetRu.App.csproj) preserve Android `com.dotnetru.droid` and iOS `com.pfedotovsky.dotnetru`. |
+| Shared UI | [App](../DotNetRu.Clients.UI/App.xaml.cs) creates the window. [AppShell](../DotNetRu.Clients.UI/AppShell.xaml) defines the four tabs. The existing feature folders contain MAUI XAML, code-behind and view models. Lists use CollectionView. Each detail page has one scroll container. |
+| Language and upgrades | [LanguageService](../DotNetRu.Clients.UI/Localization/LanguageService.cs) applies culture and rebuilds Shell. [Settings](../DotNetRu.Clients.UI/Helpers/Settings.cs) reads CurrentLanguage and CommunitySubscriptions through the unscoped preference store. [FeedPreferences](../DotNetRu.Mobile.Core/Feed/FeedPreferences.cs) preserves VK value 1, limits and empty choices. |
+| Local archive | [OfflineArchive](../DotNetRu.Mobile.Core/Archive/OfflineArchive.cs) opens embedded DotNetRuOffline.json, preserves source order and reconstructs links by ID. The core links plain model sources and original images. Use [the export runbook](../Tools/ArchiveExport/README.md) to refresh the snapshot. |
+| News | [AppConfig](../DotNetRu.AppUtils/Config/AppConfig.cs) reads the feed endpoint from its own assembly. [VkontakteService](../DotNetRu.Mobile.Core/Feed/VkontakteService.cs) requests the common PascalCase feed, then filters, limits and searches locally. Runtime logging omits requests and personal data. |
+| Reminders | [CalendarReminders](../DotNetRu.Mobile.Core/Calendar/CalendarReminders.cs) recovers calendar IDs independently of WasCalendarUsed. [CalendarService](../DotNetRu.Clients.UI/News/CalendarService.cs) supplies localized status messages. The native adapters use Calendar Provider and EventKit. |
+| Tests | [Portable checks](../DotNetRu.Mobile.Tests) cover the archive, calendar and feed. [View-model checks](../DotNetRu.ViewModel.Tests) load the actual MAUI library, both languages, config and preferences. |
 
-The bundled Realm records [DotNetRu/Audit revision `65e8ba4`](https://github.com/DotNetRu/Audit/commit/65e8ba444d2526f476bb6e10ed21b4ae1ef42067) in its `AuditVersion` row. It contains 204 meetups, including Встреча SpbDotNet №119 on May 27, 2026.
+The archive is [Audit revision 65e8ba4](https://github.com/DotNetRu/Audit/commit/65e8ba444d2526f476bb6e10ed21b4ae1ef42067), with 204 meetups including Встреча SpbDotNet №119 on 27 May 2026. Each launch uses the packaged snapshot. Existing device Realm files are left untouched. The [iOS privacy policy](PRIVACY-iOS.md) covers the public feed, remote images, links and optional calendars.
 
-English and Russian strings live in [`DotNetRu.Clients.UI/Localization`](../DotNetRu.Clients.UI/Localization). The project file sets explicit resource names so loading works with the .NET SDK on macOS.
+## Services and source archive
 
-## Verified local development baseline
+[DotNetRuBackend.sln](../DotNetRuBackend.sln) retains the .NET 7 [app service](../DotNetRu.AppService), [Realm generation endpoint](../DotNetRu.AppService/Controllers/RealmController.cs) and [Audit importer](../RealmUpdateLibrary). The [VK feed service](../DotNetRu.FeedService) runs on .NET 10 with a development mock and Object Storage cache. Follow [its guide](../Tools/FeedService.md). The old server-side push sender needs a separate provider migration before any future mobile push rollout.
 
-The recipes assume Xamarin and the older SDK are already installed on this Apple Silicon Mac. The `dotnet` binary on `PATH` may resolve to a newer Homebrew SDK. Use the explicit executable in the runbooks.
-
-| Platform | Verified | Runbook |
-| --- | --- | --- |
-| Android | Built a signed debug APK and launched it on a Pixel 5 ARM64 emulator running API 33. News displayed live VK posts, avatars and attached images from both DotNetRu and SpbDotNet. Meetups showed archived events. | [Android](../Tools/Android-local.md) |
-| iOS | Built an x86_64 simulator bundle, launched on an iPhone 17 running the iOS 26.5 Universal runtime, and saw News, the tab bar, and the notification prompt. The simulator boots as ARM64 and translates the Xamarin app through Rosetta. | [iOS](../Tools/iOS-local.md) |
-
-The live VK feed on iOS, push delivery and physical devices still need separate verification. [`DotNetRu.RealmTests`](../DotNetRu.RealmTests/Program.cs) is a .NET Core 3.1 console utility that exercises offline Realm initialization.
+The [original Realm](../DotNetRu.DataStore.Audit/DotNetRuOffline.realm) and legacy models remain available to desktop tooling. The .NET Core 3.1 [console check](../DotNetRu.RealmTests) opens a disposable copy. The mobile graph excludes Realm, Fody and the old App Center SDKs.
 
 ## Migration references
 
-- `origin/feature/upgrade-to-maui` at `08092ea` contains a .NET 7 MAUI scaffold. Its `DotNetRu.App/MainPage.xaml.cs` still implements the template counter. Use the branch to see where migration work started.
-- The older checkout at `~/Projects/App` has `feature/move-to-maui` at `95c1728`, a partial .NET 6 MAUI port, and `feature/add-support-for-net7` at `f231ca4`, which changes the App Center build script. Both are useful historical references. Inspect them with `git -C ~/Projects/App show` or `git -C ~/Projects/App log`.
+Use `2a010ae` to reproduce the Xamarin client. The old MAUI branches `08092ea` and `95c1728` are historical references. Keep `~/Projects/App` read-only. The MAUI host carries forward the iOS 2.4.0 scene, calendar and privacy changes at `b6b7ec4`.

@@ -1,18 +1,16 @@
 # DotNetRu agent guide
 
-This checkout contains the Xamarin.Forms app for the DotNetRu .NET user groups. Use [the project guide](docs/PROJECT.md) to find entry points, data sources, and prior migration work.
+The Android and iOS app uses .NET MAUI 11. Start with [the project guide](docs/PROJECT.md), [contribution rules](CONTRIBUTING.md) and [.editorconfig](.editorconfig). Target `develop` for pull requests.
 
-## Working in the repository
+## Repository layout
 
-- Start with `DotNetRuApp.sln` for mobile work and `DotNetRuBackend.sln` for the ASP.NET Core service. Shared screens and view models live in `DotNetRu.Clients.UI`. Platform startup and renderers live in `DotNetRu.Android` and `DotNetRu.iOS`.
-- Follow [the contribution guide](CONTRIBUTING.md) and [`.editorconfig`](.editorconfig). The repository targets `develop` for pull requests.
-- Preserve embedded resource names when editing localization, XAML, or the offline Realm database. Check the consuming code and the `LogicalName` entries in the relevant project file.
-- Use the current Xamarin projects as the local build baseline. The MAUI branches are migration references. Treat the older checkout at `~/Projects/App` as read-only when consulting local branches.
+- `DotNetRuApp.sln` contains the single `DotNetRu.App` host, shared MAUI library `DotNetRu.Clients.UI`, portable core and executable tests. Keep native startup, permissions and calendar adapters in the host. Keep UI, MVVM and localization in the library.
+- Preserve the two application identifiers, preference keys, XAML names, explicit English and Russian resource names, embedded config.json, speaker placeholder, logos and archive names. Use the owning assembly for resource lookup. Never print or commit private config, signing data or user preferences.
+- `DotNetRuBackend.sln` contains independent services. Keep its SDK selection and archive tooling separate from mobile. The mobile app uses a deterministic snapshot of the original Realm file. Regenerate and check it with [the export guide](Tools/ArchiveExport/README.md). Never open a user's database during export or startup.
 
 ## Build and verify
 
-- On Apple Silicon, use the [Android runbook](Tools/Android-local.md) or the [iOS runbook](Tools/iOS-local.md). These recipes target one mobile project at a time. They restore and build the shared code with .NET SDK 7.0.203, then package with Visual Studio for Mac's Mono MSBuild.
-- Use the runbooks for local builds. The historical `appcenter-pre-build.sh` replaces the embedded app configuration and edits the installed Mono `msbuild` launcher.
-- Check for existing SDKs and running virtual devices before installing tools or creating devices. Target DotNetRu's device explicitly when more than one simulator or emulator is running.
-- For a launch smoke test, verify that the app renders its own UI after startup. The Meetups tab can check the bundled archive without a working live feed. Report the platform and device, the screen verified, and any behavior that still needs testing.
-- `DotNetRu.RealmTests` is a .NET Core 3.1 console program that exercises offline initialization. Use it only when its runtime is available.
+- Inspect installed SDKs and running virtual devices first. Use [the MAUI setup and tests](Tools/MAUI.md) and [Android](Tools/Android-local.md) or [iOS](Tools/iOS-local.md) runbook. The wrapper selects a pinned SDK only for mobile. The archive and feed checks can also run on the default .NET 10 SDK.
+- Select the exact test serial or simulator UDID and use the same test key for upgrades. Keep existing data. Verify the app's own UI, including SpbDotNet №119, its first talk and speaker with an unavailable feed. Report build, platform, device, screen and unverified behavior separately.
+- Keep analytics and remote push disabled. Request calendar access only after a reminder action. Use disposable calendar entries on test devices.
+- The comparison baseline is commit `2a010ae`. Treat older MAUI branches as references and `~/Projects/App` as read-only.
