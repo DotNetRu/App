@@ -10,7 +10,7 @@ public sealed class CalendarService(ICalendarStore store)
 {
     private readonly CalendarReminders reminders = new(store, new CalendarPreferences());
 
-    public Task<bool> HasReminderAsync(string meetupId) => reminders.HasReminderAsync(meetupId);
+    public Task<bool> HasReminderAsync(MeetupModel meetup) => reminders.HasReminderAsync(meetup);
 
     public Task<CalendarResult> SetReminderAsync(MeetupModel meetup, bool enabled) =>
         reminders.SetReminderAsync(meetup, enabled);

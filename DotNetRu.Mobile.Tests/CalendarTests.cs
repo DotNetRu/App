@@ -15,7 +15,7 @@ internal static partial class Program
         var settings = new TestPreferences();
         var reminders = new CalendarReminders(store, settings);
 
-        Check(!await reminders.HasReminderAsync(meetup.Id) && store.AccessChecks == 0,
+        Check(!await reminders.HasReminderAsync(meetup) && store.AccessChecks == 0,
             "Browsing the archive without a saved event should never query the calendar.");
         var add = await reminders.SetReminderAsync(meetup, true);
         Check(add == CalendarResult.PermissionDenied && settings.Values.Count == 0,
@@ -28,12 +28,13 @@ internal static partial class Program
         // An existing Xamarin reminder can have no WasCalendarUsed flag.
         settings.Write("calendar_test", "legacy");
         settings.Write("CalendarID", "preferred");
-        store.Events.Add("legacy");
+        var identity = new CalendarEventIdentity(meetup.Title, start.ToUniversalTime().ToUnixTimeMilliseconds());
+        store.Events["legacy"] = identity;
         var prompts = store.AccessRequests;
-        Check(await reminders.HasReminderAsync(meetup.Id) && prompts == store.AccessRequests,
+        Check(await reminders.HasReminderAsync(meetup) && prompts == store.AccessRequests,
             "A legacy ID should be recoverable without a permission prompt.");
         store.Authorized = false;
-        Check(!await reminders.HasReminderAsync(meetup.Id) && settings.Read("calendar_test") == "legacy",
+        Check(!await reminders.HasReminderAsync(meetup) && settings.Read("calendar_test") == "legacy",
             "Revoked access should preserve the external ID for later recovery.");
         store.Authorized = true;
         store.Fail = true;
@@ -47,7 +48,7 @@ internal static partial class Program
             "Repeated add should reuse an existing event.");
 
         store.Events.Clear();
-        Check(!await reminders.HasReminderAsync(meetup.Id) && settings.Read("calendar_test") == "",
+        Check(!await reminders.HasReminderAsync(meetup) && settings.Read("calendar_test") == "",
             "External deletion should clear the obsolete ID.");
         await Task.WhenAll(reminders.SetReminderAsync(meetup, true), reminders.SetReminderAsync(meetup, true));
         Check(store.Created == 1 && store.PreferredId == "preferred" && settings.Read("CalendarID") == "selected"
@@ -57,7 +58,7 @@ internal static partial class Program
               CalendarReminder.MinutesBefore == 60, "A reminder should work without a venue and keep the original times.");
 
         var relaunched = new CalendarReminders(store, settings);
-        Check(await relaunched.HasReminderAsync(meetup.Id), "The reminder should survive a relaunch.");
+        Check(await relaunched.HasReminderAsync(meetup), "The reminder should survive a relaunch.");
         store.Fail = true;
         Check(await relaunched.SetReminderAsync(meetup, false) == CalendarResult.Failure &&
               settings.Read("calendar_test") == "new", "A failed removal should retain the event ID.");
@@ -65,6 +66,27 @@ internal static partial class Program
         Check(await relaunched.SetReminderAsync(meetup, false) == CalendarResult.Removed &&
               store.Events.Count == 0 && settings.Read("calendar_test") == "" && settings.Read("CalendarID") == "selected",
             "Successful removal should forget only this meetup's event.");
+
+        foreach (var other in new[]
+        {
+            identity with { Title = "Unrelated event" },
+            identity with { StartMilliseconds = start.AddDays(1).ToUnixTimeMilliseconds() }
+        })
+        {
+            settings.Write("calendar_test", "42");
+            store.Events["42"] = other;
+            Check(!await relaunched.HasReminderAsync(meetup) && settings.Read("calendar_test") == "",
+                "A reused native ID must never offer removal for a different title or start time.");
+            settings.Write("calendar_test", "42");
+            await relaunched.SetReminderAsync(meetup, false);
+            Check(store.Removals == 1 && store.Events["42"] == other,
+                "A stale UI command must not request deletion of an unrelated event.");
+        }
+
+        settings.Write("calendar_test", "42");
+        Check(await relaunched.SetReminderAsync(meetup, true) == CalendarResult.Added &&
+              store.Events.ContainsKey("42") && settings.Read("calendar_test") == "new",
+            "A restored ID collision must still allow adding the intended event.");
 
         var checks = store.AccessChecks;
         foreach (var end in new[] { start, start.AddMinutes(-1) })
@@ -104,7 +126,8 @@ internal static partial class Program
         public int AccessChecks { get; private set; }
         public int AccessRequests { get; private set; }
         public int Created { get; private set; }
-        public HashSet<string> Events { get; } = [];
+        public int Removals { get; private set; }
+        public Dictionary<string, CalendarEventIdentity> Events { get; } = [];
         public string? PreferredId { get; private set; }
         public CalendarReminder? Reminder { get; private set; }
 
@@ -119,7 +142,8 @@ internal static partial class Program
             return Task.FromResult(Authorized);
         }
 
-        public bool Contains(string eventId) => Fail ? throw new IOException() : Events.Contains(eventId);
+        public CalendarEventIdentity? Find(string eventId) =>
+            Fail ? throw new IOException() : Events.GetValueOrDefault(eventId);
 
         public SavedReminder? Add(string preferredCalendarId, CalendarReminder reminder)
         {
@@ -131,10 +155,17 @@ internal static partial class Program
             Created++;
             PreferredId = preferredCalendarId;
             Reminder = reminder;
-            Events.Add("new");
+            Events["new"] = reminder.Identity;
             return new SavedReminder("selected", "new");
         }
 
-        public void Remove(string eventId) => Events.Remove(eventId);
+        public void Remove(string eventId, CalendarEventIdentity expected)
+        {
+            Removals++;
+            if (Find(eventId) == expected)
+            {
+                Events.Remove(eventId);
+            }
+        }
     }
 }

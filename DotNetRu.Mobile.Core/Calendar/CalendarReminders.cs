@@ -19,12 +19,18 @@ public sealed class CalendarReminders(ICalendarStore store, ICalendarPreferences
     // Hold the lock from the ID lookup through the native write and the preference update.
     private readonly SemaphoreSlim gate = new(1, 1);
 
-    public async Task<bool> HasReminderAsync(string meetupId)
+    public async Task<bool> HasReminderAsync(MeetupModel meetup)
     {
+        var reminder = CreateReminder(meetup);
+        if (reminder == null)
+        {
+            return false;
+        }
+
         await gate.WaitAsync();
         try
         {
-            var key = "calendar_" + meetupId;
+            var key = "calendar_" + meetup.Id;
             var id = preferences.Read(key);
             // Xamarin could save an event ID without ever setting WasCalendarUsed.
             if (string.IsNullOrWhiteSpace(id) || !await store.HasAccessAsync(request: false))
@@ -32,7 +38,7 @@ public sealed class CalendarReminders(ICalendarStore store, ICalendarPreferences
                 return false;
             }
 
-            var exists = await Task.Run(() => store.Contains(id));
+            var exists = await Task.Run(() => store.Find(id) == reminder.Identity);
             if (!exists)
             {
                 preferences.Write(key, string.Empty);
@@ -54,8 +60,8 @@ public sealed class CalendarReminders(ICalendarStore store, ICalendarPreferences
 
     public async Task<CalendarResult> SetReminderAsync(MeetupModel meetup, bool enabled)
     {
-        var reminder = enabled ? CreateReminder(meetup) : null;
-        if (enabled && reminder == null)
+        var reminder = CreateReminder(meetup);
+        if (reminder == null || (enabled && reminder.End <= reminder.Start))
         {
             return CalendarResult.InvalidInterval;
         }
@@ -68,7 +74,7 @@ public sealed class CalendarReminders(ICalendarStore store, ICalendarPreferences
                 return CalendarResult.PermissionDenied;
             }
 
-            return await Task.Run(() => Update("calendar_" + meetup.Id, reminder));
+            return await Task.Run(() => Update("calendar_" + meetup.Id, reminder, enabled));
         }
         catch (Exception ex)
         {
@@ -81,15 +87,15 @@ public sealed class CalendarReminders(ICalendarStore store, ICalendarPreferences
         }
     }
 
-    private CalendarResult Update(string key, CalendarReminder? reminder)
+    private CalendarResult Update(string key, CalendarReminder reminder, bool enabled)
     {
         var id = preferences.Read(key);
-        var exists = !string.IsNullOrWhiteSpace(id) && store.Contains(id);
-        if (reminder == null)
+        var exists = !string.IsNullOrWhiteSpace(id) && store.Find(id) == reminder.Identity;
+        if (!enabled)
         {
             if (exists)
             {
-                store.Remove(id);
+                store.Remove(id, reminder.Identity);
             }
 
             preferences.Write(key, string.Empty);
@@ -115,7 +121,7 @@ public sealed class CalendarReminders(ICalendarStore store, ICalendarPreferences
     private static CalendarReminder? CreateReminder(MeetupModel meetup)
     {
         var sessions = meetup.Sessions?.ToArray();
-        if (sessions == null || sessions.Length == 0 || sessions[^1].EndTime <= sessions[0].StartTime)
+        if (sessions == null || sessions.Length == 0 || string.IsNullOrWhiteSpace(meetup.Title))
         {
             return null;
         }

@@ -35,12 +35,12 @@ public sealed class NativeCalendarStore : ICalendarStore, IDisposable
         return EKEventStore.GetAuthorizationStatus(EKEntityType.Event) == EKAuthorizationStatus.Authorized;
     }
 
-    public bool Contains(string eventId)
+    public CalendarEventIdentity? Find(string eventId)
     {
         // Discard cached objects to see edits and deletions made in Calendar.
         store.Reset();
         using var entry = store.EventFromIdentifier(eventId);
-        return entry != null;
+        return IdentityOf(entry);
     }
 
     public SavedReminder? Add(string preferredCalendarId, CalendarReminder reminder)
@@ -69,13 +69,24 @@ public sealed class NativeCalendarStore : ICalendarStore, IDisposable
         return new SavedReminder(calendar.CalendarIdentifier, entry.EventIdentifier);
     }
 
-    public void Remove(string eventId)
+    public void Remove(string eventId, CalendarEventIdentity expected)
     {
+        store.Reset();
         using var entry = store.EventFromIdentifier(eventId);
-        if (entry != null && !store.RemoveEvent(entry, EKSpan.ThisEvent, true, out _))
+        if (entry != null && IdentityOf(entry) == expected && !store.RemoveEvent(entry, EKSpan.ThisEvent, true, out _))
         {
             throw new InvalidOperationException();
         }
+    }
+
+    private static CalendarEventIdentity? IdentityOf(EKEvent? entry)
+    {
+        if (entry == null || entry.AllDay || entry.Title == null || entry.StartDate == null)
+        {
+            return null;
+        }
+
+        return new CalendarEventIdentity(entry.Title, (long)Math.Round(entry.StartDate.SecondsSince1970 * 1000));
     }
 
     private EKCalendar? GetWritableCalendar(string preferredCalendarId)

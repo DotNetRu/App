@@ -32,7 +32,7 @@ public sealed class MeetupDetailsViewModel(MeetupModel meetup, CalendarService c
         if (!IsBusy)
         {
             var version = ++lookupVersion;
-            var found = await calendar.HasReminderAsync(meetup.Id);
+            var found = await calendar.HasReminderAsync(meetup);
             if (version == lookupVersion)
             {
                 IsReminderSet = found;

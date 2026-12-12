@@ -26,17 +26,20 @@ public sealed class NativeCalendarStore : ICalendarStore
         return status == PermissionStatus.Granted;
     }
 
-    public bool Contains(string eventId)
+    public CalendarEventIdentity? Find(string eventId)
     {
         if (!long.TryParse(eventId, CultureInfo.InvariantCulture, out var id))
         {
-            return false;
+            return null;
         }
 
         using var uri = ContentUris.WithAppendedId(CalendarContract.Events.ContentUri!, id);
-        using var cursor = Resolver.Query(uri, [IBaseColumns.Id], $"{CalendarContract.ISyncColumns.Deleted} = 0",
-            null, null) ?? throw new InvalidOperationException();
-        return cursor.MoveToFirst();
+        using var cursor = Resolver.Query(uri, [EventColumns.Title, EventColumns.Dtstart],
+            $"{CalendarContract.ISyncColumns.Deleted} = 0 AND {EventColumns.AllDay} = 0", null, null)
+            ?? throw new InvalidOperationException();
+        return cursor.MoveToFirst() && cursor.GetString(0) is string title && !cursor.IsNull(1)
+            ? new CalendarEventIdentity(title, cursor.GetLong(1))
+            : null;
     }
 
     public SavedReminder? Add(string preferredCalendarId, CalendarReminder reminder)
@@ -73,11 +76,13 @@ public sealed class NativeCalendarStore : ICalendarStore
         return new SavedReminder(calendarId, eventId);
     }
 
-    public void Remove(string eventId)
+    public void Remove(string eventId, CalendarEventIdentity expected)
     {
-        var id = long.Parse(eventId, CultureInfo.InvariantCulture);
-        using var uri = ContentUris.WithAppendedId(CalendarContract.Events.ContentUri!, id);
-        if (Resolver.Delete(uri, null, null) == 0 && Contains(eventId))
+        // The provider checks all three values in the delete, even if a sync replaced the row after lookup.
+        var selection = $"{IBaseColumns.Id} = ? AND {EventColumns.Title} = ? AND {EventColumns.Dtstart} = ? " +
+                        $"AND {EventColumns.AllDay} = 0 AND {CalendarContract.ISyncColumns.Deleted} = 0";
+        string[] values = [eventId, expected.Title, expected.StartMilliseconds.ToString(CultureInfo.InvariantCulture)];
+        if (Resolver.Delete(CalendarContract.Events.ContentUri!, selection, values) == 0 && Find(eventId) == expected)
         {
             throw new InvalidOperationException();
         }
