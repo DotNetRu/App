@@ -13,6 +13,7 @@ DotNetRu is a Xamarin.Forms app for Russian-speaking .NET user groups. The share
 | Runtime configuration | [`AppConfig.cs`](../DotNetRu.AppUtils/Config/AppConfig.cs) reads `config.json` embedded in `DotNetRu.AppUtils`. The project also contains `config.DEV.json` and `config.PROD.json` for App Center builds. |
 | Models and offline data | [`DotNetRu.Models`](../DotNetRu.Models) contains Realm entities. [`RealmService.cs`](../DotNetRu.DataStore.Audit/Services/RealmService.cs) initializes the mobile store from the embedded `DotNetRuOffline.realm`. [`RealmUpdateLibrary`](../RealmUpdateLibrary) contains the audit import and update logic. |
 | Backend | [`DotNetRuBackend.sln`](../DotNetRuBackend.sln) contains the .NET 7 ASP.NET Core [`DotNetRu.AppService`](../DotNetRu.AppService), including feed, Realm, and push notification controllers. [`RealmController.cs`](../DotNetRu.AppService/Controllers/RealmController.cs) includes the offline Realm generation endpoint. |
+| Yandex Cloud feed | [`DotNetRu.FeedService`](../DotNetRu.FeedService) in the backend solution is a separate .NET 10 service with a mock feed and an on-demand Object Storage cache. See the [build, deploy and verification guide](../Tools/FeedService.md). |
 
 The bundled Realm records [DotNetRu/Audit revision `65e8ba4`](https://github.com/DotNetRu/Audit/commit/65e8ba444d2526f476bb6e10ed21b4ae1ef42067) in its `AuditVersion` row. It contains 204 meetups, including Встреча SpbDotNet №119 on May 27, 2026.
 
