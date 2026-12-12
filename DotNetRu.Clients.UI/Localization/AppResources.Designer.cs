@@ -609,6 +609,15 @@ namespace DotNetRu.Clients.UI.Localization {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Sevastopol.
+        /// </summary>
+        public static string SevDotNet {
+            get {
+                return ResourceManager.GetString("SevDotNet", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Share.
         /// </summary>
         public static string Share {

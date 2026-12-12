@@ -107,6 +107,9 @@ internal static class Program
         Check(notifications.Last() == AppResources.SubscriptionsResetedMessage &&
               subscriptions.SubscriptionItems.Count == OfflineArchive.Default.Communities.Count + 1 &&
               settings.CommunitySubscriptions.All(subscription => subscription.IsSelected), "Reset defaults");
+        var sev = subscriptions.SubscriptionItems.Single(item => item.Model.Community.Id == "SevDotNet");
+        Check(sev.City == (AppResources.Culture.Name == "ru-RU" ? "Севастополь" : "Sevastopol"),
+            "The community without a logo still needs a localized city");
 
         handler.Pause = true;
         var pending = news.LoadAsync(forceRefresh: true);
@@ -153,6 +156,11 @@ internal static class Program
         Check(speakers.Speakers.Sum(group => group.Count) == 303, "Clear speaker search");
         var talks = new SpeakerDetailsViewModel(speaker).Talks;
         Check(talks.First().Id == "Heartbeat-from-Ping-to-Management", "First talk from speaker details");
+        var profile = new SpeakerDetailsViewModel(archive.Speakers.Single(s => s.Id == "Vitaliy-Ezepchuk"));
+        Check(profile.FollowItems.Any(link => link.Name == "@witaly_ezepchuk" &&
+              link.Parameter == "https://twitter.com/witaly_ezepchuk"), "Twitter URL with a trailing slash");
+        Check(profile.FollowItems.Any(link => link.Name == "Detrav" &&
+              link.Parameter == "https://github.com/Detrav/"), "GitHub URL with a trailing slash");
         var talk = archive.Talks.First(t => t.Id == "Build-as-Code");
         var materials = new TalkViewModel(null, talk).SessionMaterialItems;
         Check(materials.All(item => !string.IsNullOrWhiteSpace(item.Name)) &&

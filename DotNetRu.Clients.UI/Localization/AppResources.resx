@@ -305,6 +305,9 @@ Nikolay Chebotov</value>
   <data name="Settings" xml:space="preserve">
     <value>Settings</value>
   </data>
+  <data name="SevDotNet" xml:space="preserve">
+    <value>Sevastopol</value>
+  </data>
   <data name="Share" xml:space="preserve">
     <value>Share</value>
   </data>

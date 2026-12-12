@@ -249,6 +249,9 @@
   <data name="SarDotNet" xml:space="preserve">
     <value>Саратов</value>
   </data>
+  <data name="SevDotNet" xml:space="preserve">
+    <value>Севастополь</value>
+  </data>
   <data name="AboutApp" xml:space="preserve">
     <value>О приложении</value>
   </data>
