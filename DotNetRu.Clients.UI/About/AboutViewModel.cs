@@ -77,12 +77,21 @@ namespace DotNetRu.Clients.Portable.ViewModel
                 AboutItemType = AboutItemType.Community
             })));
 
-            var aboutAppItems = new []
+            var aboutAppItems = new List<Model.MenuItem>
             {
                 new Model.MenuItem { Name = nameof(AppResources.CreatedBy), Parameter=nameof(AppResources.CreatedBy)},
                 new Model.MenuItem { Name = nameof(AppResources.IssueTracker), Parameter=nameof(AppResources.IssueTracker)},
                 new Model.MenuItem { Name = nameof(AppResources.TechnologyUsed), Parameter=nameof(AppResources.TechnologyUsed)},
             };
+            if (Device.RuntimePlatform == Device.iOS)
+            {
+                aboutAppItems.Add(new Model.MenuItem
+                {
+                    Name = nameof(AppResources.PrivacyPolicy),
+                    Parameter = nameof(AppResources.PrivacyPolicy)
+                });
+            }
+
             aboutPageItems.Add(new Grouping<string, AboutPageItem>(nameof(AppResources.AboutApp), aboutAppItems.Select(x => new AboutPageItem
             {
                 MenuItem = x,
@@ -128,6 +137,9 @@ namespace DotNetRu.Clients.Portable.ViewModel
                     {
                         case nameof(AppResources.IssueTracker):
                             await ExecuteLaunchBrowserAsync(AboutThisApp.IssueTracker);
+                            break;
+                        case nameof(AppResources.PrivacyPolicy):
+                            await ExecuteLaunchBrowserAsync(AboutThisApp.IosPrivacyPolicy);
                             break;
                         case nameof(AppResources.TechnologyUsed):
                             await NavigationService.PushAsync(this.Navigation, new TechnologiesUsedPage());

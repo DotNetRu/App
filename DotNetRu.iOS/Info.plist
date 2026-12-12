@@ -5,13 +5,13 @@
 	<key>CFBundleIdentifier</key>
 	<string>com.pfedotovsky.dotnetru</string>
 	<key>CFBundleShortVersionString</key>
-	<string>2.3.1</string>
+	<string>2.4.0</string>
 	<key>CFBundleVersion</key>
-	<string>2</string>
+	<string>1797074853</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>MinimumOSVersion</key>
-	<string>10.0</string>
+	<string>15.0</string>
 	<key>UIDeviceFamily</key>
 	<array>
 		<integer>1</integer>
@@ -33,76 +33,29 @@
 	</array>
 	<key>UIViewControllerBasedStatusBarAppearance</key>
 	<true/>
+	<key>UIApplicationSceneManifest</key>
+	<dict>
+		<key>UIApplicationSupportsMultipleScenes</key>
+		<false/>
+		<key>UISceneConfigurations</key>
+		<dict>
+			<key>UIWindowSceneSessionRoleApplication</key>
+			<array>
+				<dict>
+					<key>UISceneConfigurationName</key>
+					<string>DotNetRu</string>
+					<key>UISceneDelegateClassName</key>
+					<string>SceneDelegate</string>
+				</dict>
+			</array>
+		</dict>
+	</dict>
 	<key>UIPrerenderedIcon</key>
 	<true/>
 	<key>UILaunchStoryboardName~ipad</key>
 	<string>LaunchScreen~ipad</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>Location is needed to display your current location on maps.</string>
-	<key>UIApplicationShortcutItems</key>
-	<array>
-		<dict>
-			<key>UIApplicationShortcutItemTitle</key>
-			<string>Tweet</string>
-			<key>UIApplicationShortcutItemType</key>
-			<string>com.dotnetru.app.tweet</string>
-			<key>UIApplicationShortcutItemIconFile</key>
-			<string>quickaction_tweet</string>
-			<key>UIApplicationShortcutItemSubtitle</key>
-			<string>#DotNetRu</string>
-		</dict>
-		<dict>
-			<key>UIApplicationShortcutItemTitle</key>
-			<string>Announcements</string>
-			<key>UIApplicationShortcutItemType</key>
-			<string>com.dotnetru.app.announcements</string>
-			<key>UIApplicationShortcutItemIconFile</key>
-			<string>quickaction_announcements</string>
-		</dict>
-	</array>
-	<key>UILaunchImages</key>
-	<array>
-		<dict>
-			<key>UILaunchImageMinimumOSVersion</key>
-			<string>8.0</string>
-			<key>UILaunchImageName</key>
-			<string>Default-667h</string>
-			<key>UILaunchImageOrientation</key>
-			<string>Portrait</string>
-			<key>UILaunchImageSize</key>
-			<string>{375, 667}</string>
-		</dict>
-		<dict>
-			<key>UILaunchImageMinimumOSVersion</key>
-			<string>8.0</string>
-			<key>UILaunchImageName</key>
-			<string>Default-736h</string>
-			<key>UILaunchImageOrientation</key>
-			<string>Portrait</string>
-			<key>UILaunchImageSize</key>
-			<string>{414, 736}</string>
-		</dict>
-		<dict>
-			<key>UILaunchImageMinimumOSVersion</key>
-			<string>7.0</string>
-			<key>UILaunchImageName</key>
-			<string>Default-568h</string>
-			<key>UILaunchImageOrientation</key>
-			<string>Portrait</string>
-			<key>UILaunchImageSize</key>
-			<string>{320, 568}</string>
-		</dict>
-		<dict>
-			<key>UILaunchImageMinimumOSVersion</key>
-			<string>6.0</string>
-			<key>UILaunchImageName</key>
-			<string>Default</string>
-			<key>UILaunchImageOrientation</key>
-			<string>Portrait</string>
-			<key>UILaunchImageSize</key>
-			<string>{320, 480}</string>
-		</dict>
-	</array>
 	<key>CFBundleName</key>
 	<string>DotNetRu App</string>
 	<key>CFBundleURLTypes</key>
@@ -114,7 +67,7 @@
 			</array>
 			<key>CFBundleURLName</key>
 			<string>com.dotnetru.app</string>
-			<key>CFBundleURLTypes</key>
+			<key>CFBundleTypeRole</key>
 			<string>Viewer</string>
 			<key>CFBundleURLIconFile</key>
 			<string>Icon-58</string>
@@ -126,13 +79,10 @@
 	</array>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
-	<key>UIBackgroundModes</key>
-	<array>
-		<string>fetch</string>
-		<string>remote-notification</string>
-	</array>
 	<key>NSCalendarsUsageDescription</key>
-	<string>This app allows you to add/remove conference sessions in your calendar.</string>
+	<string>DotNetRu uses your calendar to add and remove meetup reminders.</string>
+	<key>NSCalendarsFullAccessUsageDescription</key>
+	<string>DotNetRu uses your calendar to find, add and remove meetup reminders you choose.</string>
 	<key>NSUserActivityTypes</key>
 	<array>
 		<string>com.dotnetru.app.session</string>

@@ -22,7 +22,10 @@
     </None>
   </ItemGroup>
   <ItemGroup>
-    <EmbeddedResource Include="Config\config.json">
+    <EmbeddedResource Include="Config\config.json" Condition="'$(Configuration)' != 'Release' Or ('$(Platform)' != 'iPhone' And '$(Platform)' != 'iPhoneSimulator')">
+      <LogicalName>config.json</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Config\config.PROD.json" Condition="'$(Configuration)' == 'Release' And ('$(Platform)' == 'iPhone' Or '$(Platform)' == 'iPhoneSimulator')">
       <LogicalName>config.json</LogicalName>
     </EmbeddedResource>
   </ItemGroup>

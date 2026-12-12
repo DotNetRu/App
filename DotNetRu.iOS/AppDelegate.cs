@@ -4,114 +4,46 @@ namespace DotNetRu.iOS
     using System.ComponentModel;
 
     using CoreSpotlight;
-    using DotNetRu.AppUtils.Logging;
-    using DotNetRu.Clients.Portable.Model;
     using DotNetRu.Clients.UI;
     using DotNetRu.iOS.Renderers;
-    using DotNetRu.Utils;
-    using DotNetRu.Utils.Helpers;
     using FFImageLoading.Forms.Platform;
     using FFImageLoading.Transformations;
-
-    using FormsToolkit;
     using FormsToolkit.iOS;
-
     using Foundation;
-
     using ImageCircle.Forms.Plugin.iOS;
-
-    using Social;
-
     using UIKit;
-
     using Xamarin.Forms;
     using Xamarin.Forms.Platform.iOS;
 
     [Register("AppDelegate")]
     public partial class AppDelegate : FormsApplicationDelegate
     {
-        private static UIColor primaryColor;
-
-        /// <inheritdoc />
-        public override void WillEnterForeground(UIApplication uiApplication)
-        {
-            base.WillEnterForeground(uiApplication);
-            ((App)Xamarin.Forms.Application.Current).SecondOnResume();
-        }
-
-        /// <inheritdoc />
-        public override void ReceivedRemoteNotification(UIApplication app, NSDictionary userInfo)
-        {
-            // Process a notification received while the app was already open
-            this.ProcessNotification(userInfo);
-        }
-
-        /// <inheritdoc />
-        public override bool HandleOpenURL(UIApplication application, NSUrl url)
-        {
-            if (!string.IsNullOrEmpty(url.AbsoluteString))
-            {
-                ((App)Xamarin.Forms.Application.Current).SendOnAppLinkRequestReceived(new Uri(url.AbsoluteString));
-                return true;
-            }
-
-            return false;
-        }
-
-        /// <inheritdoc />
-        public override bool OpenUrl(UIApplication app, NSUrl url, NSDictionary options)
-        {
-            if (!string.IsNullOrEmpty(url.AbsoluteString))
-            {
-                ((App)Xamarin.Forms.Application.Current).SendOnAppLinkRequestReceived(new Uri(url.AbsoluteString));
-                return true;
-            }
-
-            return false;
-        }
-
-        /// <inheritdoc />
-        public override bool OpenUrl(
-            UIApplication application,
-            NSUrl url,
-            string sourceApplication,
-            NSObject annotation)
-        {
-            if (!string.IsNullOrEmpty(url.AbsoluteString))
-            {
-                ((App)Xamarin.Forms.Application.Current).SendOnAppLinkRequestReceived(new Uri(url.AbsoluteString));
-                return true;
-            }
-
-            return false;
-        }
-
-        /// <inheritdoc />
         public override bool FinishedLaunching(UIApplication uiApplication, NSDictionary launchOptions)
         {
             Forms.Init();
-
-            this.SetMinimumBackgroundFetchInterval();
-
             InitializeDependencies();
-
             this.LoadApplication(new App());
-
             InitializeThemeColors();
 
-            // Process any potential notification data from launch
-            this.ProcessNotification(launchOptions);
+            // Forms builds the root controller in base.FinishedLaunching. Wait for the scene's window.
+            return true;
+        }
 
-            NSNotificationCenter.DefaultCenter.AddObserver(UIApplication.DidBecomeActiveNotification, this.DidBecomeActive);
-
-            // Get possible shortcut item
-            if (launchOptions != null)
+        internal UIWindow ConnectWindow(UIWindowScene scene)
+        {
+            if (this.Window == null)
             {
-                this.LaunchedShortcutItem =
-                    launchOptions[UIApplication.LaunchOptionsShortcutItemKey] as UIApplicationShortcutItem;
+                this.Window = new UIWindow(scene);
+                base.FinishedLaunching(UIApplication.SharedApplication, null);
+            }
+            else
+            {
+                // A disconnected scene can return while the Forms app is still running.
+                this.Window.WindowScene = scene;
+                this.Window.MakeKeyAndVisible();
             }
 
-            return base.FinishedLaunching(uiApplication, launchOptions); // && shouldPerformAdditionalDelegateHandling;
+            return this.Window;
         }
 
         private static void InitializeDependencies()
@@ -134,7 +66,7 @@ namespace DotNetRu.iOS
         private static void InitializeThemeColors()
         {
             // Set up appearance after loading theme resources in App.xaml
-            primaryColor = ((Color)Xamarin.Forms.Application.Current.Resources["Primary"]).ToUIColor();
+            var primaryColor = ((Color)Xamarin.Forms.Application.Current.Resources["Primary"]).ToUIColor();
             UINavigationBar.Appearance.BarTintColor =
                 ((Color)Xamarin.Forms.Application.Current.Resources["BarBackgroundColor"]).ToUIColor();
             UINavigationBar.Appearance.TintColor = primaryColor; // Tint color of button items
@@ -145,233 +77,71 @@ namespace DotNetRu.iOS
 
             UIView.AppearanceWhenContainedIn(typeof(UIAlertController)).TintColor = primaryColor;
             UIView.AppearanceWhenContainedIn(typeof(UIActivityViewController)).TintColor = primaryColor;
-            UIView.AppearanceWhenContainedIn(typeof(SLComposeViewController)).TintColor = primaryColor;
         }
+    }
 
-        private void DidBecomeActive(NSNotification notification)
+    [Register("SceneDelegate")]
+    public sealed class SceneDelegate : UIWindowSceneDelegate
+    {
+        public override UIWindow Window { get; set; }
+
+        private static AppDelegate AppDelegate => (AppDelegate)UIApplication.SharedApplication.Delegate;
+
+        public override void WillConnect(UIScene scene, UISceneSession session, UISceneConnectionOptions connectionOptions)
         {
-            ((App)Xamarin.Forms.Application.Current).SecondOnResume();
-        }
-
-        private void ProcessNotification(NSDictionary userInfo)
-        {
-            if (userInfo == null)
+            this.Window = AppDelegate.ConnectWindow((UIWindowScene)scene);
+            this.OpenUrlContexts(scene, connectionOptions.UrlContexts);
+            foreach (NSUserActivity activity in connectionOptions.UserActivities)
             {
-                return;
-            }
-
-            Console.WriteLine("Received Notification");
-
-            var apsKey = new NSString("aps");
-
-            if (userInfo.ContainsKey(apsKey))
-            {
-                var alertKey = new NSString("alert");
-
-                var aps = (NSDictionary)userInfo.ObjectForKey(apsKey);
-
-                if (aps.ContainsKey(alertKey))
-                {
-                    var alert = (NSString)aps.ObjectForKey(alertKey);
-
-                    var uiAlertView = new UIAlertView($"{AboutThisApp.AppName} Update", alert, (IUIAlertViewDelegate)null, "OK", null);
-
-                    try
-                    {
-                        uiAlertView.Show();
-
-                    }
-                    catch (Exception)
-                    {
-                        // ignored
-                    }
-
-                    Console.WriteLine("Notification: " + alert);
-                }
+                this.ContinueUserActivity(scene, activity);
             }
         }
 
-        #region Quick Action
-
-        public UIApplicationShortcutItem LaunchedShortcutItem { get; set; }
-
-        public override void OnActivated(UIApplication uiApplication)
+        public override void DidBecomeActive(UIScene scene)
         {
-            Console.WriteLine("OnActivated");
-
-            // Handle any shortcut item being selected
-            this.HandleShortcutItem(this.LaunchedShortcutItem);
-
-
-
-            // Clear shortcut after it's been handled
-            this.LaunchedShortcutItem = null;
+            AppDelegate.OnActivated(UIApplication.SharedApplication);
         }
 
-        void CheckForAppLink(NSUserActivity userActivity)
+        public override void WillResignActive(UIScene scene)
         {
-            var link = string.Empty;
+            AppDelegate.OnResignActivation(UIApplication.SharedApplication);
+        }
 
+        public override void OpenUrlContexts(UIScene scene, NSSet<UIOpenUrlContext> urlContexts)
+        {
+            foreach (UIOpenUrlContext context in urlContexts)
+            {
+                OpenLink(context.Url.AbsoluteString);
+            }
+        }
+
+        public override void DidUpdateUserActivity(UIScene scene, NSUserActivity userActivity)
+        {
+            this.ContinueUserActivity(scene, userActivity);
+        }
+
+        public override void ContinueUserActivity(UIScene scene, NSUserActivity userActivity)
+        {
             switch (userActivity.ActivityType)
             {
                 case "NSUserActivityTypeBrowsingWeb":
-                    link = userActivity.WebPageUrl.AbsoluteString;
+                    OpenLink(userActivity.WebPageUrl?.AbsoluteString);
                     break;
                 case "com.apple.corespotlightitem":
-                    if (userActivity.UserInfo.ContainsKey(CSSearchableItem.ActivityIdentifier))
-                        link = userActivity.UserInfo.ObjectForKey(CSSearchableItem.ActivityIdentifier).ToString();
+                    OpenLink(userActivity.UserInfo?[CSSearchableItem.ActivityIdentifier]?.ToString());
                     break;
                 default:
-                    if (userActivity.UserInfo.ContainsKey(new NSString("link")))
-                        link = userActivity.UserInfo[new NSString("link")].ToString();
+                    OpenLink(userActivity.UserInfo?["link"]?.ToString());
                     break;
             }
-
-            if (!string.IsNullOrEmpty(link))
-                ((App)Xamarin.Forms.Application.Current).SendOnAppLinkRequestReceived(new Uri(link));
         }
 
-        // if app is already running
-        public override void PerformActionForShortcutItem(
-            UIApplication application,
-            UIApplicationShortcutItem shortcutItem,
-            UIOperationHandler completionHandler)
+        private static void OpenLink(string link)
         {
-            Console.WriteLine("PerformActionForShortcutItem");
-
-            // Perform action
-            var handled = this.HandleShortcutItem(shortcutItem);
-            completionHandler(handled);
-        }
-
-        public bool HandleShortcutItem(UIApplicationShortcutItem shortcutItem)
-        {
-            Console.WriteLine("HandleShortcutItem");
-            var handled = false;
-
-            // Anything to process?
-            if (shortcutItem == null)
+            if (Uri.TryCreate(link, UriKind.Absolute, out var uri))
             {
-                return false;
+                ((App)Xamarin.Forms.Application.Current).SendOnAppLinkRequestReceived(uri);
             }
-
-            // Take action based on the shortcut type
-            switch (shortcutItem.Type)
-            {
-                case ShortcutIdentifier.Tweet:
-                    Console.WriteLine("QUICKACTION: Tweet");
-                    var slComposer = SLComposeViewController.FromService(SLServiceType.Twitter);
-                    if (slComposer == null)
-                    {
-                        new UIAlertView(
-                            title: "Unavailable",
-                            message: "Twitter is not available, please sign in on your devices settings screen.",
-                            del: (IUIAlertViewDelegate)null,
-                            cancelButtonTitle: "OK").Show();
-                    }
-                    else
-                    {
-                        slComposer.SetInitialText(EventInfo.HashTag);
-                        if (slComposer.EditButtonItem != null)
-                        {
-                            slComposer.EditButtonItem.TintColor = primaryColor;
-                        }
-
-                        slComposer.CompletionHandler += result =>
-                            {
-                                this.InvokeOnMainThread(
-                                    () => UIApplication.SharedApplication.KeyWindow.RootViewController
-                                        .DismissViewController(true, null));
-                            };
-
-                        UIApplication.SharedApplication.KeyWindow.RootViewController.PresentViewControllerAsync(
-                            slComposer,
-                            true);
-                    }
-
-                    handled = true;
-                    break;
-                case ShortcutIdentifier.Announcements:
-                    Console.WriteLine("QUICKACTION: Accouncements");
-                    this.ContinueNavigation(AppPage.Notification);
-                    handled = true;
-                    break;
-                case ShortcutIdentifier.Events:
-                    Console.WriteLine("QUICKACTION: Meetups");
-                    this.ContinueNavigation(AppPage.Meetups);
-                    handled = true;
-                    break;
-            }
-
-            Console.Write(handled);
-
-            // Return results
-            return handled;
         }
-
-        private void ContinueNavigation(AppPage page, string id = null)
-        {
-            Console.WriteLine("ContinueNavigation");
-
-            // TODO: display UI in Forms somehow
-            Console.WriteLine("Show the page for " + page);
-            MessagingService.Current.SendMessage(
-                "DeepLinkPage",
-                new DeepLinkPage { Page = page, Id = id });
-        }
-
-        /// <inheritdoc />
-        public override void UserActivityUpdated(UIApplication application, NSUserActivity userActivity)
-        {
-            this.CheckForAppLink(userActivity);
-        }
-
-        /// <inheritdoc />
-        public override bool ContinueUserActivity(
-            UIApplication application,
-            NSUserActivity userActivity,
-            UIApplicationRestorationHandler completionHandler)
-        {
-            this.CheckForAppLink(userActivity);
-            return true;
-        }
-
-        #endregion
-
-        #region Background Refresh
-
-        private void SetMinimumBackgroundFetchInterval()
-        {
-            UIApplication.SharedApplication.SetMinimumBackgroundFetchInterval(MINIMUM_BACKGROUND_FETCH_INTERVAL);
-        }
-
-        // Minimum number of seconds between a background refresh this is shorter than Android because it is easily killed off.
-        // 20 minutes = 20 * 60 = 1200 seconds
-        private const double MINIMUM_BACKGROUND_FETCH_INTERVAL = 1200;
-
-        // Called whenever your app performs a background fetch
-        public override void PerformFetch(UIApplication application, Action<UIBackgroundFetchResult> completionHandler)
-        {
-            // Do Background Fetch
-            var downloadSuccessful = false;
-
-            try
-            {
-                Forms.Init(); // need for dependency services
-            }
-            catch (Exception ex)
-            {
-                ex.Data["Method"] = "PerformFetch";
-                DotNetRuLogger.Report(ex);
-            }
-
-            // If you don't call this, your application will be terminated by the OS.
-            // Allows OS to collect stats like data cost and power consumption
-            var resultFlag = downloadSuccessful ? UIBackgroundFetchResult.NewData : UIBackgroundFetchResult.Failed;
-            completionHandler(resultFlag);
-        }
-
-        #endregion
     }
 }
-

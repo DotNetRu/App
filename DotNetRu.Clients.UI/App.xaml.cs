@@ -67,6 +67,13 @@ namespace DotNetRu.Clients.UI
                 return;
             }
 
+            // App Center has retired. Do not register iOS devices for its push or telemetry services.
+            if (Xamarin.Forms.Device.RuntimePlatform == Xamarin.Forms.Device.iOS)
+            {
+                IsOnStartCalled = true;
+                return;
+            }
+
             var config = AppConfig.GetConfig();
 
             AppCenter.Start(
