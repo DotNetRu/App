@@ -1,48 +1,27 @@
-﻿using System.Threading.Tasks;
-using Xamarin.Forms;
+using System.Threading.Tasks;
 
-namespace DotNetRu.Clients.UI.Helpers
+namespace DotNetRu.Clients.UI.Helpers;
+
+public static class NavigationService
 {
-    /// <summary>
-    /// Helper navigation service to use so we don't push multiple pages at the same time.
-    /// </summary>
-    public static class NavigationService
+    private static bool navigating;
+
+    // All callers run on the UI thread. Ignore a second tap during the push animation.
+    public static async Task PushAsync(INavigation navigation, Page page, bool animate = true)
     {
-        static bool navigating;
-
-        /// <summary>
-        /// PUsh a page async
-        /// </summary>
-        /// <returns>awaitable task.</returns>
-        /// <param name="navigation">Navigation.</param>
-        /// <param name="page">Page.</param>
-        /// <param name="animate">If set to <c>true</c> animate.</param>
-        public static async Task PushAsync(INavigation navigation, Page page, bool animate = true)
+        if (navigating)
         {
-            if (navigating)
-                return;
-
-            navigating = true;
-            await navigation.PushAsync(page, animate);
-            navigating = false;
+            return;
         }
 
-        /// <summary>
-        /// Push a page modal async
-        /// </summary>
-        /// <returns>awaitable task.</returns>
-        /// <param name="navigation">Navigation.</param>
-        /// <param name="page">Page.</param>
-        /// <param name="animate">If set to <c>true</c> animate.</param>
-        public static async Task PushModalAsync(INavigation navigation, Page page, bool animate = true)
+        try
         {
-            if (navigating)
-                return;
-
             navigating = true;
-            await navigation.PushModalAsync(page, animate);
+            await navigation.PushAsync(page, animate);
+        }
+        finally
+        {
             navigating = false;
         }
     }
 }
-

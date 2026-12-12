@@ -1,271 +1,116 @@
+using System;
+using System.Collections.Generic;
+using System.Threading;
+using System.Threading.Tasks;
+using System.Windows.Input;
+using DotNetRu.AppUtils.Logging;
+using DotNetRu.Clients.Portable.Services;
+using DotNetRu.Clients.UI.Localization;
+using DotNetRu.DataStore.Audit.Models;
 using DotNetRu.Models.Social;
 
-namespace DotNetRu.Clients.Portable.ViewModel
+namespace DotNetRu.Clients.Portable.ViewModel;
+
+public sealed class NewsViewModel : ViewModelBase
 {
-    using System;
-    using System.Linq;
-    using System.Threading.Tasks;
-    using System.Windows.Input;
-    using DotNetRu.AppUtils;
-    using DotNetRu.AppUtils.Logging;
-    using DotNetRu.Clients.Portable.Services;
-    using DotNetRu.DataStore.Audit.Models;
-    using DotNetRu.Utils.Helpers;
+    private readonly VkontakteService service;
+    private readonly Helpers.Settings settings;
+    private IReadOnlyList<VkontaktePost> posts = [];
+    private CancellationTokenSource pending;
+    private string query;
+    private bool socialError;
 
-    using FormsToolkit;
-
-    using MvvmHelpers;
-
-    using Xamarin.Forms;
-
-    public class NewsViewModel : ViewModelBase
+    public NewsViewModel(VkontakteService service, Helpers.Settings settings = null)
     {
-        private ICommand showConferenceFeedbackCommand;
+        this.service = service;
+        this.settings = settings ?? Helpers.Settings.Default;
+        RefreshCommand = new Command(async () => await LoadAsync(forceRefresh: true));
+    }
 
-        private ICommand refreshCommand;
+    public ICommand RefreshCommand { get; }
 
-        private Notification notification;
+    public IReadOnlyList<VkontaktePost> SocialPosts { get; private set; } = [];
 
-        private bool loadingNotifications;
-
-        private ICommand loadNotificationsCommand;
-
-        private bool loadingSessions;
-
-        private bool noSessions;
-
-        private bool loadingSocial;
-
-        private TalkModel selectedTalkModel;
-
-        private ICommand buyTicketNowCommand;
-
-        private ICommand loadSessionsCommand;
-
-        private bool socialError;
-
-        private ICommand loadSocialCommand;
-
-        public NewsViewModel()
+    public string Query
+    {
+        get => query;
+        set
         {
-            this.Title = "News";
-            this.NextForceRefresh = DateTime.UtcNow.AddMinutes(45);
-
-            MessagingService.Current.Subscribe(
-                "conferencefeedback_finished",
-                (m) => { Device.BeginInvokeOnMainThread(this.EvaluateVisualState); });
-        }
-
-        public ObservableRangeCollection<ISocialPost> SocialPosts { get; set; } = new ObservableRangeCollection<ISocialPost>();
-
-        public ObservableRangeCollection<TalkModel> Sessions { get; } = new ObservableRangeCollection<TalkModel>();
-
-        public DateTime NextForceRefresh { get; set; }
-
-        public ICommand RefreshCommand =>
-            this.refreshCommand ??= new Command(async () => await this.ExecuteRefreshCommandAsync());
-
-        public Notification Notification
-        {
-            get => this.notification;
-            set => this.SetProperty(ref this.notification, value);
-        }
-
-        public bool LoadingNotifications
-        {
-            get => this.loadingNotifications;
-            set => this.SetProperty(ref this.loadingNotifications, value);
-        }
-
-        public ICommand LoadNotificationsCommand =>
-            this.loadNotificationsCommand ??= new Command(this.ExecuteLoadNotificationsCommand);
-
-        public bool LoadingSessions
-        {
-            get => this.loadingSessions;
-            set => this.SetProperty(ref this.loadingSessions, value);
-        }
-
-        public ICommand LoadSessionsCommand =>
-            this.loadSessionsCommand ??= new Command(this.ExecuteLoadSessionsCommandAsync);
-
-        public bool NoSessions
-        {
-            get => this.noSessions;
-            set => this.SetProperty(ref this.noSessions, value);
-        }
-
-        public bool LoadingSocial
-        {
-            get => this.loadingSocial;
-            set
+            if (SetProperty(ref query, value))
             {
-                this.SetProperty(ref this.loadingSocial, value);
-                this.OnPropertyChanged(nameof(this.ActivityIndicatorVisibility));
-                this.OnPropertyChanged(nameof(this.NotLoadingSocial));
+                Filter();
             }
         }
+    }
 
-        public bool NotLoadingSocial => this.SocialPosts.Any() || !this.LoadingSocial;
+    public bool SocialError
+    {
+        get => socialError;
+        private set => SetProperty(ref socialError, value);
+    }
 
-        public bool ActivityIndicatorVisibility => !this.SocialPosts.Any() && this.LoadingSocial;
+    public string EmptyText => IsBusy || SocialError || SocialPosts.Count != 0 ? string.Empty :
+        string.IsNullOrWhiteSpace(Query) ? AppResources.NoPosts : AppResources.NoSearchResults;
 
-        public bool ShowBuyTicketButton =>
-            FeatureFlags.ShowBuyTicketButton && EventInfo.StartOfConference.AddDays(-1) >= DateTime.Now;
-
-        public bool ShowConferenceFeedbackButton => FeatureFlags.ShowConferenceFeedbackButton;
-
-        public string SocialHeader => "Social";
-
-        public ICommand BuyTicketNowCommand =>
-            this.buyTicketNowCommand ??= new Command(this.ExecuteBuyTicketNowCommand);
-
-        private void ExecuteBuyTicketNowCommand()
+    public async Task LoadAsync(bool forceRefresh = false)
+    {
+        if (pending != null)
         {
-            this.LaunchBrowserCommand.Execute(EventInfo.TicketUrl);
+            return;
         }
 
-        public ICommand ShowConferenceFeedbackCommand =>
-            this.showConferenceFeedbackCommand ??= new Command(this.ExecuteShowConferenceFeedbackCommand);
-
-        private void ExecuteShowConferenceFeedbackCommand()
+        using var request = new CancellationTokenSource();
+        pending = request;
+        IsBusy = true;
+        SocialError = false;
+        OnPropertyChanged(nameof(EmptyText));
+        IList<SubscriptionModel> subscriptions = [];
+        try
         {
-            MessagingService.Current.SendMessage(MessageKeys.NavigateToConferenceFeedback);
-        }
-
-        public ICommand LoadSocialCommand =>
-            this.loadSocialCommand ??= new Command(async () => await this.ExecuteLoadSocialPostsCommandAsync());
-
-        public bool SocialError
-        {
-            get => this.socialError;
-            set => this.SetProperty(ref this.socialError, value);
-        }
-
-        public TalkModel SelectedTalkModel
-        {
-            get => this.selectedTalkModel;
-            set
+            subscriptions = settings.CommunitySubscriptions;
+            var result = await service.GetVkPostsAsync(subscriptions, forceRefresh, request.Token);
+            if (!request.IsCancellationRequested)
             {
-                this.selectedTalkModel = value;
-                this.OnPropertyChanged();
-                if (this.selectedTalkModel == null)
-                {
-                    return;
-                }
-
-                MessagingService.Current.SendMessage(MessageKeys.NavigateToSession, this.selectedTalkModel);
-
-                this.SelectedTalkModel = null;
+                posts = result;
+                Filter();
             }
         }
-
-        public void EvaluateVisualState()
+        catch (OperationCanceledException) when (request.IsCancellationRequested)
         {
-            this.OnPropertyChanged(nameof(this.ShowBuyTicketButton));
-            this.OnPropertyChanged(nameof(this.ShowConferenceFeedbackButton));
+            // Navigating to the archive should not wait for the public feed.
         }
-
-        private void ExecuteLoadSessionsCommandAsync()
+        catch (Exception error)
         {
-            if (this.LoadingSessions)
+            if (!request.IsCancellationRequested)
             {
-                return;
-            }
-
-            this.LoadingSessions = true;
-
-            try
-            {
-                this.NoSessions = false;
-                this.Sessions.Clear();
-                this.OnPropertyChanged(nameof(Sessions));
-
-                // var sessions = await this.StoreManager.SessionStore.GetNextSessions(2);
-                // if (sessions != null) this.Sessions.AddRange(sessions);
-                this.NoSessions = this.Sessions.Count == 0;
-            }
-            catch (Exception ex)
-            {
-                ex.Data["method"] = nameof(ExecuteLoadSessionsCommandAsync);
-                DotNetRuLogger.Report(ex);
-                this.NoSessions = true;
-            }
-            finally
-            {
-                this.LoadingSessions = false;
+                DotNetRuLogger.Report(error);
+                SocialError = true;
+                posts = service.GetCachedPosts(subscriptions);
+                Filter();
             }
         }
-
-        private void ExecuteLoadNotificationsCommand()
+        finally
         {
-            if (this.LoadingNotifications)
+            if (pending == request)
             {
-                return;
-            }
-
-            this.LoadingNotifications = true;
-            try
-            {
-            }
-            catch (Exception ex)
-            {
-                ex.Data["method"] = nameof(ExecuteLoadNotificationsCommand);
-                DotNetRuLogger.Report(ex);
-            }
-            finally
-            {
-                this.LoadingNotifications = false;
+                pending = null;
+                IsBusy = false;
+                OnPropertyChanged(nameof(EmptyText));
             }
         }
+    }
 
-        private async Task ExecuteRefreshCommandAsync()
-        {
-            try
-            {
-                this.NextForceRefresh = DateTime.UtcNow.AddMinutes(45);
-                this.IsBusy = true;
+    public void Cancel()
+    {
+        pending?.Cancel();
+        pending = null;
+        IsBusy = false;
+    }
 
-                await this.ExecuteLoadSocialPostsCommandAsync();
-            }
-            catch (Exception ex)
-            {
-                ex.Data["method"] = nameof(ExecuteRefreshCommandAsync);
-                DotNetRuLogger.Report(ex);
-            }
-            finally
-            {
-                this.IsBusy = false;
-            }
-        }
-
-        private async Task ExecuteLoadSocialPostsCommandAsync()
-        {
-            if (this.LoadingSocial)
-            {
-                return;
-            }
-
-            this.LoadingSocial = true;
-            try
-            {
-                this.SocialError = false;
-                var communities = Helpers.Settings.CommunitySubscriptions
-                    .Where(x => x.IsSelected && x.LoadedPosts > 0)
-                    .ToDictionary(x => x.Community.Name, x => x.LoadedPosts, StringComparer.OrdinalIgnoreCase);
-                var posts = await VkontakteService.GetVkPostsAsync(communities);
-                this.SocialPosts.ReplaceRange(posts.OrderByDescending(x => x.CreatedDate));
-            }
-            catch (Exception ex)
-            {
-                this.SocialError = true;
-                ex.Data["method"] = nameof(ExecuteLoadSocialPostsCommandAsync);
-                DotNetRuLogger.Report(ex);
-            }
-            finally
-            {
-                this.LoadingSocial = false;
-            }
-        }
+    private void Filter()
+    {
+        SocialPosts = VkontakteService.Search(posts, Query);
+        OnPropertyChanged(nameof(SocialPosts));
+        OnPropertyChanged(nameof(EmptyText));
     }
 }

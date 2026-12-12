@@ -42,6 +42,12 @@ namespace DotNetRu.DataStore.Audit.Services
             return result;
         }
 
+        internal static void Clear()
+        {
+            cached.Clear();
+            repository = null;
+        }
+
         private static Dictionary<string, TAppModel> Load()
         {
             return RealmService.Get<TAppModel>().ToDictionary(m => m.Id);

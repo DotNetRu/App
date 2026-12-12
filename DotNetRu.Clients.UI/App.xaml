@@ -1,12 +1,10 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <Application
     x:Class="DotNetRu.Clients.UI.App"
-    xmlns="http://xamarin.com/schemas/2014/forms"
-    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:effects="clr-namespace:DotNetRu.Clients.UI.Effects;assembly=DotNetRu.Clients.UI">
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
     <Application.Resources>
         <ResourceDictionary>
-            <effects:ListViewSelectionOnTopEffect x:Key="ListViewSelectionOnTopEffect" />
 
             <Color x:Key="Primary">#68217A</Color>
             <Color x:Key="PrimaryLight">#CC704679</Color>
@@ -29,85 +27,66 @@
             <x:Double x:Key="StandardSpacing">16</x:Double>
 
 
-            <OnPlatform
-                x:Key="WindowBackgroundTable"
-                x:TypeArguments="Color"
-                Android="#F5F5F5"
-                iOS="#EFEFF4" />
-            <OnPlatform
-                x:Key="WindowBackground"
-                x:TypeArguments="Color"
-                Android="#F5F5F5"
-                iOS="White" />
-            <OnPlatform
-                x:Key="Divider"
-                x:TypeArguments="Color"
-                Android="#ECECEC"
-                iOS="#C8C7CC" />
+            <OnPlatform x:Key="WindowBackgroundTable" x:TypeArguments="Color">
+                <On Platform="Android" Value="#F5F5F5" />
+                <On Platform="iOS" Value="#EFEFF4" />
+            </OnPlatform>
+            <OnPlatform x:Key="WindowBackground" x:TypeArguments="Color">
+                <On Platform="Android" Value="#F5F5F5" />
+                <On Platform="iOS" Value="White" />
+            </OnPlatform>
+            <OnPlatform x:Key="Divider" x:TypeArguments="Color">
+                <On Platform="Android" Value="#ECECEC" />
+                <On Platform="iOS" Value="#C8C7CC" />
+            </OnPlatform>
             <Color x:Key="ButtonBorder">#C8C7CC</Color>
             <Color x:Key="ListSeparator">#C8C7CC</Color>
-            <OnPlatform
-                x:Key="CardPadding"
-                x:TypeArguments="Thickness"
-                Android="8,16"
-                iOS="0,0,0,16" />
-            <OnPlatform
-                x:Key="CardSpacing"
-                x:TypeArguments="x:Double"
-                Android="16"
-                iOS="0" />
+            <OnPlatform x:Key="CardPadding" x:TypeArguments="Thickness">
+                <On Platform="Android" Value="8,16" />
+                <On Platform="iOS" Value="0,0,0,16" />
+            </OnPlatform>
+            <OnPlatform x:Key="CardSpacing" x:TypeArguments="x:Double">
+                <On Platform="Android" Value="16" />
+                <On Platform="iOS" Value="0" />
+            </OnPlatform>
 
-            <OnPlatform
-                x:Key="EvolveListItemTextStyleSize"
-                x:TypeArguments="x:Double"
-                Android="15"
-                iOS="15" />
-            <OnPlatform
-                x:Key="EvolveListItemDetailTextStyleSize"
-                x:TypeArguments="x:Double"
-                Android="13"
-                iOS="12" />
-            <OnPlatform
-                x:Key="LabelSectionFontSize"
-                x:TypeArguments="x:Double"
-                Android="18"
-                iOS="13" />
-            <OnPlatform
-                x:Key="TweetTextSize"
-                x:TypeArguments="x:Double"
-                Android="14"
-                iOS="14" />
-            <OnPlatform
-                x:Key="HugeTextSize"
-                x:TypeArguments="x:Double"
-                Android="48"
-                iOS="48" />
-            <OnPlatform
-                x:Key="MonoSpacedTextFontFamily"
-                x:TypeArguments="x:String"
-                Android="monospace"
-                iOS="Courier" />
-            <OnPlatform
-                x:Key="TweetUserTextFontWeight"
-                x:TypeArguments="Font"
-                Android="SemiBold"
-                iOS="SemiBold" />
-            <OnPlatform
-                x:Key="SectionLabelFontFamily"
-                x:TypeArguments="x:String"
-                Android="sans-serif-light" />
+            <OnPlatform x:Key="EvolveListItemTextStyleSize" x:TypeArguments="x:Double">
+                <On Platform="Android" Value="15" />
+                <On Platform="iOS" Value="15" />
+            </OnPlatform>
+            <OnPlatform x:Key="EvolveListItemDetailTextStyleSize" x:TypeArguments="x:Double">
+                <On Platform="Android" Value="13" />
+                <On Platform="iOS" Value="12" />
+            </OnPlatform>
+            <OnPlatform x:Key="LabelSectionFontSize" x:TypeArguments="x:Double">
+                <On Platform="Android" Value="18" />
+                <On Platform="iOS" Value="13" />
+            </OnPlatform>
+            <OnPlatform x:Key="TweetTextSize" x:TypeArguments="x:Double">
+                <On Platform="Android" Value="14" />
+                <On Platform="iOS" Value="14" />
+            </OnPlatform>
+            <OnPlatform x:Key="HugeTextSize" x:TypeArguments="x:Double">
+                <On Platform="Android" Value="48" />
+                <On Platform="iOS" Value="48" />
+            </OnPlatform>
+            <OnPlatform x:Key="MonoSpacedTextFontFamily" x:TypeArguments="x:String">
+                <On Platform="Android" Value="monospace" />
+                <On Platform="iOS" Value="Courier" />
+            </OnPlatform>
+            <OnPlatform x:Key="SectionLabelFontFamily" x:TypeArguments="x:String">
+                <On Platform="Android" Value="sans-serif-light" />
+            </OnPlatform>
 
             <Style
                 x:Key="TweetUserTextStyle"
-                BaseResourceKey="ListItemDetailTextStyle"
                 TargetType="Label">
-                <Setter Property="Font" Value="{DynamicResource TweetUserTextFontWeight}" />
+                <Setter Property="FontAttributes" Value="Bold" />
                 <Setter Property="FontSize" Value="{DynamicResource EvolveListItemTextStyleSize}" />
             </Style>
 
             <Style
                 x:Key="TweetTextStyle"
-                BaseResourceKey="ListItemDetailTextStyle"
                 TargetType="Label">
                 <Setter Property="FontSize" Value="{DynamicResource TweetTextSize}" />
                 <Setter Property="TextColor" Value="{DynamicResource DetailTextColor}" />
@@ -115,21 +94,18 @@
 
             <Style
                 x:Key="EvolveListItemTextStyle"
-                BaseResourceKey="ListItemTextStyle"
                 TargetType="Label">
                 <Setter Property="FontSize" Value="{DynamicResource EvolveListItemTextStyleSize}" />
             </Style>
 
             <Style
                 x:Key="EvolveDetailTextStyle"
-                BaseResourceKey="ListItemDetailTextStyle"
                 TargetType="Label">
                 <Setter Property="FontSize" Value="{DynamicResource EvolveListItemDetailTextStyleSize}" />
             </Style>
 
             <Style
                 x:Key="HugeTextStyle"
-                BaseResourceKey="ListItemTextStyle"
                 TargetType="Label">
                 <Setter Property="FontSize" Value="{DynamicResource HugeTextSize}" />
                 <Setter Property="TextColor" Value="{DynamicResource LabelSectionText}" />
@@ -139,7 +115,6 @@
 
             <Style
                 x:Key="MonoSpacedDetailTextStyle"
-                BaseResourceKey="EvolveListItemDetailTextStyle"
                 TargetType="Label">
                 <Setter Property="TextColor" Value="{DynamicResource LabelSectionText}" />
                 <Setter Property="FontFamily" Value="{DynamicResource MonoSpacedTextFontFamily}" />
@@ -147,7 +122,6 @@
 
             <Style
                 x:Key="SectionLabelTextStyle"
-                BaseResourceKey="ListItemDetailTextStyle"
                 TargetType="Label">
                 <Setter Property="FontSize" Value="{DynamicResource LabelSectionFontSize}" />
                 <Setter Property="TextColor" Value="{DynamicResource LabelSectionText}" />
@@ -156,7 +130,6 @@
 
             <Style
                 x:Key="EvolveListItemDetailTextStyle"
-                BaseResourceKey="ListItemDetailTextStyle"
                 TargetType="Label">
                 <Setter Property="FontSize" Value="{DynamicResource EvolveListItemDetailTextStyleSize}" />
                 <Setter Property="TextColor" Value="{DynamicResource DetailTextColor}" />
@@ -164,7 +137,6 @@
 
             <Style
                 x:Key="EvolveListItemDetailPrimaryTextStyle"
-                BaseResourceKey="ListItemDetailTextStyle"
                 TargetType="Label">
                 <Setter Property="FontSize" Value="{DynamicResource EvolveListItemDetailTextStyleSize}" />
                 <Setter Property="TextColor" Value="{DynamicResource Accent}" />
@@ -175,28 +147,24 @@
                 <Setter Property="FontSize" Value="{DynamicResource EvolveListItemTextStyleSize}" />
                 <Setter Property="FontAttributes" Value="Bold" />
                 <Setter Property="FontFamily" Value="{DynamicResource SectionLabelFontFamily}" />
-                <Setter Property="Font" Value="Semibold" />
             </Style>
 
             <Style
                 x:Key="EvolveListItemTextStyleBold"
-                BaseResourceKey="ListItemTextStyle"
                 TargetType="Label">
                 <Setter Property="FontSize" Value="{DynamicResource EvolveListItemTextStyleSize}" />
 
-                <Setter Property="Font" Value="Semibold" />
+                <Setter Property="FontAttributes" Value="Bold" />
             </Style>
 
             <Style
                 x:Key="EvolveDetailTextStyleBold"
-                BaseResourceKey="ListItemDetailTextStyle"
                 TargetType="Label">
                 <Setter Property="FontSize" Value="{DynamicResource EvolveListItemDetailTextStyleSize}" />
                 <Setter Property="FontAttributes" Value="Bold" />
             </Style>
             <Style
                 x:Key="EvolveListItemDetailTextStyleBold"
-                BaseResourceKey="ListItemDetailTextStyle"
                 TargetType="Label">
                 <Setter Property="FontSize" Value="{DynamicResource EvolveListItemDetailTextStyleSize}" />
                 <Setter Property="TextColor" Value="{DynamicResource DetailTextColor}" />
@@ -204,53 +172,29 @@
             </Style>
             <Style
                 x:Key="EvolveListItemDetailPrimaryTextStyleBold"
-                BaseResourceKey="ListItemDetailTextStyle"
                 TargetType="Label">
                 <Setter Property="FontSize" Value="{DynamicResource EvolveListItemDetailTextStyleSize}" />
                 <Setter Property="TextColor" Value="{DynamicResource Primary}" />
                 <Setter Property="FontAttributes" Value="Bold" />
             </Style>
 
-            <!--  Styles for common elements  -->
+
             <Style TargetType="Label">
-                <Setter Property="FontFamily">
-                    <Setter.Value>
-                        <OnPlatform x:TypeArguments="x:String">
-                            <OnPlatform.iOS>HelveticaNeue</OnPlatform.iOS>
-                            <OnPlatform.Android>Roboto-Regular.ttf#Roboto</OnPlatform.Android>
-                        </OnPlatform>
-                    </Setter.Value>
-                </Setter>
+                <Setter Property="TextColor" Value="#5B5B5B" />
+                <Setter Property="FontSize" Value="15" />
             </Style>
-
-            <Style x:Key="BoldLabel" TargetType="Label">
-                <Setter Property="FontFamily">
-                    <Setter.Value>
-                        <OnPlatform x:TypeArguments="x:String">
-                            <OnPlatform.iOS>HelveticaNeue-Bold</OnPlatform.iOS>
-                            <OnPlatform.Android>Roboto-Bold.ttf#Roboto Bold</OnPlatform.Android>
-                        </OnPlatform>
-                    </Setter.Value>
-                </Setter>
+            <Style TargetType="Label" x:Key="BoldLabel">
+                <Setter Property="FontAttributes" Value="Bold" />
             </Style>
-
-
-            <Style x:Key="FALabel" TargetType="Label">
-                <Setter Property="FontFamily">
-                    <Setter.Value>
-                        <OnPlatform x:TypeArguments="x:String">
-                            <OnPlatform.iOS>FontAwesome</OnPlatform.iOS>
-                            <OnPlatform.Android>fontawesome.ttf#FontAwesome</OnPlatform.Android>
-                        </OnPlatform>
-                    </Setter.Value>
-                </Setter>
+            <Style TargetType="ContentPage" ApplyToDerivedTypes="True">
+                <Setter Property="BackgroundColor" Value="White" />
+                <Setter Property="SafeAreaEdges" Value="Container" />
             </Style>
-
-            <Style x:Key="AddButtonStyleAndroid" TargetType="RelativeLayout">
-                <Setter Property="HeightConstraint" Value="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=0, Constant=60}" />
-                <Setter Property="WidthConstraint" Value="{ConstraintExpression Type=RelativeToParent, Property=Width, Factor=0, Constant=60}" />
-                <Setter Property="YConstraint" Value="{ConstraintExpression Type=RelativeToParent, Property=Width, Factor=0.20, Constant=0}" />
-                <Setter Property="XConstraint" Value="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=0.26, Constant=0}" />
+            <Style TargetType="Border" x:Key="DetailSection">
+                <Setter Property="BackgroundColor" Value="White" />
+                <Setter Property="Stroke" Value="#E2E2E2" />
+                <Setter Property="StrokeThickness" Value="1" />
+                <Setter Property="StrokeShape" Value="RoundRectangle 3" />
             </Style>
         </ResourceDictionary>
     </Application.Resources>

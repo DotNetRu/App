@@ -5,7 +5,6 @@ namespace DotNetRu.Clients.UI.Converters
     using System.Globalization;
     using DotNetRu.DataStore.Audit.Models;
 
-    using Xamarin.Forms;
 
     public class SessionTimeDisplayConverter : IValueConverter
     {

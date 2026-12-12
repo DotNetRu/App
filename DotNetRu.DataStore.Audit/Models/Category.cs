@@ -12,7 +12,6 @@
 
         /// <summary>
         /// Gets or sets the short name/code that is displayed on the sessions page.
-        /// For instance the short name for Xamarin.Forms is X.Forms
         /// </summary>
         /// <value>The short name.</value>
         public string ShortName { get; set; }

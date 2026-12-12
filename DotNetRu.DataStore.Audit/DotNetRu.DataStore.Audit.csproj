@@ -1,7 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>netstandard2.1</TargetFramework>
-    <SolutionDir>..\</SolutionDir>
   </PropertyGroup>
   <ItemGroup>
     <None Remove="DotNetRuOffline.realm" />
@@ -15,7 +14,6 @@
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="AutoMapper" Version="10.1.1" />
-    <PackageReference Include="morelinq" Version="3.3.2" />
     <PackageReference Include="Realm" Version="5.1.2" />
   </ItemGroup>
   <ItemGroup>
@@ -67,7 +65,5 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\DotNetRu.Models\DotNetRu.Models.csproj" />
-    <ProjectReference Include="..\DotNetRu.Utils\DotNetRu.Utils.csproj" />
-    <ProjectReference Include="..\DotNetRu.AppUtils\DotNetRu.AppUtils.csproj" />
   </ItemGroup>
 </Project>

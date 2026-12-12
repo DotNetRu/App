@@ -1,5 +1,3 @@
-﻿using Xamarin.Forms;
-
 namespace DotNetRu.Clients.UI.Controls
 {
     public partial class LabelSection : ContentView
@@ -23,9 +21,8 @@ namespace DotNetRu.Clients.UI.Controls
             base.OnPropertyChanged(propertyName);
             if (propertyName == TextProperty.PropertyName)
             {
-                this.Section.Text = Device.RuntimePlatform == Device.iOS ? this.Text.ToUpperInvariant() : this.Text;
+                this.Section.Text = DeviceInfo.Platform == DevicePlatform.iOS ? this.Text.ToUpperInvariant() : this.Text;
             }
         }
     }
 }
-

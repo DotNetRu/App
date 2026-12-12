@@ -127,7 +127,7 @@
     <value>About DotNetRu</value>
   </data>
   <data name="AboutText" xml:space="preserve">
-    <value>Russian .NET community is a group of independent communities of .NET developers from Russia. We unite people around .Net platform to contribute to the experience and knowledge exchange. We hold meetings regularly to share news and best practices in software development! Find our more at </value>
+    <value>DotNetRu brings together independent .NET user groups in Russia. We meet regularly to share news, experience and ideas about software development. Find out more at </value>
   </data>
   <data name="Abstract" xml:space="preserve">
     <value>Abstract</value>
@@ -163,7 +163,7 @@
     <value>Created by DotNetRu Team with &lt;3</value>
   </data>
   <data name="Credits" xml:space="preserve">
-    <value>The DotNetRu mobile app was handcrafted by DotNetRu, based on the great work done by Xamarin.
+    <value>The DotNetRu team built this mobile app with .NET MAUI.
 
 DotNetRu Team
 
@@ -305,6 +305,9 @@ Nikolay Chebotov</value>
   <data name="Settings" xml:space="preserve">
     <value>Settings</value>
   </data>
+  <data name="SevDotNet" xml:space="preserve">
+    <value>Sevastopol</value>
+  </data>
   <data name="Share" xml:space="preserve">
     <value>Share</value>
   </data>
@@ -330,10 +333,10 @@ Nikolay Chebotov</value>
     <value>Here you can select a list of community groups from which you want to receive news. You can also specify how many news posts to display for each group (from 0 to 100).</value>
   </data>
   <data name="SubscriptionsResetedMessage" xml:space="preserve">
-    <value>Community newsletter subscription options have been reseted.</value>
+    <value>Subscriptions reset to defaults.</value>
   </data>
   <data name="SubscriptionsSavedMessage" xml:space="preserve">
-    <value>Community newsletter subscription options have been saved.</value>
+    <value>Subscriptions saved.</value>
   </data>
   <data name="Talk" xml:space="preserve">
     <value>Talk</value>
@@ -373,5 +376,29 @@ Nikolay Chebotov</value>
   </data>
   <data name="Yesterday" xml:space="preserve">
     <value>Yesterday</value>
+  </data>
+  <data name="CalendarInvalidInterval" xml:space="preserve">
+    <value>This meetup has no valid start and end times.</value>
+  </data>
+  <data name="CalendarPermissionDenied" xml:space="preserve">
+    <value>Allow calendar access in your device settings to manage meetup reminders.</value>
+  </data>
+  <data name="CalendarUpdateFailed" xml:space="preserve">
+    <value>Could not update the calendar. Try again.</value>
+  </data>
+  <data name="NoWritableCalendar" xml:space="preserve">
+    <value>No writable calendar is available. Set one up on your device and try again.</value>
+  </data>
+  <data name="FeedError" xml:space="preserve">
+    <value>Could not load the news. Check your connection and try again.</value>
+  </data>
+  <data name="NoPosts" xml:space="preserve">
+    <value>No posts to show. Check your subscriptions in About.</value>
+  </data>
+  <data name="Retry" xml:space="preserve">
+    <value>Try again</value>
+  </data>
+  <data name="NoSearchResults" xml:space="preserve">
+    <value>No matching posts.</value>
   </data>
 </root>

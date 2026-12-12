@@ -1,0 +1,44 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net11.0-android;net11.0-ios</TargetFrameworks>
+    <OutputType>Exe</OutputType>
+    <UseMaui>true</UseMaui>
+    <SingleProject>true</SingleProject>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <ApplicationTitle>DotNetRu</ApplicationTitle>
+    <!-- Local upgrade fixtures only. Supply store-approved values before distribution. -->
+    <ApplicationDisplayVersion>2.4.0</ApplicationDisplayVersion>
+    <ApplicationVersion>1797074854</ApplicationVersion>
+  </PropertyGroup>
+  <PropertyGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">
+    <ApplicationId>com.dotnetru.droid</ApplicationId>
+    <SupportedOSPlatformVersion>24.0</SupportedOSPlatformVersion>
+    <AndroidPackageFormats>apk</AndroidPackageFormats>
+    <EmbedAssembliesIntoApk>true</EmbedAssembliesIntoApk>
+    <AndroidSdkDirectory Condition="'$(AndroidSdkDirectory)' == ''">$(ANDROID_HOME)</AndroidSdkDirectory>
+    <JavaSdkDirectory Condition="'$(JavaSdkDirectory)' == ''">$(JAVA_HOME)</JavaSdkDirectory>
+  </PropertyGroup>
+  <PropertyGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">
+    <ApplicationId>com.pfedotovsky.dotnetru</ApplicationId>
+    <RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == '' And '$(NETCoreSdkRuntimeIdentifier)' == 'osx-arm64'">iossimulator-arm64</RuntimeIdentifier>
+    <SupportedOSPlatformVersion>15.0</SupportedOSPlatformVersion>
+  </PropertyGroup>
+  <ItemGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">
+    <BundleResource Include="Platforms/iOS/PrivacyInfo.xcprivacy" LogicalName="PrivacyInfo.xcprivacy" />
+  </ItemGroup>
+  <ItemGroup>
+    <MauiIcon Include="Resources/AppIcon/appicon.png">
+      <!-- Keep the scaled 83.5 pt iPad icon opaque at its outer edges. -->
+      <Color Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">#68217A</Color>
+    </MauiIcon>
+    <MauiSplashScreen Include="Resources/Splash/splash.png" Color="#1D2C4A" BaseSize="160,160" />
+    <MauiImage Include="Resources/Images/*.png" />
+    <MauiImage Remove="Resources/Images/tab_*.png;Resources/Images/toolbar_share.png"
+               Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'" />
+    <MauiImage Update="Resources/Images/tab_*.png" Resize="true" BaseSize="28,26" />
+    <MauiImage Update="Resources/Images/toolbar_share.png" Resize="true" BaseSize="20,26" />
+    <PackageReference Include="Microsoft.Maui.Controls" Version="11.0.20" />
+    <ProjectReference Include="../DotNetRu.Clients.UI/DotNetRu.Clients.UI.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <TargetFramework>net10.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+    </PropertyGroup>
+
+    <!-- Reuse the plain model sources without importing the backend's Realm/Fody packages. -->
+    <ItemGroup>
+        <Compile Include="../DotNetRu.DataStore.Audit/Models/*Model.cs" LinkBase="Models" />
+        <Compile Include="../DotNetRu.DataStore.Audit/Models/Category.cs" LinkBase="Models" />
+        <Compile Include="../DotNetRu.DataStore.Audit/Services/IIdentified.cs" LinkBase="Models" />
+        <Compile Include="../DotNetRu.Models/Social/*.cs"
+                 Exclude="../DotNetRu.Models/Social/Tweet.cs"
+                 LinkBase="Social" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <EmbeddedResource Include="Archive/DotNetRuOffline.json" LogicalName="DotNetRuOffline.json" />
+        <EmbeddedResource Include="../DotNetRu.DataStore.Audit/Images/**/*.png" LogicalName="%(Filename)%(Extension)" />
+        <EmbeddedResource Include="../AppStoreArtifacts/iOS icons/Icon-128.png" LogicalName="DotNetRu.png" />
+    </ItemGroup>
+</Project>

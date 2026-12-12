@@ -249,6 +249,9 @@
   <data name="SarDotNet" xml:space="preserve">
     <value>Саратов</value>
   </data>
+  <data name="SevDotNet" xml:space="preserve">
+    <value>Севастополь</value>
+  </data>
   <data name="AboutApp" xml:space="preserve">
     <value>О приложении</value>
   </data>
@@ -265,7 +268,7 @@
     <value>Казань</value>
   </data>
   <data name="Credits" xml:space="preserve">
-    <value>Мобильное приложение DotNetRu App создано командой DotNetRu с помощью Xamarin.Forms.
+    <value>Команда DotNetRu создала это приложение на .NET MAUI.
 
 Команда DotNetRu
 
@@ -373,5 +376,29 @@
   </data>
   <data name="DotNetRu" xml:space="preserve">
     <value>DotNetRu</value>
+  </data>
+  <data name="CalendarInvalidInterval" xml:space="preserve">
+    <value>Для встречи указано неверное время начала или окончания.</value>
+  </data>
+  <data name="CalendarPermissionDenied" xml:space="preserve">
+    <value>Чтобы управлять напоминаниями о встречах, разрешите доступ к календарю в настройках устройства.</value>
+  </data>
+  <data name="CalendarUpdateFailed" xml:space="preserve">
+    <value>Не удалось обновить календарь. Попробуйте ещё раз.</value>
+  </data>
+  <data name="NoWritableCalendar" xml:space="preserve">
+    <value>Нет доступного для записи календаря. Настройте календарь на устройстве и попробуйте ещё раз.</value>
+  </data>
+  <data name="FeedError" xml:space="preserve">
+    <value>Не удалось загрузить новости. Проверьте подключение и повторите попытку.</value>
+  </data>
+  <data name="NoPosts" xml:space="preserve">
+    <value>Нет новостей. Проверьте подписки на вкладке «О проекте».</value>
+  </data>
+  <data name="Retry" xml:space="preserve">
+    <value>Повторить</value>
+  </data>
+  <data name="NoSearchResults" xml:space="preserve">
+    <value>По вашему запросу ничего не найдено.</value>
   </data>
 </root>

@@ -30,43 +30,9 @@
             return result.ToLowerInvariant();
         }
 
-        public static string CleanUpTwitter(this string name)
-        {
-            if (name == null)
-            {
-                return null;
-            }
+        public static string CleanUpTwitter(this string name) => name.GetLastPartOfUrl()?.TrimStart('@');
 
-            var result = name;
-            if (name.StartsWith("http://", StringComparison.OrdinalIgnoreCase)
-                || name.StartsWith("https://", StringComparison.OrdinalIgnoreCase))
-            {
-                result = name.Substring(name.LastIndexOf('/') + 1);
-            }
-
-            if (result.StartsWith("@", StringComparison.OrdinalIgnoreCase))
-            {
-                result = result.Remove(0, 1);
-            }
-
-            return result;
-        }
-
-        public static string CleanUpGitHub(this string name)
-        {
-            if (name == null)
-            {
-                return null;
-            }
-
-            if (name.StartsWith("http://", StringComparison.OrdinalIgnoreCase) || 
-                name.StartsWith("https://", StringComparison.OrdinalIgnoreCase))
-            {
-                return name.Substring(name.LastIndexOf('/') + 1);
-            }            
-
-            return name;
-        }
+        public static string CleanUpGitHub(this string name) => name.GetLastPartOfUrl();
 
         public static string GetLastPartOfUrl(this string url)
         {
@@ -75,14 +41,9 @@
                 return null;
             }
 
-            var result = url;
-
-            if (url.LastIndexOf('/') > 0)
-            {
-                result = url.Substring(url.LastIndexOf('/') + 1);
-            }
-
-            return result;
+            var path = Uri.TryCreate(url, UriKind.Absolute, out var profile) ? profile.AbsolutePath : url;
+            path = path.TrimEnd('/');
+            return path.Substring(path.LastIndexOf('/') + 1);
         }
 
         public static string ToTitleCase(this string input)

@@ -1,4 +1,4 @@
-﻿namespace DotNetRu.Clients.UI.Converters
+namespace DotNetRu.Clients.UI.Converters
 {
     using System;
     using System.Diagnostics;
@@ -7,10 +7,7 @@
     using DotNetRu.Clients.Portable.Model.Extensions;
     using DotNetRu.DataStore.Audit.Models;
 
-    using Xamarin.Forms;
-    using Xamarin.Forms.Internals;
 
-    [Preserve]
     public class EventDateDisplayConverter : IValueConverter
     {
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
