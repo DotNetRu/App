@@ -6,6 +6,7 @@ using System.Windows.Input;
 using DotNetRu.AppUtils.Logging;
 using DotNetRu.Clients.Portable.Services;
 using DotNetRu.Clients.UI.Localization;
+using DotNetRu.DataStore.Audit.Models;
 using DotNetRu.Models.Social;
 
 namespace DotNetRu.Clients.Portable.ViewModel;
@@ -63,9 +64,11 @@ public sealed class NewsViewModel : ViewModelBase
         IsBusy = true;
         SocialError = false;
         OnPropertyChanged(nameof(EmptyText));
+        IList<SubscriptionModel> subscriptions = [];
         try
         {
-            var result = await service.GetVkPostsAsync(settings.CommunitySubscriptions, forceRefresh, request.Token);
+            subscriptions = settings.CommunitySubscriptions;
+            var result = await service.GetVkPostsAsync(subscriptions, forceRefresh, request.Token);
             if (!request.IsCancellationRequested)
             {
                 posts = result;
@@ -82,6 +85,8 @@ public sealed class NewsViewModel : ViewModelBase
             {
                 DotNetRuLogger.Report(error);
                 SocialError = true;
+                posts = service.GetCachedPosts(subscriptions);
+                Filter();
             }
         }
         finally

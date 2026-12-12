@@ -99,9 +99,18 @@ internal static class Program
         news.Query = "";
         Check(news.SocialPosts.Count == 2 && news.EmptyText == "", "Clear search");
 
+        subscriptions.SubscriptionItems.Last().IsSelected = false;
+        subscriptions.SaveSubscriptionsCommand.Execute(null);
+        news.Query = "Петербург";
         handler.Status = HttpStatusCode.ServiceUnavailable;
         await news.LoadAsync(forceRefresh: true);
-        Check(news.SocialError && !news.IsBusy, "Failed request leaves refresh available");
+        Check(news.SocialError && !news.IsBusy && news.SocialPosts.Count == 0,
+            "503 keeps retry available and removes search results from the disabled community");
+        news.Query = "";
+        Check(news.SocialError && news.SocialPosts.Single().Name == "DotNetRu",
+            "Clearing search after a 503 shows only cached posts from selected communities");
+        subscriptions.SubscriptionItems.Last().IsSelected = true;
+        subscriptions.SaveSubscriptionsCommand.Execute(null);
         handler.Status = HttpStatusCode.OK;
         await news.LoadAsync(forceRefresh: true);
         Check(!news.SocialError && !news.IsBusy && news.SocialPosts.Count == 2, "Retry succeeds");
