@@ -7,7 +7,7 @@
 	<key>CFBundleShortVersionString</key>
 	<string>2.4.0</string>
 	<key>CFBundleVersion</key>
-	<string>1797074853</string>
+	<string>1797081501</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>MinimumOSVersion</key>
@@ -55,7 +55,9 @@
 	<key>UILaunchStoryboardName~ipad</key>
 	<string>LaunchScreen~ipad</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>Location is needed to display your current location on maps.</string>
+	<string>When you open a meetup venue on a map, the map provider can use your location to show directions.</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>Maps can use your location to show directions to a meetup venue. DotNetRu does not need your location in the background.</string>
 	<key>CFBundleName</key>
 	<string>DotNetRu App</string>
 	<key>CFBundleURLTypes</key>
@@ -99,8 +101,6 @@
 	<string>Resources/Media.xcassets/AppIcons.appiconset</string>
 	<key>UILaunchStoryboardName</key>
 	<string>LaunchScreen</string>
-	<key>NSLocationAlwaysUsageDescription</key>
-	<string>Location is needed to display your current location on maps.</string>
 	<key>UIUserInterfaceStyle</key>
 	<string>Light</string>
 </dict>

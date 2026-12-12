@@ -21,7 +21,7 @@ Use the [review notes](metadata/review_notes.txt) in the Notes field under App R
 
 ## Before submission
 
-- Confirm the selected build is **2.4.0 (1797074853)** and the release option is manual.
+- Confirm the selected build is **2.4.0 (1797081501)** and the release option is manual. Skip build 1797074853, which can crash on launch.
 - Review both localizations. Check the media manager for older screenshot sizes with obsolete content, including Twitter.
 - Check the age rating answers against the read-only public VK feed. There is no in-app posting or chat.
 - Review App Privacy and the linked policy, including third-party image delivery and hosting log retention. This version skips Microsoft App Center startup on iOS.

@@ -90,8 +90,15 @@ namespace DotNetRu.iOS
         public override void WillConnect(UIScene scene, UISceneSession session, UISceneConnectionOptions connectionOptions)
         {
             this.Window = AppDelegate.ConnectWindow((UIWindowScene)scene);
-            this.OpenUrlContexts(scene, connectionOptions.UrlContexts);
-            foreach (NSUserActivity activity in connectionOptions.UserActivities)
+            // Xamarin.iOS can return null for both sets on an ordinary launch.
+            this.OpenUrlContexts(scene, connectionOptions?.UrlContexts);
+            var activities = connectionOptions?.UserActivities;
+            if (activities == null)
+            {
+                return;
+            }
+
+            foreach (NSUserActivity activity in activities)
             {
                 this.ContinueUserActivity(scene, activity);
             }
@@ -109,9 +116,14 @@ namespace DotNetRu.iOS
 
         public override void OpenUrlContexts(UIScene scene, NSSet<UIOpenUrlContext> urlContexts)
         {
+            if (urlContexts == null)
+            {
+                return;
+            }
+
             foreach (UIOpenUrlContext context in urlContexts)
             {
-                OpenLink(context.Url.AbsoluteString);
+                OpenLink(context.Url?.AbsoluteString);
             }
         }
 
