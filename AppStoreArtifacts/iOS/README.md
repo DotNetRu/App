@@ -2,12 +2,11 @@
 
 The [App Store Connect record](https://appstoreconnect.apple.com/apps/1293895734) belongs to `com.pfedotovsky.dotnetru`.
 
-## Set up the draft
+## Release candidate
 
-1. In Distribution, open the iOS draft. If it still reads 2.3.1, change **Version** to **2.4.0** and save.
-2. Under Build, select **1797082106**. Skip 1797074853, which can crash on launch, and 1797081501, which clips rows on detail pages.
-3. Under App Store Version Release, select [Manually release this version](https://developer.apple.com/help/app-store-connect/manage-your-apps-availability/select-an-app-store-version-release-option/) and save.
-4. Apply the localized copy below. Review the privacy policy before replacing the old Azure URL in App Privacy.
+The [iOS draft](https://appstoreconnect.apple.com/apps/1293895734/distribution/ios/version/inflight) was prepared with build **1797082106** and [manual release](https://developer.apple.com/help/app-store-connect/manage-your-apps-availability/select-an-app-store-version-release-option/). It requires iOS 15 or later. Skip the earlier builds for this version. Build 1797074853 can crash on launch and 1797081501 clips rows on detail pages.
+
+The English and Russian UI tests passed on an iPhone 17 simulator running iOS 26.5. They opened News, Meetups, a meetup schedule, a talk, a speaker profile and the speaker list.
 
 ## Product page copy
 
@@ -18,7 +17,7 @@ The [App Store Connect record](https://appstoreconnect.apple.com/apps/1293895734
 | What's New | [English release notes](metadata/en-US/release_notes.txt) | [Russian release notes](metadata/ru/release_notes.txt) |
 | Keywords | [English keywords](metadata/en-US/keywords.txt) | [Russian keywords](metadata/ru/keywords.txt) |
 
-Use the [review notes](metadata/review_notes.txt) in the Notes field under App Review Information. The app requires no account.
+The draft includes the [review notes](metadata/review_notes.txt) and the links below. The app requires no account.
 
 | Link | URL |
 | --- | --- |
@@ -28,7 +27,7 @@ Use the [review notes](metadata/review_notes.txt) in the Notes field under App R
 
 ## iPhone screenshots
 
-The [English](screenshots/en-US) and [Russian](screenshots/ru) sets show DotNetRu on iPhone 17 with iOS 26.5. In Media Manager, use the **1206 × 2622** portrait slot for each localization. These screenshots cover the medium Dynamic Island display. Keep the large iPhone and iPad sets in place until you have replacements at the [required sizes](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications/).
+The [English](screenshots/en-US) and [Russian](screenshots/ru) sets show DotNetRu on iPhone 17 with iOS 26.5. The six **1206 × 2622** portrait screenshots for each language match the corresponding files in the medium Dynamic Island display slot in App Store Connect. Keep screenshots for other devices until replacements at the [required sizes](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications/) are available.
 
 | English (US) | Russian |
 | --- | --- |
