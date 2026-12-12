@@ -28,7 +28,10 @@
     <BundleResource Include="Platforms/iOS/PrivacyInfo.xcprivacy" LogicalName="PrivacyInfo.xcprivacy" />
   </ItemGroup>
   <ItemGroup>
-    <MauiIcon Include="Resources/AppIcon/appicon.png" />
+    <MauiIcon Include="Resources/AppIcon/appicon.png">
+      <!-- Keep the scaled 83.5 pt iPad icon opaque at its outer edges. -->
+      <Color Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">#68217A</Color>
+    </MauiIcon>
     <MauiSplashScreen Include="Resources/Splash/splash.png" Color="#1D2C4A" BaseSize="160,160" />
     <MauiImage Include="Resources/Images/*.png" />
     <MauiImage Remove="Resources/Images/tab_*.png;Resources/Images/toolbar_share.png"
