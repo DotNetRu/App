@@ -1,6 +1,13 @@
 # DotNetRu 2.4.0 for iOS
 
-The [App Store Connect record](https://appstoreconnect.apple.com/apps/1293895734) belongs to `com.pfedotovsky.dotnetru`. Select **manual release** so the publisher decides when it goes live after approval.
+The [App Store Connect record](https://appstoreconnect.apple.com/apps/1293895734) belongs to `com.pfedotovsky.dotnetru`.
+
+## Set up the draft
+
+1. In Distribution, open the iOS draft. If it still reads 2.3.1, change **Version** to **2.4.0** and save.
+2. Under Build, select **1797081501**. Skip 1797074853, which can crash on launch.
+3. Under App Store Version Release, select [Manually release this version](https://developer.apple.com/help/app-store-connect/manage-your-apps-availability/select-an-app-store-version-release-option/) and save.
+4. Apply the localized copy below. Review the privacy policy before replacing the old Azure URL in App Privacy.
 
 ## Product page copy
 
@@ -19,9 +26,19 @@ Use the [review notes](metadata/review_notes.txt) in the Notes field under App R
 | Marketing | https://dotnet.ru/ |
 | Privacy policy | https://github.com/DotNetRu/App/blob/37a6af7d3acc546a749befe2f54162ff4b4354c2/docs/PRIVACY-iOS.md |
 
+## iPhone screenshots
+
+The [English](screenshots/en-US) and [Russian](screenshots/ru) sets show DotNetRu on iPhone 17 with iOS 26.5. In Media Manager, use the **1206 × 2622** portrait slot for each localization. These screenshots cover the medium Dynamic Island display. Keep the large iPhone and iPad sets in place until you have replacements at the [required sizes](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications/).
+
+| English (US) | Russian |
+| --- | --- |
+| [Meetups](screenshots/en-US/01-meetups.png) | [Встречи](screenshots/ru/01-meetups.png) |
+| [Meetup schedule](screenshots/en-US/02-schedule.png) | [Программа встречи](screenshots/ru/02-schedule.png) |
+| [Speakers](screenshots/en-US/03-speakers.png) | [Докладчики](screenshots/ru/03-speakers.png) |
+| [News](screenshots/en-US/04-news.png) | [Новости](screenshots/ru/04-news.png) |
+
 ## Before submission
 
-- Confirm the selected build is **2.4.0 (1797081501)** and the release option is manual. Skip build 1797074853, which can crash on launch.
 - Review both localizations. Check the media manager for older screenshot sizes with obsolete content, including Twitter.
 - Check the age rating answers against the read-only public VK feed. There is no in-app posting or chat.
 - Review App Privacy and the linked policy, including third-party image delivery and hosting log retention. This version skips Microsoft App Center startup on iOS.
