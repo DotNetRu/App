@@ -1,8 +1,8 @@
 {
   "SchemaVersion": 1,
   "RealmSchemaVersion": 0,
-  "SourceSha256": "0ab6e98a43e7e29361961026447688fe52448ae718a8514f87f267a8130dde84",
-  "AuditRevision": "65e8ba444d2526f476bb6e10ed21b4ae1ef42067",
+  "SourceSha256": "fa16f281161a4b2695407e8de2aff66d446ee7ad46cb3401da19c76f11c070ae",
+  "AuditRevision": "cf61fa21c53cfd54166dfc4ddccfb0991f8154fc",
   "Communities": [
     {
       "Id": "EkbDotNet",
@@ -2078,6 +2078,32 @@
       "SessionIds": [
         "Brave-CoreCLR",
         "GC-Tips"
+      ]
+    },
+    {
+      "Id": "SpbDotNet-120",
+      "Name": "Встреча SpbDotNet №120",
+      "CommunityId": "SpbDotNet",
+      "VenueId": "Spb-Yandex",
+      "FriendIds": [
+        "Yandex",
+        "DotNext"
+      ],
+      "SessionIds": [
+        "How-to-Close-SDLC-Using-Agent",
+        "From-Programmer-to-Manager"
+      ]
+    },
+    {
+      "Id": "SpbDotNet-121",
+      "Name": "Встреча SpbDotNet №121",
+      "CommunityId": "SpbDotNet",
+      "VenueId": "Spb-YasnayaPolyana",
+      "FriendIds": [
+        "Kontur"
+      ],
+      "SessionIds": [
+        "Round-Table-Ide-vNext"
       ]
     },
     {
@@ -4353,6 +4379,12 @@
       "EndTime": "2026-03-26T18:30:00+00:00"
     },
     {
+      "Id": "From-Programmer-to-Manager",
+      "TalkId": "From-Programmer-to-Manager",
+      "StartTime": "2026-08-20T17:30:00+00:00",
+      "EndTime": "2026-08-20T18:30:00+00:00"
+    },
+    {
       "Id": "From-server-to-client",
       "TalkId": "From-server-to-client",
       "StartTime": "2019-05-30T13:00:00+00:00",
@@ -4531,6 +4563,12 @@
       "TalkId": "How-to-Add-Your-Own-Optimization-in-JIT-for-CSharp",
       "StartTime": "2019-11-05T16:00:00+00:00",
       "EndTime": "2019-11-05T17:00:00+00:00"
+    },
+    {
+      "Id": "How-to-Close-SDLC-Using-Agent",
+      "TalkId": "How-to-Close-SDLC-Using-Agent",
+      "StartTime": "2026-08-20T16:00:00+00:00",
+      "EndTime": "2026-08-20T17:00:00+00:00"
     },
     {
       "Id": "How-to-Collect-Quantitative-Data",
@@ -5389,6 +5427,12 @@
       "TalkId": "Round-Table-HR-and-IT-Friends-or-Fight",
       "StartTime": "2019-03-23T08:30:00+00:00",
       "EndTime": "2019-03-23T10:00:00+00:00"
+    },
+    {
+      "Id": "Round-Table-Ide-vNext",
+      "TalkId": "Round-Table-Ide-vNext",
+      "StartTime": "2026-10-22T16:00:00+00:00",
+      "EndTime": "2026-10-22T19:00:00+00:00"
     },
     {
       "Id": "Round-Table-Microservices-and-DDD",
@@ -6787,7 +6831,7 @@
       "Name": "Анатолий Кулаков",
       "CompanyName": "Монополия",
       "CompanyUrl": "https://monopoly.ru/",
-      "Description": "Получил образование специалиста по информационной безопасности. Зарабатывал, как суровый C\u002B\u002B разработчик под Linux. Когда надоело кодировать и захотелось творить, перешёл на C#. Пишет на .NET с первых его версий. Занимается консультированием, проектированием и построением бизнес-приложений, распределённых и отказоустойчивых систем. Отдыхает с ES, CQRS и DDD.\n\n- Организатор и лидер SpbDotNet — сообщества .NET разработчиков в Санкт-Петербурге.\n- Состоит в програмном комитете DotNext с ранних её версий — крупнейшей в России .NET конференции.\n- Основатель DotNetRu — объединения независимых русскоязычных .NET сообществ.\n- Ведущий RadioDotNet — регулярного новостного подкаста на тему .NET во всех его проявлениях.\n  ",
+      "Description": "Получил образование специалиста по информационной безопасности. Зарабатывал как суровый C\u002B\u002B разработчик под Linux. Когда надоело кодировать и захотелось творить, перешёл на C#. Пишет на .NET с первых его версий. Занимается консультированием, проектированием и построением бизнес-приложений, распределённых и отказоустойчивых систем. Отдыхает с ES, CQRS и DDD.\n\n- Организатор и лидер SpbDotNet — сообщества .NET-разработчиков в Санкт-Петербурге.\n- Состоит в программном коммитете DotNext с ранних её версий — крупнейшей в России .NET-конференции.\n- Основатель DotNetRu — объединения независимых русскоязычных .NET-сообществ.\n- Ведущий RadioDotNet — регулярного новостного подкаста на тему .NET во всех его проявлениях.\n  ",
       "BlogUrl": null,
       "TwitterUrl": null,
       "GitHubUrl": "https://github.com/kulakovt",
@@ -7543,7 +7587,7 @@
       "Name": "Дмитрий Иванов",
       "CompanyName": "JetBrains",
       "CompanyUrl": "https://www.jetbrains.com/",
-      "Description": "Техлид JetBrains Rider, разработчик ядра ReSharper: структур данных, кэшей, многопоточности. В компании JetBrains с 2011 года, до этого руководил разработкой серверных решений в Yota.",
+      "Description": "Дмитрий руководит платформой для разработки SourceCraft в Яндексе. До этого руководил лабораторией инновационных инструментов разработки в Huawei. Ex-техлид JetBrains Rider.\n\nПериодически преподаёт математическую логику в компьютерных науках в Сириусе и на общественных началах подрабатывает Председателем государственной экзаменационной комиссии в СПбГУ.\n",
       "BlogUrl": null,
       "TwitterUrl": "https://twitter.com/korifey_ad",
       "GitHubUrl": null,
@@ -7943,6 +7987,20 @@
       "ContactsUrl": null,
       "AvatarSmallURL": "https://raw.githubusercontent.com/DotNetRu/Audit/master/db/speakers/Filipp-Bocharov/avatar.small.jpg",
       "AvatarURL": "https://raw.githubusercontent.com/DotNetRu/Audit/master/db/speakers/Filipp-Bocharov/avatar.jpg"
+    },
+    {
+      "Id": "Fyodor-Sazonov",
+      "Name": "Фёдор Сазонов",
+      "CompanyName": "OpenIDE",
+      "CompanyUrl": "https://openide.ru/",
+      "Description": "CEO в компании OpenIDE",
+      "BlogUrl": null,
+      "TwitterUrl": null,
+      "GitHubUrl": "https://github.com/revenant20",
+      "HabrUrl": null,
+      "ContactsUrl": null,
+      "AvatarSmallURL": "https://raw.githubusercontent.com/DotNetRu/Audit/master/db/speakers/Fyodor-Sazonov/avatar.small.jpg",
+      "AvatarURL": "https://raw.githubusercontent.com/DotNetRu/Audit/master/db/speakers/Fyodor-Sazonov/avatar.jpg"
     },
     {
       "Id": "George-Gutsol",
@@ -8377,6 +8435,20 @@
       "ContactsUrl": "https://www.linkedin.com/in/ivan-patudin-85464026/",
       "AvatarSmallURL": "https://raw.githubusercontent.com/DotNetRu/Audit/master/db/speakers/Ivan-Patudin/avatar.small.jpg",
       "AvatarURL": "https://raw.githubusercontent.com/DotNetRu/Audit/master/db/speakers/Ivan-Patudin/avatar.jpg"
+    },
+    {
+      "Id": "Ivan-Sorokin",
+      "Name": "Иван Сорокин",
+      "CompanyName": "Контур",
+      "CompanyUrl": "https://tech.kontur.ru/",
+      "Description": "Тим/тех лид команды Контур.Закупки. Также отвечает за техническое качество и безопасность других продуктов. Фанат опенсорс решений и цифровой доступности. Участник группы разработки и тестирования Kontur IDE.",
+      "BlogUrl": null,
+      "TwitterUrl": null,
+      "GitHubUrl": null,
+      "HabrUrl": null,
+      "ContactsUrl": null,
+      "AvatarSmallURL": "https://raw.githubusercontent.com/DotNetRu/Audit/master/db/speakers/Ivan-Sorokin/avatar.small.jpg",
+      "AvatarURL": "https://raw.githubusercontent.com/DotNetRu/Audit/master/db/speakers/Ivan-Sorokin/avatar.jpg"
     },
     {
       "Id": "Jan-Pospisil",
@@ -9051,6 +9123,20 @@
       "AvatarURL": "https://raw.githubusercontent.com/DotNetRu/Audit/master/db/speakers/Oleg-Blokhin/avatar.jpg"
     },
     {
+      "Id": "Oleg-Chirukhin",
+      "Name": "Олег Чирухин",
+      "CompanyName": "СберТех",
+      "CompanyUrl": "https://sbertech.ru/",
+      "Description": "Руководит разработкой GigaIDE Cloud и других IDE в СберТехе, занимается удалённой разработкой в GitVerse, развивает экосистему агентной разработки.\n\nВедёт блог 1red2black в Telegram и на YouTube. Изобрёл и развивает VibeVM.\n\nEx-PMM в JetBrains Big Data Tools и тимлид в JetBrains Projector, ex-евангелист Liberica JDK / Axiom JDK, ex-организатор конференций в JUG Ru Group.\n\nИнтересы: 100% AI-генерация кода и исследования без участия человека. Model abliteration. Embodied AI. Continuous unsupervised self-sustained learning. AGI/ASI. Приближение технологической сингулярности.",
+      "BlogUrl": null,
+      "TwitterUrl": null,
+      "GitHubUrl": null,
+      "HabrUrl": null,
+      "ContactsUrl": null,
+      "AvatarSmallURL": "https://raw.githubusercontent.com/DotNetRu/Audit/master/db/speakers/Oleg-Chirukhin/avatar.small.jpg",
+      "AvatarURL": "https://raw.githubusercontent.com/DotNetRu/Audit/master/db/speakers/Oleg-Chirukhin/avatar.jpg"
+    },
+    {
       "Id": "Oleg-Peresada",
       "Name": "Олег Пересада",
       "CompanyName": "Райффайзенбанк",
@@ -9097,7 +9183,7 @@
       "Name": "Павел Федотовский",
       "CompanyName": "Intermedia",
       "CompanyUrl": "https://www.intermedia.net/",
-      "Description": "Lead C# Developer, активно интересуется новинками .NET. В свободное время пишет мобильные приложения на Xamarin.Forms. В прошлом разрабатывал REST API на ASP.NET Core, увлекался оптимизацией .NET приложений.",
+      "Description": "Больше 10 лет Павел работал с .NET на разных позициях — от разработчика до директора по разработке. Последние пару лет занимается AI-кодингом. Сейчас в Яндексе помогает разработчикам применять ИИ-инструменты в работе.",
       "BlogUrl": null,
       "TwitterUrl": null,
       "GitHubUrl": null,
@@ -12443,6 +12529,18 @@
       "SeeAlsoTalksIds": []
     },
     {
+      "Id": "From-Programmer-to-Manager",
+      "Title": "Из программиста в рукля программистов (которые пишут софт для программистов)",
+      "Description": "Раньше мне казалось, что если разогнать всех менеджеров, то программисты-работяги отлично сделают продукт без них. Ну, ладно, я был техлидом, но по факту работал руками. Я давно стал менеджером и знаете что? Мое мнение не поменялось — можно жить и без этих дармоедов. Но есть пара нюансов. Вот о них и расскажу.",
+      "CodeUrl": null,
+      "SlidesUrl": "https://github.com/DotNetRu/AuditBlobs/blob/master/slides/From-Programmer-to-Manager.pdf",
+      "VideoUrl": "https://www.youtube.com/watch?v=zD0iymrp75w",
+      "SpeakerIds": [
+        "Dmitry-Ivanov"
+      ],
+      "SeeAlsoTalksIds": []
+    },
+    {
       "Id": "From-server-to-client",
       "Title": "От сервера клиенту или как это работает в другую сторону",
       "Description": "Сервер и много клиентов. Как нотифицировать клиента о каком либо событии в системе. В докладе будут рассмотрены технологии как этого можно достичь, и с какими проблемами придется столкнуться.",
@@ -12799,6 +12897,18 @@
       "VideoUrl": "https://www.youtube.com/watch?v=s-0FXVP9w8w",
       "SpeakerIds": [
         "Egor-Bogatov"
+      ],
+      "SeeAlsoTalksIds": []
+    },
+    {
+      "Id": "How-to-Close-SDLC-Using-Agent",
+      "Title": "Как закрывать весь SDLC с помощью агента",
+      "Description": "ИИ-агенты уже неплохо пишут код, но дальше застревают на «вот правки, дальше сами». На самом деле агента можно заставить пройти весь цикл разработки. Но для этого вокруг него нужна среда, в которой он может понять проект, действовать и проверять результат. Этот доклад — про то, как построить такой harness: инженерный контур из памяти проекта, инструментов и проверок, который превращает агента из генератора кода в участника всего SDLC. Расскажу на примере своего опыта в Яндексе, как собрать необходимую среду для агента:\n- Память проекта — архитектура, решения и проверенные знания рядом с кодом.\n- Skills и MCP — доступ к рабочим системам и готовые сценарии взаимодействия с ними.\n- Проверки — обратная связь от тестов и локального запуска до логов и алертов после релиза.\n\nТакже поговорим о меняющейся роли инженера.",
+      "CodeUrl": null,
+      "SlidesUrl": "https://github.com/DotNetRu/AuditBlobs/blob/master/slides/How-to-Close-SDLC-Using-Agent.pdf",
+      "VideoUrl": "https://www.youtube.com/watch?v=D-y3Rl_kxbk",
+      "SpeakerIds": [
+        "Pavel-Fedotovsky"
       ],
       "SeeAlsoTalksIds": []
     },
@@ -14547,6 +14657,21 @@
         "Andrey-Stepanov",
         "Irina-Ananieva",
         "Alexander-Kugushev"
+      ],
+      "SeeAlsoTalksIds": []
+    },
+    {
+      "Id": "Round-Table-Ide-vNext",
+      "Title": "Круглый стол «IDE vNext: среда разработки будущего»",
+      "Description": "Мы двадцать лет оптимизировали IDE под человека: подсветка, автодополнение, рефакторинг, дебаггер. А потом пришли агенты — и оказалось, что наш главный инструмент говорит с ними на языке каменного века. Мы заворачиваем их в CLI, парсим stdout, строим самодельные оркестраторы поверх терминала и делаем вид, что это «нормально».\n\nТерминал — это отличный транспорт. Но это плохой дом. В нем нет места для наблюдаемости, для ревью диффов от пяти агентов одновременно, для отката, для совместной работы человека и машины над одной задачей. Мы получили мощных исполнителей и продолжили сажать их в подвал.\n\nНа этом круглом столе мы соберем людей, которые строят инструменты для .NET-разработки, и зададим неудобные вопросы.",
+      "CodeUrl": null,
+      "SlidesUrl": null,
+      "VideoUrl": "https://www.youtube.com/watch?v=WKkz87sRu_k",
+      "SpeakerIds": [
+        "Anatoly-Kulakov",
+        "Ivan-Sorokin",
+        "Fyodor-Sazonov",
+        "Oleg-Chirukhin"
       ],
       "SeeAlsoTalksIds": []
     },
