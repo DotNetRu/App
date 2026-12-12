@@ -22,6 +22,11 @@ public partial class SpeakersPage : BasePage
         if (args.CurrentSelection.FirstOrDefault() is SpeakerModel speaker)
         {
             ((CollectionView)sender).SelectedItem = null;
+            if (Search.IsFocused)
+            {
+                await Search.HideSoftInputAsync(default);
+                Search.Unfocus();
+            }
             await NavigationService.PushAsync(Navigation, new SpeakerDetailsPage(speaker));
         }
     }

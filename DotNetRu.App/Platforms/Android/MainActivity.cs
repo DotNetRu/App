@@ -1,6 +1,6 @@
 using Android.App;
 using Android.Content.PM;
-using Android.OS;
+using Android.Content.Res;
 using AndroidX.Core.View;
 
 namespace DotNetRu.App;
@@ -12,9 +12,20 @@ namespace DotNetRu.App;
         ConfigChanges.Density)]
 public class MainActivity : MauiAppCompatActivity
 {
-    protected override void OnCreate(Bundle? savedInstanceState)
+    protected override void OnResume()
     {
-        base.OnCreate(savedInstanceState);
+        base.OnResume();
+        UpdateStatusBar();
+    }
+
+    public override void OnConfigurationChanged(Configuration newConfig)
+    {
+        base.OnConfigurationChanged(newConfig);
+        UpdateStatusBar();
+    }
+
+    private void UpdateStatusBar()
+    {
         if (Window != null)
         {
             WindowCompat.GetInsetsController(Window, Window.DecorView)?.AppearanceLightStatusBars = false;

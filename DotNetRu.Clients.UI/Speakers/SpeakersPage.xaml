@@ -10,7 +10,7 @@
     Title="{x:Static loc:AppResources.Speakers}"
     BackgroundColor="{StaticResource WindowBackground}">
     <Shell.TitleView>
-        <SearchBar AutomationId="SpeakerSearch" Placeholder="{x:Static loc:AppResources.Enter_speaker_fullname}"
+        <SearchBar x:Name="Search" AutomationId="SpeakerSearch" Placeholder="{x:Static loc:AppResources.Enter_speaker_fullname}"
                    Text="{Binding Query, Mode=TwoWay}" BackgroundColor="White" Margin="0,4,12,4" VerticalOptions="Center" />
     </Shell.TitleView>
     <CollectionView ItemsSource="{Binding Speakers}" IsGrouped="True"
