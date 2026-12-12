@@ -152,3 +152,6 @@ Resource.designer.cs
 /DotNetRu.AppService/appsettings.Production.json
 /DotNetRu.AppService/.config/dotnet-tools.json
 .DS_Store
+
+# Local mobile build logs and simulator evidence
+/.migration/
