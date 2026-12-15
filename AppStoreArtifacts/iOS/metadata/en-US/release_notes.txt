@@ -1,0 +1,3 @@
+We rebuilt DotNetRu for iPhone and iPad with .NET MAUI.
+
+Catch up on SpbDotNet meetups #120 through #123, including seven new talks. The offline archive now covers 208 meetups, 481 talks and 307 speakers. Open Meetups to browse schedules and follow a talk to its speaker’s profile.
