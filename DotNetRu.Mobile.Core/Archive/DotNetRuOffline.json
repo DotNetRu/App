@@ -1,8 +1,8 @@
 {
   "SchemaVersion": 1,
   "RealmSchemaVersion": 0,
-  "SourceSha256": "fa16f281161a4b2695407e8de2aff66d446ee7ad46cb3401da19c76f11c070ae",
-  "AuditRevision": "cf61fa21c53cfd54166dfc4ddccfb0991f8154fc",
+  "SourceSha256": "2fcb7be6420cc39d95bd625bbef3e9d2e0022d4ffc6e1281e22b971f7b9a78cb",
+  "AuditRevision": "31730746194b983558b1a10c1e2e6bc799978e07",
   "Communities": [
     {
       "Id": "EkbDotNet",
@@ -582,9 +582,9 @@
     },
     {
       "Id": "Tinkoff",
-      "Name": "Тинькофф",
-      "Url": "https://www.tinkoff.ru/",
-      "Description": "Тинькофф Банк — российский коммерческий банк, сфокусированный полностью на дистанционном обслуживании, не имеющий розничных отделений и банкоматов. Штаб-квартира банка расположена в Москве.",
+      "Name": "Т-Банк",
+      "Url": "https://www.tbank.ru/",
+      "Description": "Т-Банк — российский коммерческий банк, сфокусированный полностью на дистанционном обслуживании, не имеющий розничных отделений и банкоматов. Штаб-квартира банка расположена в Москве.",
       "LogoSmallURL": "https://raw.githubusercontent.com/DotNetRu/Audit/master/db/friends/Tinkoff/logo.small.png",
       "LogoURL": "https://raw.githubusercontent.com/DotNetRu/Audit/master/db/friends/Tinkoff/logo.small.png"
     },
@@ -2107,6 +2107,32 @@
       ]
     },
     {
+      "Id": "SpbDotNet-122",
+      "Name": "Встреча SpbDotNet №122",
+      "CommunityId": "SpbDotNet",
+      "VenueId": "Spb-TBank",
+      "FriendIds": [
+        "Tinkoff"
+      ],
+      "SessionIds": [
+        "Architecture-as-Code",
+        "Async-to-Runtime"
+      ]
+    },
+    {
+      "Id": "SpbDotNet-123",
+      "Name": "Встреча SpbDotNet №123",
+      "CommunityId": "SpbDotNet",
+      "VenueId": "Spb-Itmo2304",
+      "FriendIds": [
+        "ITMO"
+      ],
+      "SessionIds": [
+        "AI-is-confident-but-I-am-Not",
+        "Vertical-Slice-Do-We-Need-It"
+      ]
+    },
+    {
       "Id": "SpbDotNet-13",
       "Name": "Встреча SpbDotNet №13",
       "CommunityId": "SpbDotNet",
@@ -3413,6 +3439,12 @@
       "EndTime": "2026-05-22T18:00:00+00:00"
     },
     {
+      "Id": "AI-is-confident-but-I-am-Not",
+      "TalkId": "AI-is-confident-but-I-am-Not",
+      "StartTime": "2026-12-10T16:00:00+00:00",
+      "EndTime": "2026-12-10T17:00:00+00:00"
+    },
+    {
       "Id": "API-Versioning",
       "TalkId": "API-Versioning",
       "StartTime": "2018-05-24T17:30:00+00:00",
@@ -3491,6 +3523,12 @@
       "EndTime": "2025-05-29T16:30:00+00:00"
     },
     {
+      "Id": "Architecture-as-Code",
+      "TalkId": "Architecture-as-Code",
+      "StartTime": "2026-11-23T16:00:00+00:00",
+      "EndTime": "2026-11-23T17:00:00+00:00"
+    },
+    {
       "Id": "As-students-maked-a-technically-challenging-project",
       "TalkId": "As-students-maked-a-technically-challenging-project",
       "StartTime": "2019-05-30T14:00:00+00:00",
@@ -3513,6 +3551,12 @@
       "TalkId": "Async-Await-Afraid-to-Ask",
       "StartTime": "2017-09-28T16:00:00+00:00",
       "EndTime": "2017-09-28T17:00:00+00:00"
+    },
+    {
+      "Id": "Async-to-Runtime",
+      "TalkId": "Async-to-Runtime",
+      "StartTime": "2026-11-23T17:30:00+00:00",
+      "EndTime": "2026-11-23T18:30:00+00:00"
     },
     {
       "Id": "Asynchrony-Not-Just-Async-Await",
@@ -5957,6 +6001,12 @@
       "EndTime": "2020-11-18T17:00:00+00:00"
     },
     {
+      "Id": "Vertical-Slice-Do-We-Need-It",
+      "TalkId": "Vertical-Slice-Do-We-Need-It",
+      "StartTime": "2026-12-10T17:30:00+00:00",
+      "EndTime": "2026-12-10T18:30:00+00:00"
+    },
+    {
       "Id": "Vibe-Coding",
       "TalkId": "Vibe-Coding",
       "StartTime": "2025-05-29T16:40:00+00:00",
@@ -6423,9 +6473,9 @@
     {
       "Id": "Alexander-Goldebaev",
       "Name": "Александр Гольдебаев",
-      "CompanyName": "Ozon Tech",
-      "CompanyUrl": "https://ozon.tech",
-      "Description": "Full stack web-разработчик на стеке технологий C# \u002B React. Студент ИТМО.",
+      "CompanyName": "Золотое Яблоко",
+      "CompanyUrl": "https://goldapple.ru",
+      "Description": "Бэкенд-разработчик на C#/.NET. Студент ИТМО, направление «Компьютерные технологии». Ведёт Telegram-канал Type-Safe Thoughts. Ментор на GetMentor и Solvery.",
       "BlogUrl": null,
       "TwitterUrl": null,
       "GitHubUrl": "https://github.com/Alexanderbtw",
@@ -9515,6 +9565,20 @@
       "AvatarURL": "https://raw.githubusercontent.com/DotNetRu/Audit/master/db/speakers/Ruslan-Novruzov/avatar.jpg"
     },
     {
+      "Id": "Ruslan-Safin",
+      "Name": "Руслан Сафин",
+      "CompanyName": "Бындюсофт",
+      "CompanyUrl": "https://byndyusoft.com/",
+      "Description": "CTO и партнёр в Бындюсофт. Автор и преподаватель курсов по ИТ-архитектуре в магистратурах (ИТМО и другие). Участник ПК и спикер многих конференций.",
+      "BlogUrl": null,
+      "TwitterUrl": null,
+      "GitHubUrl": null,
+      "HabrUrl": null,
+      "ContactsUrl": null,
+      "AvatarSmallURL": "https://raw.githubusercontent.com/DotNetRu/Audit/master/db/speakers/Ruslan-Safin/avatar.small.jpg",
+      "AvatarURL": "https://raw.githubusercontent.com/DotNetRu/Audit/master/db/speakers/Ruslan-Safin/avatar.jpg"
+    },
+    {
       "Id": "Rustam-Safin",
       "Name": "Рустам Сафин",
       "CompanyName": "Directum",
@@ -9883,8 +9947,8 @@
       "Name": "Светлана Мелешкина",
       "CompanyName": "НЛМК ИТ",
       "CompanyUrl": "https://it.nlmk.com",
-      "Description": "Светлана более 10 лет в .NET enterprise-разработке. Любимое хобби — разобрать новую игрушку на части и посмотреть, как она работает. В последнее время этой игрушкой стала обвязка вокруг LLM и сами модели.",
-      "BlogUrl": null,
+      "Description": "Светлана больше 20 лет в разработке, и ей всё ещё не скучно. Любимое хобби ещё с детства — разобрать новую игрушку на части и посмотреть, как она работает. Последний год этой игрушкой стали ИИ-агенты. И сейчас главная задача — заставить их писать нормальный код, не убивая при этом поддерживаемость кодовой базы.",
+      "BlogUrl": "https://t.me/kot_review",
       "TwitterUrl": null,
       "GitHubUrl": "https://github.com/svetkis",
       "HabrUrl": "https://habr.com/ru/users/svetkis/",
@@ -10587,6 +10651,18 @@
       "SeeAlsoTalksIds": []
     },
     {
+      "Id": "AI-is-confident-but-I-am-Not",
+      "Title": "ИИ уверен. Я нет. Как не потерять контроль над разработкой",
+      "Description": "В 2026-м внезапно оказалось, что ИИ-агенты уже отлично пишут код. Мы перешли от восторга «о, как можно» к необходимости встраивать агентов в реальный цикл разработки. На смену хаотичному вайб-кодингу пришёл Agentic Engineering.\n\nУ Cветланы большой опыт приёмочных ревью кодовых баз от аутсорса. Именно поэтому она сразу пошла в эксперимент: доверила агенту полный цикл разработки продукта с нуля, попутно выясняя, какой уровень контроля действительно нужен. Целью было найти золотую середину, не проверяя каждую строчку за ИИ.\n\nВ работе тщательно фиксировались проблемы и выстраивалась обратная связь для агента, чтобы он мог самостоятельно проверять как можно больше. В результате родилась система правил и проверок, построенная на инструментах экосистемы .NET.\n\nВ докладе поговорим о граблях, разберём эту систему посмотрим, как заставить кремниевых балбесов играть по правилам взрослого продакшена.",
+      "CodeUrl": null,
+      "SlidesUrl": null,
+      "VideoUrl": null,
+      "SpeakerIds": [
+        "Svetlana-Meleshkina"
+      ],
+      "SeeAlsoTalksIds": []
+    },
+    {
       "Id": "API-Versioning",
       "Title": "Версионирование API",
       "Description": "В докладе будут расмотрины все тонкости версионирования програмного обеспечения. В частности семантическое версионирование, секрет его популярности и области применения. Конечно затроним версионирование Web API и практические сценарии его использования. Разберём поддержку в библиотеке Microsoft ASP.NET API Versioning и её интеграцию с пакетом Swagger.",
@@ -10745,6 +10821,18 @@
       "SeeAlsoTalksIds": []
     },
     {
+      "Id": "Architecture-as-Code",
+      "Title": "Автоматизация работы с архитектурой as Code",
+      "Description": "Продолжение и развитие докладов Руслана про покрытие архитектуры тестами, автогенерацию архитектуры и других. Первый доклад вышел почти 3 года назад, тогда же начал развиваться опенсорс-репозиторий, с тех пор уже много всего обновилось и выросло — об этом и будет рассказ.\n\nЧасть материалов предыдущих докладов:\n- https://habr.com/ru/articles/800205/\n- https://habr.com/ru/articles/894766/",
+      "CodeUrl": "https://github.com/Byndyusoft/aact",
+      "SlidesUrl": "https://github.com/DotNetRu/AuditBlobs/blob/master/slides/Architecture-as-Code.pdf",
+      "VideoUrl": "https://www.youtube.com/watch?v=GtV9-ZiDl_E",
+      "SpeakerIds": [
+        "Ruslan-Safin"
+      ],
+      "SeeAlsoTalksIds": []
+    },
+    {
       "Id": "As-students-maked-a-technically-challenging-project",
       "Title": "Как студенты и филолог писали технически сложный проект: акторная модель, методы обнаружения разладки и natural language processing",
       "Description": "Рассказ об опыте реализации сайта бесплатных объявлений с помощью акторной модели на .NET, как удалось сократить парк серверов в 5 раз, а количество таблиц БД с 200 до 10.",
@@ -10789,6 +10877,18 @@
       "VideoUrl": "https://www.youtube.com/watch?v=xeZtWG81X-E",
       "SpeakerIds": [
         "Egor-Grishechko"
+      ],
+      "SeeAlsoTalksIds": []
+    },
+    {
+      "Id": "Async-to-Runtime",
+      "Title": "Async переезжает в Runtime",
+      "Description": "В этом докладе разберём, почему команда .NET начала пересматривать саму архитектуру async, что именно стоит за Runtime Async и чем этот подход отличается от привычной модели compiler-generated state machine.\n\nКоротко затронем и предысторию с экспериментом green threads: как платформа искала альтернативу существующей модели и почему в итоге пришла не к новой парадигме, а к эволюции уже знакомого async/await.\n\nПоговорим о том, что именно меняется при переносе части async в рантайм, какие практические бенефиты это даёт разработчику, как это влияет на диагностику, отладку и понимание происходящего во время выполнения программы, а также почему это важно не только как внутренняя оптимизация платформы, но и как возможное направление развития всей async-модели в .NET.",
+      "CodeUrl": null,
+      "SlidesUrl": "https://github.com/DotNetRu/AuditBlobs/blob/master/slides/Async-to-Runtime.pdf",
+      "VideoUrl": "https://www.youtube.com/watch?v=q2V9ybKEY1g",
+      "SpeakerIds": [
+        "Alexander-Goldebaev"
       ],
       "SeeAlsoTalksIds": []
     },
@@ -15769,6 +15869,18 @@
       "SeeAlsoTalksIds": []
     },
     {
+      "Id": "Vertical-Slice-Do-We-Need-It",
+      "Title": "Vertical Slice Architecture в .NET. Надо ли оно нам?",
+      "Description": "Андрей разберёт реальный кейс перевода боевого сервиса на Vertical Slice Architecture. Раскажет о преимуществах, недостатках и подводных камнях.",
+      "CodeUrl": null,
+      "SlidesUrl": null,
+      "VideoUrl": null,
+      "SpeakerIds": [
+        "Andrey-Porozhnyakov"
+      ],
+      "SeeAlsoTalksIds": []
+    },
+    {
       "Id": "Vibe-Coding",
       "Title": "Vibe coding live",
       "Description": "Посмотрим, как это может выглядеть и обсудим где это работает и где нет.",
@@ -16685,20 +16797,26 @@
     },
     {
       "Id": "Spb-Itmo1404",
-      "Name": "ИТМО",
+      "Name": "ИТМО (1404)",
       "Address": "Санкт-Петербург, Кронверкский пр., д.49, Университет «ИТМО», 4 этаж, аудитория 1404",
       "MapUrl": "https://yandex.ru/maps/-/CDccfSyC"
     },
     {
       "Id": "Spb-Itmo1405",
-      "Name": "ИТМО",
+      "Name": "ИТМО (1405)",
       "Address": "Санкт-Петербург, Кронверкский пр., д.49, Университет «ИТМО», 4 этаж, аудитория 1405",
       "MapUrl": "https://yandex.ru/maps/-/CDccfSyC"
     },
     {
       "Id": "Spb-Itmo1419",
-      "Name": "ИТМО",
+      "Name": "ИТМО (1419)",
       "Address": "Санкт-Петербург, Кронверкский пр., д.49, Университет «ИТМО», 4 этаж, аудитория 1419",
+      "MapUrl": "https://yandex.ru/maps/-/CDccfSyC"
+    },
+    {
+      "Id": "Spb-Itmo2304",
+      "Name": "ИТМО (2304)",
+      "Address": "Санкт-Петербург, Кронверкский пр., д.49, Университет «ИТМО», 4 этаж, аудитория 2304",
       "MapUrl": "https://yandex.ru/maps/-/CDccfSyC"
     },
     {
@@ -16790,6 +16908,12 @@
       "Name": "Конференц-зал «T-Systems»",
       "Address": "Санкт-Петербург, 13-я Линия В.О., д. 14, БЦ «Елизаветинский», голубое здание, 3 этаж.",
       "MapUrl": "https://yandex.ru/maps/-/CBq~IOvXPA"
+    },
+    {
+      "Id": "Spb-TBank",
+      "Name": "Конференц-зал «Т-Банк»",
+      "Address": "Санкт-Петербург, Свердловская набережная, 44, стр. 2",
+      "MapUrl": "https://yandex.ru/maps/-/CXWqiVPu"
     },
     {
       "Id": "Spb-Telekom",
