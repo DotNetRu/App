@@ -160,7 +160,7 @@ internal static class Program
 
         var groups = new MeetupsViewModel().MeetupsByMonth;
         var meetups = groups.SelectMany(group => group).ToArray();
-        Check(meetups.Take(2).Select(m => m.Id).SequenceEqual(["SpbDotNet-121", "SpbDotNet-120"]) &&
+        Check(meetups.Take(2).Select(m => m.Id).SequenceEqual(["SpbDotNet-123", "SpbDotNet-122"]) &&
               meetups.SequenceEqual(archive.Meetups.OrderByDescending(item => item.StartTime)), "Meetup grouping and order");
         Check(groups.Select(group => group.Key).Distinct().Count() == groups.Count, "Unique month headers");
 

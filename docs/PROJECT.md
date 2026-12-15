@@ -16,7 +16,7 @@ Open [DotNetRuApp.sln](../DotNetRuApp.sln). See [setup and tests](../Tools/MAUI.
 | Reminders | [CalendarReminders](../DotNetRu.Mobile.Core/Calendar/CalendarReminders.cs) recovers calendar IDs independently of WasCalendarUsed. [CalendarService](../DotNetRu.Clients.UI/News/CalendarService.cs) supplies localized status messages. The native adapters use Calendar Provider and EventKit. |
 | Tests | [Portable checks](../DotNetRu.Mobile.Tests) cover the archive, calendar and feed. [View-model checks](../DotNetRu.ViewModel.Tests) load the actual MAUI library, both languages, config and preferences. |
 
-The archive uses [Audit revision cf61fa2](https://github.com/DotNetRu/Audit/commit/cf61fa21c53cfd54166dfc4ddccfb0991f8154fc) and contains 206 meetups through Встреча SpbDotNet №121 on 22 October 2026. Each launch uses the packaged snapshot. Existing device Realm files are left untouched. The [iOS privacy policy](PRIVACY-iOS.md) covers the public feed, remote images, links and optional calendars.
+The archive uses [Audit revision 3173074](https://github.com/DotNetRu/Audit/commit/31730746194b983558b1a10c1e2e6bc799978e07) and contains 208 meetups through Встреча SpbDotNet №123 on 10 December 2026. Each launch uses the packaged snapshot. Existing device Realm files are left untouched. The [iOS privacy policy](PRIVACY-iOS.md) covers the public feed, remote images, links and optional calendars.
 
 ## Services and source archive
 
