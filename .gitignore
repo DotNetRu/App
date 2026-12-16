@@ -155,3 +155,9 @@ Resource.designer.cs
 
 # Local mobile build logs and simulator evidence
 /.migration/
+
+# Local App Store signing and delivery files
+*.p8
+*.p12
+*.mobileprovision
+*.ipa
