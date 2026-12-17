@@ -7,12 +7,12 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <ApplicationTitle>DotNetRu</ApplicationTitle>
-    <!-- Local upgrade fixtures only. Supply store-approved values before distribution. -->
-    <ApplicationDisplayVersion>2.4.0</ApplicationDisplayVersion>
-    <ApplicationVersion>1797074854</ApplicationVersion>
   </PropertyGroup>
   <PropertyGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">
     <ApplicationId>com.dotnetru.droid</ApplicationId>
+    <!-- Local upgrade fixtures only. Supply store-approved values before distribution. -->
+    <ApplicationDisplayVersion>2.4.0</ApplicationDisplayVersion>
+    <ApplicationVersion>1797074854</ApplicationVersion>
     <SupportedOSPlatformVersion>24.0</SupportedOSPlatformVersion>
     <AndroidPackageFormats>apk</AndroidPackageFormats>
     <EmbedAssembliesIntoApk>true</EmbedAssembliesIntoApk>
@@ -21,10 +21,14 @@
   </PropertyGroup>
   <PropertyGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">
     <ApplicationId>com.pfedotovsky.dotnetru</ApplicationId>
+    <ApplicationDisplayVersion>2.5.0</ApplicationDisplayVersion>
+    <ApplicationVersion>1797373892</ApplicationVersion>
     <RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == '' And '$(NETCoreSdkRuntimeIdentifier)' == 'osx-arm64'">iossimulator-arm64</RuntimeIdentifier>
     <SupportedOSPlatformVersion>15.0</SupportedOSPlatformVersion>
   </PropertyGroup>
   <ItemGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">
+    <!-- The distribution profile still allows push, but this client does not register for it. -->
+    <CustomEntitlements Include="aps-environment" Type="Remove" />
     <BundleResource Include="Platforms/iOS/PrivacyInfo.xcprivacy" LogicalName="PrivacyInfo.xcprivacy" />
   </ItemGroup>
   <ItemGroup>

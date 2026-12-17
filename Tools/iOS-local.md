@@ -2,6 +2,8 @@
 
 Use [the isolated mobile tools](MAUI.md) from the repository root. The app supports iPhone and iPad from iOS 15.0. Both test configurations run natively on Apple Silicon.
 
+For signed device archives, upload and App Review, use the [iOS release workflow](AppStore/README.md).
+
 ```sh
 xcodebuild -version
 xcrun simctl list runtimes

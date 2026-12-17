@@ -1,0 +1,7 @@
+No account is required. The interface is available in English and Russian. Switch languages in About (О проекте). Most talks and speaker profiles are in Russian.
+
+This update moves the iPhone and iPad app to .NET MAUI and adds four meetups to the offline archive. To test offline navigation, open Meetups (Встречи), select SpbDotNet №123, open the first talk and tap Светлана Мелешкина to see her profile. The archive is bundled with the app.
+
+News (Новости) displays public VK posts from DotNetRu and SpbDotNet. News, remote images and external links require an internet connection. If News cannot load, the Meetups and Speakers tabs remain available.
+
+Calendar access is optional. On a meetup page, use the reminder button to add or remove a calendar event. The privacy policy is in About.
